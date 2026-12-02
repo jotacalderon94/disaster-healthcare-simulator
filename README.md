@@ -1,6 +1,6 @@
 # Disaster Healthcare Simulator
 
-An experimental Los Angeles County MVP for exploring how wildfire and earthquake scenarios may affect healthcare demand and hospital capacity. The dashboard includes a tract-level population layer from the 2020–2024 ACS 5-Year Estimates and a hospital network layer from HCAI's Final 2025 Hospital Annual Utilization Database. Population values are ACS estimates; hospital occupancy and unoccupied-bed indicators are historical proxies. Simulation logic is not implemented.
+An experimental Los Angeles County MVP for exploring how wildfire and earthquake scenarios may affect healthcare demand and hospital capacity. The dashboard includes a tract-level population layer from the 2020-2024 ACS 5-Year Estimates, a hospital network layer from HCAI's Final 2025 Hospital Annual Utilization Database, and precomputed historical earthquake spatial exposure using USGS ShakeMap MMI grids. Population values are ACS estimates; hospital utilization indicators are historical proxies. The earthquake engine estimates residential population and hospital-location exposure only; it does not estimate injury, damage, or operational capacity loss.
 
 ## Requirements
 
@@ -49,6 +49,18 @@ python -m app.hospital_ingestion
 
 It writes `data/processed/la_county_hospitals_2025.geojson` and `data/processed/la_county_hospitals_2025_metadata.json`. The API exposes `GET /api/hospitals` and `GET /api/hospitals/summary`. Keep the original `data/raw/hosp25_util_data_final.xlsx` unchanged. Filtering, field mappings, duplicate resolution, formulas, limitations, and a developer walkthrough are documented in [docs/hospital-data.md](docs/hospital-data.md).
 
+### Refresh historical earthquake exposure
+
+The earthquake pipeline reads the local USGS catalog and the three ShakeMap directories, then precomputes exposure using the processed population and hospital layers. It makes no network requests:
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+python -m app.earthquake_ingestion
+```
+
+The pipeline writes `data/processed/earthquake_scenarios.json` and one result under `data/processed/earthquake_exposure/` per supported event. The API exposes `GET /api/disasters/earthquakes` and `POST /api/simulations/exposure`; the latter accepts a `disaster_type` and `event_id`. Wildfire scenarios are not implemented. Review [docs/earthquake-data.md](docs/earthquake-data.md) for source validation and [docs/exposure-model.md](docs/exposure-model.md) for grid reconstruction, formulas, performance, results, and the developer walkthrough.
+
 ### Frontend
 
 ```powershell
@@ -69,16 +81,18 @@ backend/
     api/                FastAPI routes
     data_ingestion.py   Census API and TIGER population ingestion CLI
     hospital_ingestion.py HCAI workbook filtering and hospital GeoJSON CLI
-    simulation.py       Future simulation logic
+    earthquake_ingestion.py USGS grid validation and exposure precompute CLI
+    exposure_model.py   Shared indexed spatial exposure engine
+    simulation.py       Future scenario logic
   main.py               Compatibility entry point
 frontend/
   src/app/              Next.js app shell and global styles
   src/components/       Dashboard and client-rendered Leaflet map
 data/
   raw/                  Ignored local source datasets
-  processed/            Generated population and hospital GeoJSON plus metadata
+  processed/            Generated population, hospital, and earthquake exposure artifacts
 ```
 
 ## Checks
 
-From `backend/`, run `python -m unittest discover -s tests -v` for network-free ingestion checks. From `frontend/`, run `npm run lint`, `npm run typecheck`, and `npm run build`. The root `.gitignore` excludes local environments, dependencies, build output, secrets, and raw datasets.
+From `backend/`, run `python -m unittest discover -s tests -v` for network-free data and exposure checks. From `frontend/`, run `npm.cmd run lint`, `npm.cmd run typecheck`, and `npm.cmd run build` in PowerShell. The root `.gitignore` excludes local environments, dependencies, build output, secrets, and raw datasets.

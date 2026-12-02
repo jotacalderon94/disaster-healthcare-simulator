@@ -3,9 +3,10 @@
 import L from "leaflet";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { useCallback, useEffect, useState } from "react";
-import { GeoJSON as LeafletGeoJSON, MapContainer, Pane, TileLayer, useMap } from "react-leaflet";
+import { CircleMarker, GeoJSON as LeafletGeoJSON, MapContainer, Pane, TileLayer, useMap } from "react-leaflet";
 
 import { apiUrl } from "@/lib/api";
+import type { EarthquakeExposureResult, ImpactZoneProperties } from "@/lib/earthquake";
 
 type TractProperties = {
   GEOID: string;
@@ -68,6 +69,16 @@ function FitCountyBounds({ data }: { data: PopulationCollection }) {
   return null;
 }
 
+function FitScenarioBounds({ result }: { result: EarthquakeExposureResult }) {
+  const map = useMap();
+  useEffect(() => {
+    const bounds = L.geoJSON(result.impact_zones).getBounds();
+    bounds.extend([result.event.epicenter.latitude, result.event.epicenter.longitude]);
+    if (bounds.isValid()) map.fitBounds(bounds, { padding: [18, 18], maxZoom: 10 });
+  }, [map, result]);
+  return null;
+}
+
 function formatNumber(value: number | null | undefined, maximumFractionDigits = 0): string {
   if (value === null || value === undefined || !Number.isFinite(value)) return "Not available";
   return new Intl.NumberFormat("en-US", { maximumFractionDigits }).format(value);
@@ -80,7 +91,7 @@ function hospitalColor(level: string | null): string {
   return "#64748b";
 }
 
-export default function CountyMap() {
+export default function CountyMap({ simulationResult }: { simulationResult: EarthquakeExposureResult | null }) {
   const [state, setState] = useState<LoadState>("loading");
   const [tracts, setTracts] = useState<PopulationCollection | null>(null);
   const [layerEnabled, setLayerEnabled] = useState(true);
@@ -90,6 +101,7 @@ export default function CountyMap() {
   const [hospitals, setHospitals] = useState<HospitalCollection | null>(null);
   const [hospitalLayerEnabled, setHospitalLayerEnabled] = useState(true);
   const [selectedHospital, setSelectedHospital] = useState<HospitalProperties | null>(null);
+  const [impactLayerEnabled, setImpactLayerEnabled] = useState(true);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -160,6 +172,15 @@ export default function CountyMap() {
     layer.on("click", () => setSelectedHospital(feature.properties));
   }, []);
 
+  const styleImpactFeature = useCallback((feature?: Feature<Geometry, ImpactZoneProperties>) => ({
+    color: feature?.properties.color ?? "#65758b",
+    weight: 0.5,
+    opacity: 0.7,
+    fillColor: feature?.properties.color ?? "#65758b",
+    fillOpacity: 0.35,
+    interactive: false,
+  }), []);
+
   return (
     <div className="county-map-frame">
       <MapContainer
@@ -183,7 +204,26 @@ export default function CountyMap() {
           )}
         </Pane>
         {/* Reserved between population and hospital panes for future disaster impact layers. */}
-        <Pane name="disasterImpacts" style={{ zIndex: 450 }} />
+        <Pane name="disasterImpacts" style={{ zIndex: 450 }}>
+          {simulationResult && impactLayerEnabled && (
+            <>
+              <LeafletGeoJSON
+                data={simulationResult.impact_zones}
+                pane="disasterImpacts"
+                interactive={false}
+                style={styleImpactFeature}
+              />
+              <CircleMarker
+                center={[simulationResult.event.epicenter.latitude, simulationResult.event.epicenter.longitude]}
+                radius={8}
+                pane="disasterImpacts"
+                pathOptions={{ color: "#fff", weight: 2, fillColor: "#242b35", fillOpacity: 1 }}
+                interactive={false}
+              />
+              <FitScenarioBounds result={simulationResult} />
+            </>
+          )}
+        </Pane>
         <Pane name="hospitalMarkers" style={{ zIndex: 500 }}>
           {hospitals && hospitalLayerEnabled && hospitalState === "ready" && (
             <LeafletGeoJSON data={hospitals} pane="hospitalMarkers" pointToLayer={hospitalPointToLayer} onEachFeature={bindHospitalClick} />
@@ -206,6 +246,12 @@ export default function CountyMap() {
         <input type="checkbox" checked={hospitalLayerEnabled} disabled={hospitalState !== "ready"} onChange={(event) => setHospitalLayerEnabled(event.target.checked)} />
         <span className="toggle-indicator" />
         <span>Hospitals</span>
+      </label>
+
+      <label className="impact-layer-toggle">
+        <input type="checkbox" checked={impactLayerEnabled} disabled={!simulationResult} onChange={(event) => setImpactLayerEnabled(event.target.checked)} />
+        <span className="toggle-indicator" />
+        <span>Earthquake impact</span>
       </label>
 
       {state === "loading" && <div className="map-state map-state-loading" role="status">Loading ACS tract estimates…</div>}
@@ -249,6 +295,16 @@ export default function CountyMap() {
             <span className="legend-row" key={level}><i className="hospital-marker-legend" style={{ backgroundColor: hospitalColor(level === "Not reported" ? null : level) }} />{level}</span>
           ))}
           <small>HCAI licensed level at year end</small>
+        </div>
+      )}
+
+      {simulationResult && impactLayerEnabled && (
+        <div className="impact-legend" aria-label="Earthquake MMI intensity legend">
+          <strong>{simulationResult.event.name} · MMI</strong>
+          {simulationResult.model_configuration.intensity_classes.map((intensity) => (
+            <span className="legend-row" key={intensity.id}><i style={{ backgroundColor: intensity.color }} />{intensity.label}</span>
+          ))}
+          <small>MMI exposure zones · no damage inference</small>
         </div>
       )}
 

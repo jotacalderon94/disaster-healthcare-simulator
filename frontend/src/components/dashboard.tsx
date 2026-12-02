@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 
 import PopulationSummary from "@/components/population-summary";
 import HospitalSummary from "@/components/hospital-summary";
+import EarthquakeSimulation from "@/components/earthquake-simulation";
+import type { EarthquakeExposureResult } from "@/lib/earthquake";
 import { apiUrl } from "@/lib/api";
 
 const CountyMap = dynamic(() => import("@/components/county-map"), {
@@ -16,6 +18,7 @@ type ConnectionState = "checking" | "connected" | "unavailable";
 
 export default function Dashboard() {
   const [connection, setConnection] = useState<ConnectionState>("checking");
+  const [simulationResult, setSimulationResult] = useState<EarthquakeExposureResult | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -79,41 +82,14 @@ export default function Dashboard() {
               <div><div className="section-kicker">GEOGRAPHIC OVERVIEW</div><h2 id="map-heading">County map</h2></div>
               <span className="map-badge"><span /> BASE MAP</span>
             </div>
-            <div className="map-wrap"><CountyMap /></div>
+            <div className="map-wrap"><CountyMap simulationResult={simulationResult} /></div>
             <div className="map-caption"><span>Los Angeles County · OpenStreetMap</span><span>Pan and zoom to explore</span></div>
           </section>
 
           <aside className="side-panels">
             <PopulationSummary />
             <HospitalSummary />
-            <section className="panel-card config-card" aria-labelledby="config-heading">
-              <div className="card-heading">
-                <div><div className="section-kicker">SCENARIO SETUP</div><h2 id="config-heading">Disaster configuration</h2></div>
-                <span className="step-number">01</span>
-              </div>
-              <div className="placeholder-block">
-                <span className="placeholder-icon" aria-hidden="true">＋</span>
-                <div><strong>Scenario controls coming soon</strong><p>Choose a hazard type, location, and timing when simulation inputs are ready.</p></div>
-              </div>
-              <div className="scenario-chips" aria-label="Planned scenario types"><span>Wildfire</span><span>Earthquake</span></div>
-              <button className="disabled-button" disabled>Configure scenario <span>↗</span></button>
-            </section>
-
-            <section className="panel-card results-card" aria-labelledby="results-heading">
-              <div className="card-heading">
-                <div><div className="section-kicker">MODEL OUTPUT</div><h2 id="results-heading">Simulation results</h2></div>
-                <span className="step-number">02</span>
-              </div>
-              <div className="results-empty">
-                <div className="results-art" aria-hidden="true">
-                  <span className="chart-axis chart-axis-x" /><span className="chart-axis chart-axis-y" />
-                  <span className="chart-line chart-line-one" /><span className="chart-line chart-line-two" />
-                  <span className="chart-point chart-point-one" /><span className="chart-point chart-point-two" /><span className="chart-point chart-point-three" />
-                </div>
-                <strong>Nothing to report yet</strong><p>Run a scenario to see demand and capacity insights here.</p>
-              </div>
-              <div className="results-footer"><span className="status-ring" /> AWAITING FIRST SCENARIO</div>
-            </section>
+            <EarthquakeSimulation onResult={setSimulationResult} />
           </aside>
         </div>
 

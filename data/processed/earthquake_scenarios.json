@@ -1,0 +1,79 @@
+{
+  "dataset": "Supported historical Los Angeles County earthquake exposure scenarios",
+  "generated_at_utc": "2026-12-02T20:54:06.816400+00:00",
+  "total_pipeline_seconds": 12.67552589999832,
+  "source_catalog": "usgs_earthquake_catalog.csv",
+  "supported_scenarios": [
+    {
+      "event_id": "ci3144585",
+      "name": "Northridge",
+      "event_timestamp": "1994-01-17T12:30:55.390000Z",
+      "magnitude": 6.7,
+      "magnitude_type": "mw",
+      "depth_km": 18.202,
+      "epicenter": {
+        "longitude": -118.537,
+        "latitude": 34.213
+      },
+      "shakemap_version": "1",
+      "grid_resolution_degrees": 0.016666666666666666,
+      "coverage_percent": 100.0,
+      "data_quality_warnings": [
+        "Catalog and ShakeMap depth differ by 0.002; both reported values are preserved.",
+        "Catalog place text and ShakeMap event description differ; both descriptions are preserved."
+      ],
+      "processing_seconds": 3.0625589999981457,
+      "artifact_path": "data/processed/earthquake_exposure/ci3144585.json",
+      "artifact_size_bytes": 716034
+    },
+    {
+      "event_id": "ci14383980",
+      "name": "Chino Hills",
+      "event_timestamp": "2008-07-29T18:42:15.670000Z",
+      "magnitude": 5.44,
+      "magnitude_type": "mw",
+      "depth_km": 15.503,
+      "epicenter": {
+        "longitude": -117.7663333,
+        "latitude": 33.9485
+      },
+      "shakemap_version": "1",
+      "grid_resolution_degrees": 0.008333461538461507,
+      "coverage_percent": 93.10120492151303,
+      "data_quality_warnings": [
+        "Catalog and ShakeMap magnitude differ by 0.04; both reported values are preserved.",
+        "Catalog and ShakeMap depth differ by 0.003; both reported values are preserved.",
+        "Catalog and ShakeMap longitude differ by 3.33e-05; both reported values are preserved."
+      ],
+      "processing_seconds": 3.928975900002115,
+      "artifact_path": "data/processed/earthquake_exposure/ci14383980.json",
+      "artifact_size_bytes": 677980
+    },
+    {
+      "event_id": "ci39645386",
+      "name": "Ojai",
+      "event_timestamp": "2023-08-20T21:41:00.970000Z",
+      "magnitude": 5.08,
+      "magnitude_type": "mw",
+      "depth_km": 4.84,
+      "epicenter": {
+        "longitude": -119.1883333,
+        "latitude": 34.4085
+      },
+      "shakemap_version": "4",
+      "grid_resolution_degrees": 0.008333333333333323,
+      "coverage_percent": 100.0,
+      "data_quality_warnings": [
+        "ShakeMap stores the event ID as '39645386'; catalog ID 'ci39645386' includes the network prefix.",
+        "Catalog and ShakeMap magnitude differ by 0.02; both reported values are preserved.",
+        "Catalog and ShakeMap depth differ by 0.04; both reported values are preserved.",
+        "Catalog and ShakeMap longitude differ by 3.33e-05; both reported values are preserved.",
+        "Catalog place text and ShakeMap event description differ; both descriptions are preserved."
+      ],
+      "processing_seconds": 5.340963999999076,
+      "artifact_path": "data/processed/earthquake_exposure/ci39645386.json",
+      "artifact_size_bytes": 650730
+    }
+  ],
+  "source_attribution": "USGS earthquake catalog and USGS ShakeMap products; see docs/earthquake-data.md."
+}
