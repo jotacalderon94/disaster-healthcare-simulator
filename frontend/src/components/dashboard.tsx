@@ -3,13 +3,15 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
+import PopulationSummary from "@/components/population-summary";
+import { apiUrl } from "@/lib/api";
+
 const CountyMap = dynamic(() => import("@/components/county-map"), {
   ssr: false,
   loading: () => <div className="map-loading">Loading Los Angeles County map…</div>,
 });
 
 type ConnectionState = "checking" | "connected" | "unavailable";
-const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 
 export default function Dashboard() {
   const [connection, setConnection] = useState<ConnectionState>("checking");
@@ -59,6 +61,14 @@ export default function Dashboard() {
           <div className="location-tag"><span aria-hidden="true">⌖</span> LOS ANGELES COUNTY, CA</div>
         </div>
 
+        <aside className="census-notice" role="note">
+          <span className="notice-icon" aria-hidden="true">i</span>
+          <div>
+            <strong>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</strong>
+            <span> Population values below are ACS estimates for 2020–2024, not exact real-time counts.</span>
+          </div>
+        </aside>
+
         <div className="workspace-grid">
           <section className="map-card" aria-labelledby="map-heading">
             <div className="card-heading map-card-heading">
@@ -70,6 +80,7 @@ export default function Dashboard() {
           </section>
 
           <aside className="side-panels">
+            <PopulationSummary />
             <section className="panel-card config-card" aria-labelledby="config-heading">
               <div className="card-heading">
                 <div><div className="section-kicker">SCENARIO SETUP</div><h2 id="config-heading">Disaster configuration</h2></div>

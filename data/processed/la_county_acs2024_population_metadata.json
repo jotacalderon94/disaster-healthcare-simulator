@@ -1,0 +1,51 @@
+{
+  "dataset": "Los Angeles County tract population estimates",
+  "geography": "Census tracts, Los Angeles County, California",
+  "state_fips": "06",
+  "county_fips": "037",
+  "population_variable": "B01003_001E",
+  "population_variable_description": "Total population estimate",
+  "data_source": "2024 American Community Survey 5-Year Estimates",
+  "data_vintage": "2020-2024 ACS 5-Year Estimates",
+  "tiger_source": "2024 Census TIGER/Line California census tracts",
+  "tiger_crs": "EPSG:4269",
+  "output_crs": "EPSG:4326",
+  "generated_at_utc": "2026-12-02T06:55:15.166080+00:00",
+  "tract_population_total": 9808667,
+  "county_population_estimate": 9808667,
+  "number_of_census_tracts": 2498,
+  "total_land_area_sq_km": 10516.008432999999,
+  "overall_population_density_per_sq_km": 932.7366997177076,
+  "county_total_matches_tract_sum": true,
+  "county_total_difference": 0,
+  "quality": {
+    "tiger_county_tracts": 2498,
+    "acs_county_tracts": 2498,
+    "matched_tracts": 2498,
+    "unmatched_tiger_geoid_count": 0,
+    "unmatched_acs_geoid_count": 0,
+    "missing_population_count": 0,
+    "duplicate_tiger_geoid_count": 0,
+    "duplicate_acs_geoid_count": 0,
+    "invalid_geometry_count": 0,
+    "empty_geometry_count": 0,
+    "missing_geometry_count": 0,
+    "missing_tract_name_count": 0,
+    "missing_land_area_count": 0,
+    "negative_land_area_count": 0,
+    "zero_land_area_count": 3,
+    "county_total_matches_tract_sum": true,
+    "county_population_estimate": 9808667,
+    "tract_population_sum": 9808667
+  },
+  "geojson_file": "la_county_acs2024_population.geojson",
+  "sources": {
+    "acs_api": "https://api.census.gov/data/2024/acs/acs5",
+    "tiger_line": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html"
+  },
+  "limitations": [
+    "ACS values are estimates for the 2020-2024 five-year reporting period, not real-time counts.",
+    "Land area is TIGER/Line ALAND converted from square meters to square kilometers.",
+    "Population density uses tract population divided by land area; zero-land-area tracts have null density."
+  ]
+}
