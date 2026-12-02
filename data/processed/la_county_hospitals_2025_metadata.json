@@ -1,0 +1,191 @@
+{
+  "dataset": "Los Angeles County HCAI hospital network, 2025",
+  "source": "California Health Care Access and Information (HCAI), Final 2025 Hospital Annual Utilization Database",
+  "source_extract_date": "2026-10-01",
+  "reporting_year": 2025,
+  "reporting_period": "2025 calendar year or the facility's reported operating period within 2025",
+  "generated_at_utc": "2026-12-02T17:38:02.702894+00:00",
+  "coordinate_reference_system": "EPSG:4326",
+  "geometry_type": "Point",
+  "source_workbook": "hosp25_util_data_final.xlsx",
+  "source_sheets": {
+    "sheet_names": [
+      "Tips",
+      "Page 1-6",
+      "NonResp 1-6"
+    ],
+    "tips_rows_read": 37,
+    "page_1_6_data_rows": 503,
+    "page_1_6_footer_or_blank_id_rows": 1,
+    "nonrespondent_data_rows": 8,
+    "nonrespondent_footer_or_blank_id_rows": 1,
+    "page_1_6_column_count": 354
+  },
+  "summary": {
+    "hospital_count": 87,
+    "unique_hospital_count": 87,
+    "emergency_department_classification_counts": {
+      "Basic": 64,
+      "Comprehensive": 2,
+      "No year-end ED level reported": 19,
+      "Standby": 2
+    },
+    "emergency_receiving_eligibility_counts": {
+      "eligible_year_end_ed_level_reported": 68,
+      "not_verified_no_year_end_ed_level_reported": 19
+    },
+    "total_reported_licensed_beds": 23196,
+    "general_acute_care_licensed_beds": 20745,
+    "intensive_care_licensed_beds": 2037,
+    "burn_care_licensed_beds": 40,
+    "bed_capacity_categories_are_non_additive": true,
+    "missing_data_counts": {
+      "total_licensed_beds": 1,
+      "general_acute_care_licensed_beds": 2,
+      "medical_surgical_licensed_beds": 0,
+      "intensive_care_licensed_beds": 0,
+      "burn_care_licensed_beds": 0,
+      "general_acute_care_licensed_bed_days": 2,
+      "general_acute_care_census_days": 3,
+      "intensive_care_licensed_bed_days": 0,
+      "intensive_care_census_days": 5,
+      "annual_emergency_department_visits": 20,
+      "emergency_treatment_stations": 87,
+      "admissions_from_emergency_department": 19
+    },
+    "historical_utilization_indicators": {
+      "mean_gac_occupancy_proxy": 0.5821391550521385,
+      "gac_occupancy_proxy_hospital_count": 84,
+      "mean_icu_occupancy_proxy": 0.6751311891171944,
+      "icu_occupancy_proxy_hospital_count": 80,
+      "mean_gac_estimated_average_daily_census": 148.8741356816699,
+      "mean_gac_estimated_average_unoccupied_licensed_beds_proxy": 98.17439660795824,
+      "definitions": "Unweighted means across hospitals with valid non-null indicators; not real-time occupancy or staffed capacity."
+    },
+    "utilization_data_quality_flag_counts": {
+      "gac_census_exceeds_licensed_bed_days": 2,
+      "gac_negative_unoccupied_bed_proxy": 2,
+      "gac_occupancy_inputs_missing": 3,
+      "icu_census_exceeds_licensed_bed_days": 9,
+      "icu_occupancy_inputs_missing": 5,
+      "icu_zero_licensed_bed_days": 2,
+      "partial_year_reports_consolidated": 1
+    }
+  },
+  "filtering": {
+    "source_rows": 503,
+    "los_angeles_county_rows": 110,
+    "general_acute_care_rows": 90,
+    "open_license_rows": 88,
+    "reported_operating_during_2025_rows": 88,
+    "target_unique_facilities_before_consolidation": 87,
+    "unique_hospitals_after_consolidation": 87,
+    "records_after_filter_minus_unique_hospitals": 1,
+    "source_rows_excluded_for_blank_facility_id_or_footer": 1
+  },
+  "duplicate_resolution": {
+    "duplicate_groups_in_source": [
+      {
+        "facility_id": "106150021",
+        "report_count": 2,
+        "county_values": [
+          "Kern"
+        ],
+        "license_categories": [
+          "Psychiatric Health Facility"
+        ]
+      },
+      {
+        "facility_id": "106190449",
+        "report_count": 2,
+        "county_values": [
+          "Los Angeles"
+        ],
+        "license_categories": [
+          "General Acute Care Hospital"
+        ]
+      }
+    ],
+    "duplicate_groups_consolidated_into_layer": [
+      {
+        "facility_id": "106190449",
+        "source_report_count": 2,
+        "periods": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-10-31",
+            "days": 304
+          },
+          {
+            "start": "2025-11-01",
+            "end": "2025-12-31",
+            "days": 61
+          }
+        ],
+        "annual_metrics": "summed across disjoint periods when complete; null retained if any segment is missing",
+        "snapshot_fields": "taken from the report with the latest period end date",
+        "reporting_gap_days": 0
+      }
+    ],
+    "rules": [
+      "Consolidate only duplicate FAC_NO records with valid, non-overlapping 2025 reporting periods.",
+      "Sum annual totals only when every segment contains a value; if any segment is missing, keep the consolidated metric null.",
+      "Use the latest report period's row for year-end bed, treatment-station, license, trauma, ED-level, name and location snapshots; never sum or average snapshots.",
+      "Refuse ingestion when duplicate reporting periods overlap or their facility category, county, license status, or coordinates conflict."
+    ],
+    "reported_operating_day_counts": {
+      "365": 87
+    }
+  },
+  "nonrespondents": {
+    "nonrespondent_rows": 8,
+    "los_angeles_county_rows": 2,
+    "los_angeles_open_general_acute_care_rows": 2,
+    "open_la_general_acute_care_rows_missing_operation_status": 2,
+    "open_la_general_acute_care_rows_missing_census_days": 2,
+    "open_la_general_acute_care_rows_missing_ed_traffic": 2,
+    "excluded_from_hospital_layer": 2,
+    "exclusion_reason": "NonResp records do not report FAC_OPERATED_THIS_YR and lack census-day and ED-traffic totals, so inclusion under the operating-in-2025 filter and complete utilization indicators cannot be verified. Some licensed bed-day fields are present."
+  },
+  "quality": {
+    "duplicate_facility_id_count_after_consolidation": 0,
+    "invalid_coordinate_count": 0,
+    "missing_data_counts": {
+      "total_licensed_beds": 1,
+      "general_acute_care_licensed_beds": 2,
+      "medical_surgical_licensed_beds": 0,
+      "intensive_care_licensed_beds": 0,
+      "burn_care_licensed_beds": 0,
+      "general_acute_care_licensed_bed_days": 2,
+      "general_acute_care_census_days": 3,
+      "intensive_care_licensed_bed_days": 0,
+      "intensive_care_census_days": 5,
+      "annual_emergency_department_visits": 20,
+      "emergency_treatment_stations": 87,
+      "admissions_from_emergency_department": 19
+    },
+    "suppressed_value_counts": {},
+    "utilization_data_quality_flag_counts": {
+      "gac_census_exceeds_licensed_bed_days": 2,
+      "gac_negative_unoccupied_bed_proxy": 2,
+      "gac_occupancy_inputs_missing": 3,
+      "icu_census_exceeds_licensed_bed_days": 9,
+      "icu_occupancy_inputs_missing": 5,
+      "icu_zero_licensed_bed_days": 2,
+      "partial_year_reports_consolidated": 1
+    },
+    "zero_denominator_fields_are_null": true,
+    "missing_values_are_not_zero_filled": true
+  },
+  "sources": {
+    "hcai_hospital_utilization": "https://hcai.ca.gov/data/healthcare-utilization/hospital-utilization/",
+    "annual_report_instructions": "https://reports.siera.hcai.ca.gov/"
+  },
+  "limitations": [
+    "Licensed beds and treatment stations are year-end reported snapshots, not staffed or operationally available capacity.",
+    "Occupancy, average daily census, and unoccupied-bed values are historical proxies computed from reported utilization and bed-days.",
+    "A missing year-end licensed ED level is classified as not verified for emergency receiving; the facility remains in the map and the blank alone does not prove it had no emergency capability.",
+    "Nonrespondent facilities with no reported operation status or utilization are counted in metadata but excluded from the hospital layer.",
+    "The dataset is a historical 2025 report, not a current facility-status or real-time capacity feed."
+  ]
+}

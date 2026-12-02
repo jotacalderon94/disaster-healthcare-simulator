@@ -1,6 +1,6 @@
 # Disaster Healthcare Simulator
 
-An experimental Los Angeles County MVP for exploring how wildfire and earthquake scenarios may affect healthcare demand and hospital capacity. The current version includes a tract-level population layer from the 2020–2024 ACS 5-Year Estimates. It does not include simulation logic or hospital and incident datasets.
+An experimental Los Angeles County MVP for exploring how wildfire and earthquake scenarios may affect healthcare demand and hospital capacity. The dashboard includes a tract-level population layer from the 2020–2024 ACS 5-Year Estimates and a hospital network layer from HCAI's Final 2025 Hospital Annual Utilization Database. Population values are ACS estimates; hospital occupancy and unoccupied-bed indicators are historical proxies. Simulation logic is not implemented.
 
 ## Requirements
 
@@ -37,6 +37,18 @@ The script reads `backend/.env` (or `CENSUS_API_KEY` from the process environmen
 
 The API exposes `GET /api/population/tracts` and `GET /api/population/summary`. For details on sources, transformations, and limits, see [docs/population-data.md](docs/population-data.md).
 
+### Refresh the hospital dataset
+
+The hospital pipeline reads the local HCAI workbook and never calls an external API. From the repository root:
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+python -m app.hospital_ingestion
+```
+
+It writes `data/processed/la_county_hospitals_2025.geojson` and `data/processed/la_county_hospitals_2025_metadata.json`. The API exposes `GET /api/hospitals` and `GET /api/hospitals/summary`. Keep the original `data/raw/hosp25_util_data_final.xlsx` unchanged. Filtering, field mappings, duplicate resolution, formulas, limitations, and a developer walkthrough are documented in [docs/hospital-data.md](docs/hospital-data.md).
+
 ### Frontend
 
 ```powershell
@@ -56,6 +68,7 @@ backend/
   app/
     api/                FastAPI routes
     data_ingestion.py   Census API and TIGER population ingestion CLI
+    hospital_ingestion.py HCAI workbook filtering and hospital GeoJSON CLI
     simulation.py       Future simulation logic
   main.py               Compatibility entry point
 frontend/
@@ -63,7 +76,7 @@ frontend/
   src/components/       Dashboard and client-rendered Leaflet map
 data/
   raw/                  Ignored local source datasets
-  processed/            Generated population GeoJSON and metadata
+  processed/            Generated population and hospital GeoJSON plus metadata
 ```
 
 ## Checks

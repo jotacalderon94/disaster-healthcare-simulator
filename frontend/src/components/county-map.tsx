@@ -3,7 +3,7 @@
 import L from "leaflet";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { useCallback, useEffect, useState } from "react";
-import { GeoJSON as LeafletGeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
+import { GeoJSON as LeafletGeoJSON, MapContainer, Pane, TileLayer, useMap } from "react-leaflet";
 
 import { apiUrl } from "@/lib/api";
 
@@ -17,6 +17,33 @@ type TractProperties = {
 };
 
 type PopulationCollection = FeatureCollection<Geometry, TractProperties>;
+type HospitalProperties = {
+  facility_id: string;
+  hospital_name: string | null;
+  address: string | null;
+  city: string | null;
+  emergency_department_level_dec_31: string | null;
+  emergency_receiving_eligible: boolean;
+  emergency_receiving_classification: string;
+  trauma_center_designation: string | null;
+  emsa_trauma_designation_year_end: string | null;
+  pediatric_trauma_designation_year_end: string | null;
+  total_licensed_beds: number | null;
+  general_acute_care_licensed_beds: number | null;
+  medical_surgical_licensed_beds: number | null;
+  intensive_care_licensed_beds: number | null;
+  burn_care_licensed_beds: number | null;
+  annual_emergency_department_visits: number | null;
+  emergency_visits_by_severity: Record<string, number | null>;
+  emergency_treatment_stations_dec_31: number | null;
+  admissions_from_emergency_department: number | null;
+  gac_historical_occupancy_proxy: number | null;
+  icu_historical_occupancy_proxy: number | null;
+  gac_estimated_average_daily_census: number | null;
+  gac_estimated_average_unoccupied_licensed_beds_proxy: number | null;
+  utilization_data_quality_flags: string[];
+};
+type HospitalCollection = FeatureCollection<Geometry, HospitalProperties>;
 type LoadState = "loading" | "ready" | "empty" | "error";
 
 const densityBands = [
@@ -46,12 +73,23 @@ function formatNumber(value: number | null | undefined, maximumFractionDigits = 
   return new Intl.NumberFormat("en-US", { maximumFractionDigits }).format(value);
 }
 
+function hospitalColor(level: string | null): string {
+  if (level === "Comprehensive") return "#793b75";
+  if (level === "Standby") return "#d38a32";
+  if (level === "Basic") return "#28765a";
+  return "#64748b";
+}
+
 export default function CountyMap() {
   const [state, setState] = useState<LoadState>("loading");
   const [tracts, setTracts] = useState<PopulationCollection | null>(null);
   const [layerEnabled, setLayerEnabled] = useState(true);
   const [selected, setSelected] = useState<TractProperties | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [hospitalState, setHospitalState] = useState<LoadState>("loading");
+  const [hospitals, setHospitals] = useState<HospitalCollection | null>(null);
+  const [hospitalLayerEnabled, setHospitalLayerEnabled] = useState(true);
+  const [selectedHospital, setSelectedHospital] = useState<HospitalProperties | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -74,6 +112,27 @@ export default function CountyMap() {
     return () => controller.abort();
   }, [reloadKey]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${apiUrl}/api/hospitals`, { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`Hospital endpoint returned ${response.status}`);
+        return (await response.json()) as HospitalCollection;
+      })
+      .then((collection) => {
+        if (!collection || collection.type !== "FeatureCollection" || !Array.isArray(collection.features)) {
+          throw new Error("Hospital response is not a GeoJSON FeatureCollection");
+        }
+        setHospitals(collection);
+        setHospitalState(collection.features.length ? "ready" : "empty");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof Error && error.name === "AbortError") return;
+        setHospitalState("error");
+      });
+    return () => controller.abort();
+  }, []);
+
   const styleFeature = useCallback((feature?: Feature<Geometry, TractProperties>) => ({
     color: "#ffffff",
     weight: 0.45,
@@ -84,6 +143,21 @@ export default function CountyMap() {
 
   const bindTractClick = useCallback((feature: Feature<Geometry, TractProperties>, layer: L.Layer) => {
     layer.on("click", () => setSelected(feature.properties));
+  }, []);
+
+  const hospitalPointToLayer = useCallback((_feature: Feature<Geometry, HospitalProperties>, latlng: L.LatLng) => {
+    return L.circleMarker(latlng, {
+      pane: "hospitalMarkers",
+      radius: 6,
+      color: "#ffffff",
+      weight: 1.5,
+      fillColor: hospitalColor(_feature.properties.emergency_department_level_dec_31),
+      fillOpacity: 0.96,
+    });
+  }, []);
+
+  const bindHospitalClick = useCallback((feature: Feature<Geometry, HospitalProperties>, layer: L.Layer) => {
+    layer.on("click", () => setSelectedHospital(feature.properties));
   }, []);
 
   return (
@@ -100,12 +174,21 @@ export default function CountyMap() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        {tracts && layerEnabled && state === "ready" && (
-          <>
-            <LeafletGeoJSON data={tracts} style={styleFeature} onEachFeature={bindTractClick} />
-            <FitCountyBounds data={tracts} />
-          </>
-        )}
+        <Pane name="populationPolygons" style={{ zIndex: 400 }}>
+          {tracts && layerEnabled && state === "ready" && (
+            <>
+              <LeafletGeoJSON data={tracts} pane="populationPolygons" style={styleFeature} onEachFeature={bindTractClick} />
+              <FitCountyBounds data={tracts} />
+            </>
+          )}
+        </Pane>
+        {/* Reserved between population and hospital panes for future disaster impact layers. */}
+        <Pane name="disasterImpacts" style={{ zIndex: 450 }} />
+        <Pane name="hospitalMarkers" style={{ zIndex: 500 }}>
+          {hospitals && hospitalLayerEnabled && hospitalState === "ready" && (
+            <LeafletGeoJSON data={hospitals} pane="hospitalMarkers" pointToLayer={hospitalPointToLayer} onEachFeature={bindHospitalClick} />
+          )}
+        </Pane>
       </MapContainer>
 
       <label className="population-layer-toggle">
@@ -117,6 +200,12 @@ export default function CountyMap() {
         />
         <span className="toggle-indicator" />
         <span>Population density</span>
+      </label>
+
+      <label className="hospital-layer-toggle">
+        <input type="checkbox" checked={hospitalLayerEnabled} disabled={hospitalState !== "ready"} onChange={(event) => setHospitalLayerEnabled(event.target.checked)} />
+        <span className="toggle-indicator" />
+        <span>Hospitals</span>
       </label>
 
       {state === "loading" && <div className="map-state map-state-loading" role="status">Loading ACS tract estimates…</div>}
@@ -136,6 +225,10 @@ export default function CountyMap() {
         </div>
       )}
 
+      {hospitalState === "loading" && <div className="hospital-map-state" role="status">Loading HCAI hospital points...</div>}
+      {hospitalState === "empty" && <div className="hospital-map-state" role="status">No hospital points were returned.</div>}
+      {hospitalState === "error" && <div className="hospital-map-state hospital-error" role="alert">Hospital layer unavailable. Check the processed HCAI file and API.</div>}
+
       {tracts && state === "ready" && layerEnabled && (
         <div className="population-legend" aria-label="Population density legend">
           <strong>Population density</strong>
@@ -147,6 +240,41 @@ export default function CountyMap() {
           ))}
           <span className="legend-row"><i className="legend-no-data" />No land area</span>
         </div>
+      )}
+
+      {hospitals && hospitalState === "ready" && hospitalLayerEnabled && (
+        <div className="hospital-legend" aria-label="Hospital marker legend">
+          <strong>Hospital ED level · 2025</strong>
+          {["Basic", "Standby", "Comprehensive", "Not reported"].map((level) => (
+            <span className="legend-row" key={level}><i className="hospital-marker-legend" style={{ backgroundColor: hospitalColor(level === "Not reported" ? null : level) }} />{level}</span>
+          ))}
+          <small>HCAI licensed level at year end</small>
+        </div>
+      )}
+
+      {selectedHospital && (
+        <section className="hospital-detail" aria-label="Selected hospital details">
+          <button type="button" className="tract-detail-close" onClick={() => setSelectedHospital(null)} aria-label="Close hospital details">×</button>
+          <span className="section-kicker">HCAI FACILITY {selectedHospital.facility_id}</span>
+          <strong>{selectedHospital.hospital_name ?? "Unnamed facility"}</strong>
+          <small>{selectedHospital.address ?? "Address unavailable"}{selectedHospital.city ? `, ${selectedHospital.city}` : ""}</small>
+          <dl>
+            <div><dt>ED level · Dec 31</dt><dd>{selectedHospital.emergency_department_level_dec_31 ?? "Not reported"}</dd></div>
+            <div><dt>Receiving eligibility</dt><dd>{selectedHospital.emergency_receiving_eligible ? "Year-end ED level reported" : "Not verified"}</dd></div>
+            <div><dt>Trauma designation</dt><dd>{selectedHospital.emsa_trauma_designation_year_end ?? selectedHospital.trauma_center_designation ?? "Not reported"}</dd></div>
+            <div><dt>Licensed beds</dt><dd>{formatNumber(selectedHospital.total_licensed_beds)}</dd></div>
+            <div><dt>General acute care / med-surg</dt><dd>{formatNumber(selectedHospital.general_acute_care_licensed_beds)} / {formatNumber(selectedHospital.medical_surgical_licensed_beds)}</dd></div>
+            <div><dt>Intensive care / burn</dt><dd>{formatNumber(selectedHospital.intensive_care_licensed_beds)} / {formatNumber(selectedHospital.burn_care_licensed_beds)}</dd></div>
+            <div><dt>Annual ED traffic</dt><dd>{formatNumber(selectedHospital.annual_emergency_department_visits)}</dd></div>
+            <div><dt>ED treatment stations · Dec 31</dt><dd>{formatNumber(selectedHospital.emergency_treatment_stations_dec_31)}</dd></div>
+            <div><dt>ED admissions</dt><dd>{formatNumber(selectedHospital.admissions_from_emergency_department)}</dd></div>
+            <div><dt>GAC occupancy proxy</dt><dd>{selectedHospital.gac_historical_occupancy_proxy == null ? "Not available" : `${formatNumber(selectedHospital.gac_historical_occupancy_proxy * 100, 1)}%`}</dd></div>
+            <div><dt>ICU occupancy proxy</dt><dd>{selectedHospital.icu_historical_occupancy_proxy == null ? "Not available" : `${formatNumber(selectedHospital.icu_historical_occupancy_proxy * 100, 1)}%`}</dd></div>
+            <div><dt>GAC avg daily census proxy</dt><dd>{formatNumber(selectedHospital.gac_estimated_average_daily_census, 1)}</dd></div>
+            <div><dt>GAC unoccupied bed proxy</dt><dd>{formatNumber(selectedHospital.gac_estimated_average_unoccupied_licensed_beds_proxy, 1)}</dd></div>
+          </dl>
+          <small>Occupancy, census, and unoccupied-bed values are historical proxies from the 2025 report, not current or staffed capacity.</small>
+        </section>
       )}
 
       {selected && (

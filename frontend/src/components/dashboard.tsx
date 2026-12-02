@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
 import PopulationSummary from "@/components/population-summary";
+import HospitalSummary from "@/components/hospital-summary";
 import { apiUrl } from "@/lib/api";
 
 const CountyMap = dynamic(() => import("@/components/county-map"), {
@@ -68,6 +69,9 @@ export default function Dashboard() {
             <span> Population values below are ACS estimates for 2020–2024, not exact real-time counts.</span>
           </div>
         </aside>
+        <aside className="hospital-notice" role="note">
+          HCAI source: Final 2025 Hospital Annual Utilization Database. Licensed beds are reported snapshots; utilization indicators are historical proxies, not real-time capacity.
+        </aside>
 
         <div className="workspace-grid">
           <section className="map-card" aria-labelledby="map-heading">
@@ -81,6 +85,7 @@ export default function Dashboard() {
 
           <aside className="side-panels">
             <PopulationSummary />
+            <HospitalSummary />
             <section className="panel-card config-card" aria-labelledby="config-heading">
               <div className="card-heading">
                 <div><div className="section-kicker">SCENARIO SETUP</div><h2 id="config-heading">Disaster configuration</h2></div>
