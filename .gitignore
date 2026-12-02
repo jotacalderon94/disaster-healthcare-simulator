@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+.next/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Raw datasets
+data/raw/
+
+# IDE
+.vscode/
