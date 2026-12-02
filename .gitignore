@@ -1,19 +1,38 @@
 # Python
 .venv/
+venv/
+env/
+backend/.venv/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+build/
+dist/
+*.egg-info/
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
 
 # Node.js
 node_modules/
 .next/
+out/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# Raw datasets
+# Datasets
 data/raw/
 
 # IDE
 .vscode/
+.idea/
+.DS_Store
