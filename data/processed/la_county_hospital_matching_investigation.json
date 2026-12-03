@@ -1,0 +1,4583 @@
+{
+  "dataset": "HCAI to CMS CCN matching investigation (crosswalk + investigation-only heuristics)",
+  "generated_at_utc": "2026-12-03T04:38:24.447574+00:00",
+  "prior_name_heuristic_unresolved_count": 23,
+  "currently_unresolved": [
+    {
+      "facility_id": "106190066",
+      "hospital_name": "LOS ANGELES COMMUNITY HOSPITAL AT BELLFLOWER",
+      "address": "9542 ARTESIA BOULEVARD",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "LOS ANGELES COMMUNITY HOSPITAL AT BELLFLOWER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": null,
+          "facility_name": "BELLFLOWER MEDICAL CENTER D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190110",
+      "hospital_name": "SOUTHERN CALIFORNIA HOSPITAL AT CULVER CITY",
+      "address": "3828 DELMAS TERRACE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "SOUTHERN CALIFORNIA HOSPITAL AT CULVER CITY",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": null,
+          "facility_name": "BROTMAN MEDICAL CENTER D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555874",
+          "facility_name": "SOUTHERN CALIFORNIA HOSPITAL",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": null,
+          "facility_name": "BROTMAN MEDICAL CENTER D/P CDRH",
+          "facility_type": "CHEMICAL DEPENDENCY RECOVERY HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 4,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190458",
+      "hospital_name": "KINDRED HOSPITAL - SAN GABRIEL VALLEY",
+      "address": "845 NORTH LARK ELLEN AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "KINDRED HOSPITAL - SAN GABRIEL VALLEY",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190570",
+      "hospital_name": "NORWALK COMMUNITY HOSPITAL",
+      "address": "13222 BLOOMFIELD AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "NORWALK COMMUNITY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190599",
+      "hospital_name": "KINDRED HOSPITAL PARAMOUNT",
+      "address": "16453 COLORADO AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "KINDRED HOSPITAL PARAMOUNT",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190636",
+      "hospital_name": "EMANATE HEALTH QUEEN OF THE VALLEY HOSPITAL",
+      "address": "1115 SOUTH SUNSET AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "EMANATE HEALTH QUEEN OF THE VALLEY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190646",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - MENTAL HEALTH CENTER D/P APH",
+      "address": "765 COLLEGE STREET",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "no_gach_crosswalk_row",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050138",
+          "facility_name": "KAISER FOUNDATION HOSP MENTAL HEALTH CTR D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "no_gach_crosswalk_rows_for_hcai_id"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "no_gach_crosswalk_rows_for_hcai_id",
+      "recommended_resolution": "Crosswalk has no General Acute Care Hospital row for this HCAI_ID; use distinct-part CCNs only after manual clinical review (not auto-matched here)."
+    },
+    {
+      "facility_id": "106190857",
+      "hospital_name": "WEST COVINA MEDICAL CENTER",
+      "address": "725 SOUTH ORANGE AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "WEST COVINA MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555649",
+          "facility_name": "WEST COVINA MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    }
+  ],
+  "all_facilities": [
+    {
+      "facility_id": "106190017",
+      "hospital_name": "ALHAMBRA HOSPITAL MEDICAL CENTER",
+      "address": "100 SOUTH RAYMOND AVENUE",
+      "zip_code": "91801",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050281",
+          "facility_name": "ALHAMBRA HOSPITAL MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555850",
+          "facility_name": "ALHAMBRA HOSPITAL MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050281",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "ALHAMBRA HOSPITAL MEDICAL CENTER",
+          "cms_address": "100 S RAYMOND AVE",
+          "cms_city": "ALHAMBRA",
+          "cms_zip": "91801",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050281"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190034",
+      "hospital_name": "ANTELOPE VALLEY MEDICAL CENTER",
+      "address": "1600 WEST AVENUE J",
+      "zip_code": "93534",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050056",
+          "facility_name": "ANTELOPE VALLEY MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050056",
+          "facility_name": "ANTELOPE VALLEY HOSPITAL D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050056",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "ANTELOPE VALLEY HOSPITAL",
+          "cms_address": "1600 W AVE J",
+          "cms_city": "LANCASTER",
+          "cms_zip": "93534",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050056"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190045",
+      "hospital_name": "CATALINA ISLAND MEDICAL CENTER",
+      "address": "100 FALLS CANYON ROAD",
+      "zip_code": "90704",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "051307",
+          "facility_name": "CATALINA ISLAND MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555187",
+          "facility_name": "CATALINA ISLAND MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "051307",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "CATALINA ISLAND MEDICAL CENTER",
+          "cms_address": "100 FALLS CANYON ROAD",
+          "cms_city": "AVALON",
+          "cms_zip": "90704",
+          "cms_hospital_type": "Critical Access Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "051307"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190049",
+      "hospital_name": "KINDRED HOSPITAL - BALDWIN PARK",
+      "address": "14148 FRANCISQUITO AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "052045",
+          "facility_name": "KINDRED HOSPITAL BALDWIN PARK",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "052045",
+          "facility_name": "VISTA SPECIALTY HOSPITAL OF SAN GABRIEL VALLEY D/P",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": false,
+          "ccn": "052045"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190052",
+      "hospital_name": "BARLOW RESPIRATORY HOSPITAL",
+      "address": "2000 STADIUM WAY",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "052031",
+          "facility_name": "BARLOW RESPIRATORY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": false,
+          "ccn": "052031"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190053",
+      "hospital_name": "ST. MARY MEDICAL CENTER - LONG BEACH",
+      "address": "1050 LINDEN AVENUE",
+      "zip_code": "90813",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050191",
+          "facility_name": "ST. MARY MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050191"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190066",
+      "hospital_name": "LOS ANGELES COMMUNITY HOSPITAL AT BELLFLOWER",
+      "address": "9542 ARTESIA BOULEVARD",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "LOS ANGELES COMMUNITY HOSPITAL AT BELLFLOWER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": null,
+          "facility_name": "BELLFLOWER MEDICAL CENTER D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190081",
+      "hospital_name": "ADVENTIST HEALTH WHITE MEMORIAL MONTEBELLO",
+      "address": "309 WEST BEVERLY BOULEVARD",
+      "zip_code": "90640",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050350",
+          "facility_name": "ADVENTIST HEALTH WHITE MEMORIAL MONTEBELLO",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050350",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "ADVENTIST HEALTH WHITE MEMORIAL MONTEBELLO",
+          "cms_address": "309 W BEVERLY BLVD",
+          "cms_city": "MONTEBELLO",
+          "cms_zip": "90640",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050350"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190110",
+      "hospital_name": "SOUTHERN CALIFORNIA HOSPITAL AT CULVER CITY",
+      "address": "3828 DELMAS TERRACE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "SOUTHERN CALIFORNIA HOSPITAL AT CULVER CITY",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": null,
+          "facility_name": "BROTMAN MEDICAL CENTER D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555874",
+          "facility_name": "SOUTHERN CALIFORNIA HOSPITAL",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": null,
+          "facility_name": "BROTMAN MEDICAL CENTER D/P CDRH",
+          "facility_type": "CHEMICAL DEPENDENCY RECOVERY HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 4,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190125",
+      "hospital_name": "CALIFORNIA HOSPITAL MEDICAL CENTER - LOS ANGELES",
+      "address": "1401 SOUTH GRAND AVENUE",
+      "zip_code": "90015",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050149",
+          "facility_name": "CALIFORNIA HOSPITAL MEDICAL CENTER - LOS ANGELES",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050149",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "CALIFORNIA HOSPITAL MEDICAL CENTER LA",
+          "cms_address": "1401 SOUTH GRAND AVENUE",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90015",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050149"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190137",
+      "hospital_name": "CASA COLINA HOSPITAL",
+      "address": "255 EAST BONITA AVENUE",
+      "zip_code": "91767",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050782",
+          "facility_name": "CASA COLINA HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050782",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "CASA COLINA HOSPITAL",
+          "cms_address": "255 E BONITA AVE",
+          "cms_city": "POMONA",
+          "cms_zip": "91767",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050782"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190148",
+      "hospital_name": "CENTINELA HOSPITAL MEDICAL CENTER",
+      "address": "555 EAST HARDY STREET",
+      "zip_code": "90301",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050739",
+          "facility_name": "CENTINELA HOSPITAL MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050739",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "CENTINELA HOSPITAL MEDICAL CENTER",
+          "cms_address": "555 EAST HARDY STREET",
+          "cms_city": "INGLEWOOD",
+          "cms_zip": "90301",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050739"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190155",
+      "hospital_name": "CALIFORNIA REHABILITATION INSTITUTE, LLC",
+      "address": "2070 CENTURY PARK EAST",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "053039",
+          "facility_name": "CALIFORNIA REHABILITATION INSTITUTE, LLC",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": false,
+          "ccn": "053039"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190170",
+      "hospital_name": "CHILDREN'S HOSPITAL OF LOS ANGELES",
+      "address": "4650 W. SUNSET BOULEVARD",
+      "zip_code": "90027",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "053302",
+          "facility_name": "CHILDREN'S HOSPITAL LOS ANGELES",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "053302",
+          "score": 1.0,
+          "match_reasons": [
+            "high_name_similarity",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "CHILDREN'S HOSP OF LOS ANGELES",
+          "cms_address": "4650 SUNSET BLVD, MS 108",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90027",
+          "cms_hospital_type": "Childrens",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "053302"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190176",
+      "hospital_name": "CITY OF HOPE HELFORD CLINICAL RESEARCH HOSPITAL",
+      "address": "1500 DUARTE ROAD",
+      "zip_code": "91010",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050146",
+          "facility_name": "CITY OF HOPE HELFORD CLINICAL RESEARCH HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050146",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "CITY OF HOPE HELFORD CLINICAL RESEARCH HOSPITAL",
+          "cms_address": "1500 E DUARTE ROAD",
+          "cms_city": "DUARTE",
+          "cms_zip": "91010",
+          "cms_hospital_type": "Dedicated Cancer Care",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050146"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190196",
+      "hospital_name": "KINDRED HOSPITAL - SOUTH BAY",
+      "address": "1246 WEST 155TH STREET",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "052050",
+          "facility_name": "KINDRED HOSPITAL SOUTH BAY",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": false,
+          "ccn": "052050"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190197",
+      "hospital_name": "COMMUNITY HOSPITAL OF HUNTINGTON PARK",
+      "address": "2623 EAST SLAUSON AVENUE",
+      "zip_code": "90255",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050091",
+          "facility_name": "COMMUNITY HOSPITAL OF HUNTINGTON PARK",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050091",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "COMMUNITY HOSPITAL OF HUNTINGTON PARK",
+          "cms_address": "2623 E SLAUSON AVE",
+          "cms_city": "HUNTINGTON PARK",
+          "cms_zip": "90255",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050091"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190198",
+      "hospital_name": "LOS ANGELES COMMUNITY HOSPITAL",
+      "address": "4081 EAST OLYMPIC BOULEVARD",
+      "zip_code": "90023",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050663",
+          "facility_name": "LOS ANGELES COMMUNITY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555638",
+          "facility_name": "LOS ANGELES COMMUNITY HOSPITAL D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050663",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "LOS ANGELES COMMUNITY HOSPITAL",
+          "cms_address": "4081 E OLYMPIC BLVD",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90023",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050663"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190200",
+      "hospital_name": "SAN GABRIEL VALLEY MEDICAL CENTER",
+      "address": "438 W. LAS TUNAS DRIVE",
+      "zip_code": "91776",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050132",
+          "facility_name": "SAN GABRIEL VALLEY MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555237",
+          "facility_name": "SAN GABRIEL VALLEY MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050132",
+          "facility_name": "SAN GABRIEL VALLEY MEDICAL CENTER D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050132",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "SAN GABRIEL VALLEY MEDICAL CENTER",
+          "cms_address": "438 W LAS TUNAS DRIVE",
+          "cms_city": "SAN GABRIEL",
+          "cms_zip": "91776",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 3,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050132"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190243",
+      "hospital_name": "PIH HEALTH DOWNEY HOSPITAL",
+      "address": "11500 BROOKSHIRE AVENUE",
+      "zip_code": "90241",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050393",
+          "facility_name": "PIH HEALTH DOWNEY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050139",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city"
+          ],
+          "cms_facility_name": "KAISER FOUNDATION HOSPITAL - DOWNEY",
+          "cms_address": "9333 IMPERIAL HIGHWAY",
+          "cms_city": "DOWNEY",
+          "cms_zip": "90242",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        },
+        {
+          "ccn": "050393",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "PIH HEALTH DOWNEY HOSPITAL",
+          "cms_address": "11500 BROOKSHIRE AVENUE",
+          "cms_city": "DOWNEY",
+          "cms_zip": "90241",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050393"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190256",
+      "hospital_name": "EAST LOS ANGELES DOCTORS HOSPITAL",
+      "address": "4060 WHITTIER BOULEVARD",
+      "zip_code": "90023",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050641",
+          "facility_name": "EAST LOS ANGELES DOCTORS HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555255",
+          "facility_name": "EAST LOS ANGELES DOCTORS HOSPITAL D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050641",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "EAST LOS ANGELES DOCTORS HOSPITAL",
+          "cms_address": "4060 WHITTIER BLVD",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90023",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050641"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190280",
+      "hospital_name": "ENCINO HOSPITAL MEDICAL CENTER",
+      "address": "16237 VENTURA BOULEVARD",
+      "zip_code": "91436",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050158",
+          "facility_name": "ENCINO HOSPITAL MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555380",
+          "facility_name": "ENCINO HOSPITAL MEDICAL CENTER",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050158",
+          "facility_name": "ENCINO HOSPITAL MEDICAL CENTER",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050158",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "ENCINO HOSPITAL MEDICAL CENTER",
+          "cms_address": "16237 VENTURA BLVD",
+          "cms_city": "ENCINO",
+          "cms_zip": "91436",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 3,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050158"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190298",
+      "hospital_name": "EMANATE HEALTH FOOTHILL PRESBYTERIAN HOSPITAL",
+      "address": "250 SOUTH GRAND AVENUE",
+      "zip_code": "91740",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050597",
+          "facility_name": "EMANATE HEALTH FOOTHILL PRESBYTERIAN HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050597",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "EMANATE HEALTH FOOTHILL PRESBYTERIAN HOSPITAL",
+          "cms_address": "250 S GRAND AVE",
+          "cms_city": "GLENDORA",
+          "cms_zip": "91740",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050597"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190305",
+      "hospital_name": "KINDRED HOSPITAL - LOS ANGELES",
+      "address": "5525 WEST SLAUSON AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "052032",
+          "facility_name": "KINDRED HOSPITAL - LOS ANGELES",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": false,
+          "ccn": "052032"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190315",
+      "hospital_name": "GARFIELD MEDICAL CENTER",
+      "address": "525 NORTH GARFIELD AVENUE",
+      "zip_code": "91754",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050737",
+          "facility_name": "GARFIELD MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050737",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "GARFIELD MEDICAL CENTER",
+          "cms_address": "525 N GARFIELD AVE",
+          "cms_city": "MONTEREY PARK",
+          "cms_zip": "91754",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050737"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190323",
+      "hospital_name": "ADVENTIST HEALTH GLENDALE",
+      "address": "1509 WILSON TERRACE",
+      "zip_code": "91206",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050239",
+          "facility_name": "ADVENTIST HEALTH GLENDALE",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050239",
+          "facility_name": "GLENDALE ADVENTIST MEDICAL CENTER D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555911",
+          "facility_name": "GLENDALE ADVENTIST MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050239",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "GLENDALE ADVENTIST MEDICAL CENTER",
+          "cms_address": "1509 E WILSON TERRACE",
+          "cms_city": "GLENDALE",
+          "cms_zip": "91206",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 3,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050239"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190352",
+      "hospital_name": "GREATER EL MONTE COMMUNITY HOSPITAL",
+      "address": "1701 SANTA ANITA AVENUE",
+      "zip_code": "91733",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050738",
+          "facility_name": "GREATER EL MONTE COMMUNITY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555634",
+          "facility_name": "GREATER EL MONTE COMMUNITY HOSPITAL D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050738",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "GREATER EL MONTE COMMUNITY HOSPITAL",
+          "cms_address": "1701 SANTA ANITA AVE",
+          "cms_city": "SOUTH EL MONTE",
+          "cms_zip": "91733",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050738"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190380",
+      "hospital_name": "SOUTHERN CALIFORNIA HOSPITAL AT HOLLYWOOD",
+      "address": "6245 DE LONGPRE AVENUE",
+      "zip_code": "90028",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050135",
+          "facility_name": "SOUTHERN CALIFORNIA HOSPITAL AT HOLLYWOOD",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050135",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "SOUTHERN CALIFORNIA HOSPITAL AT HOLLYWOOD",
+          "cms_address": "6245 DE LONGPRE AVE",
+          "cms_city": "HOLLYWOOD",
+          "cms_zip": "90028",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050135"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190382",
+      "hospital_name": "HOLLYWOOD PRESBYTERIAN MEDICAL CENTER",
+      "address": "1300 NORTH VERMONT AVENUE",
+      "zip_code": "90027",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050063",
+          "facility_name": "HOLLYWOOD PRESBYTERIAN MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "056311",
+          "facility_name": "HOLLYWOOD PRESBYTERIAN MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050063",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "HOLLYWOOD PRESBYTERIAN MEDICAL CENTER",
+          "cms_address": "1300 N VERMONT AVE",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90027",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050063"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190385",
+      "hospital_name": "PROVIDENCE HOLY CROSS MEDICAL CENTER",
+      "address": "15031 RINALDI STREET",
+      "zip_code": "91346",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050278",
+          "facility_name": "PROVIDENCE HOLY CROSS MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555074",
+          "facility_name": "PROVIDENCE HOLY CROSS MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050278",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "PROVIDENCE HOLY CROSS MEDICAL CENTER",
+          "cms_address": "15031 RINALDI ST",
+          "cms_city": "MISSION HILLS",
+          "cms_zip": "91346",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050278"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190392",
+      "hospital_name": "PIH HEALTH GOOD SAMARITAN HOSPITAL",
+      "address": "1225 WILSHIRE BOULEVARD",
+      "zip_code": "90017",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050471",
+          "facility_name": "PIH HEALTH GOOD SAMARITAN HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555927",
+          "facility_name": "PIH HEALTH GOOD SAMARITAN HOSPITAL D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050471",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "PIH HEALTH GOOD SAMARITAN HOSPITAL",
+          "cms_address": "1225 WILSHIRE BOULEVARD",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90017",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050471"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190400",
+      "hospital_name": "HUNTINGTON HOSPITAL",
+      "address": "100 W. CALIFORNIA BOULEVARD",
+      "zip_code": "91109",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050438",
+          "facility_name": "HUNTINGTON HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050438",
+          "facility_name": "HUNTINGTON MEMORIAL HOSPITAL D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050438",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "HUNTINGTON HOSPITAL",
+          "cms_address": "100 W  CALIFORNIA BLVD",
+          "cms_city": "PASADENA",
+          "cms_zip": "91109",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050438"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190413",
+      "hospital_name": "EMANATE HEALTH INTER-COMMUNITY HOSPITAL",
+      "address": "210 W. SAN BERNARDINO ROAD",
+      "zip_code": "91723",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050382",
+          "facility_name": "EMANATE HEALTH INTER-COMMUNITY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050382",
+          "facility_name": "EMANATE HEALTH INTER-COMMUNITY HOSPITAL, D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555610",
+          "facility_name": "EMANATE HEALTH INTER-COMMUNITY HOSPITAL, D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050382",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "EMANATE HEALTH INTER-COMMUNITY HOSPITAL",
+          "cms_address": "210 W  SAN BERNARDINO ROAD",
+          "cms_city": "COVINA",
+          "cms_zip": "91723",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 3,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050382"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190422",
+      "hospital_name": "TORRANCE MEMORIAL MEDICAL CENTER",
+      "address": "3330 LOMITA BOULEVARD",
+      "zip_code": "90509",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050351",
+          "facility_name": "TORRANCE MEMORIAL MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555599",
+          "facility_name": "TORRANCE MEMORIAL MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050351",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "TORRANCE MEMORIAL MEDICAL CENTER",
+          "cms_address": "3330 LOMITA BLVD",
+          "cms_city": "TORRANCE",
+          "cms_zip": "90509",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050351"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190429",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - LOS ANGELES",
+      "address": "4867 SUNSET BOULEVARD",
+      "zip_code": "90027",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "KAISER FOUNDATION HOSPITALS-LOS ANGELES MEDICAL CENTER ESRD",
+          "facility_type": "END STAGE RENAL DISEASE",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050138",
+          "facility_name": "KAISER FOUNDATION HOSPITAL - LOS ANGELES",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050138",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "KAISER FOUNDATION HOSPITAL - LOS ANGELES",
+          "cms_address": "4867 SUNSET BLVD",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90027",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050138"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190431",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - SOUTH BAY",
+      "address": "25825 SOUTH VERMONT AVENUE",
+      "zip_code": "90710",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050411",
+          "facility_name": "KAISER FOUNDATION HOSPITAL - SOUTH BAY",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050411",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "KAISER FOUNDATION HOSPITAL - SOUTH BAY",
+          "cms_address": "25825 SOUTH VERMONT AVENUE",
+          "cms_city": "HARBOR CITY",
+          "cms_zip": "90710",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050411"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190432",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - PANORAMA CITY",
+      "address": "13652 CANTARA STREET",
+      "zip_code": "91402",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050137",
+          "facility_name": "KAISER FOUNDATION HOSPITAL - PANORAMA CITY",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050137",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "KAISER FOUNDATION HOSPITAL - PANORAMA CITY",
+          "cms_address": "13652 CANTARA ST",
+          "cms_city": "PANORAMA CITY",
+          "cms_zip": "91402",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050137"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190434",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - WEST LA",
+      "address": "6041 CADILLAC AVENUE",
+      "zip_code": "90034",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050561",
+          "facility_name": "KAISER FOUNDATION HOSPITAL-WEST LA",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050561",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "KAISER FOUNDATION HOSPITAL - WEST LA",
+          "cms_address": "6041 CADILLAC AVE",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90034",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050561"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190449",
+      "hospital_name": "VISTA SPECIALTY HOSPITAL OF LA MIRADA",
+      "address": "14900 IMPERIAL HIGHWAY",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "052038",
+          "facility_name": "KINDRED HOSPITAL - LA MIRADA",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": false,
+          "ccn": "052038"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190458",
+      "hospital_name": "KINDRED HOSPITAL - SAN GABRIEL VALLEY",
+      "address": "845 NORTH LARK ELLEN AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "KINDRED HOSPITAL - SAN GABRIEL VALLEY",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190470",
+      "hospital_name": "PROVIDENCE LITTLE COMPANY OF MARY MEDICAL CENTER TORRANCE",
+      "address": "4101 TORRANCE BOULEVARD",
+      "zip_code": "90503",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050353",
+          "facility_name": "PROVIDENCE LITTLE COMPANY OF MARY MEDICAL CENTER TORRANCE",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050353",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "PROVIDENCE LITTLE COMPANY OF MARY MED CTR TORRANCE",
+          "cms_address": "4101 TORRANCE BLVD",
+          "cms_city": "TORRANCE",
+          "cms_zip": "90503",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050353"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190500",
+      "hospital_name": "CEDARS-SINAI MARINA HOSPITAL",
+      "address": "4650 LINCOLN BOULEVARD",
+      "zip_code": "90292",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050740",
+          "facility_name": "CEDARS-SINAI MARINA HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050740",
+          "facility_name": "MARINA DEL REY HOSPITAL D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050740"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190517",
+      "hospital_name": "PROVIDENCE CEDARS-SINAI TARZANA MEDICAL CENTER",
+      "address": "18321 CLARK STREET",
+      "zip_code": "91356",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050761",
+          "facility_name": "PROVIDENCE CEDARS-SINAI TARZANA MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050761",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "PROVIDENCE CEDARS SINAI TARZANA MEDICAL CENTER",
+          "cms_address": "18321 CLARK STREET",
+          "cms_city": "TARZANA",
+          "cms_zip": "91356",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050761"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190521",
+      "hospital_name": "MEMORIAL HOSPITAL OF GARDENA",
+      "address": "1145 W. REDONDO BEACH BLVD.",
+      "zip_code": "90247",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050468",
+          "facility_name": "MEMORIAL HOSPITAL OF GARDENA",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555441",
+          "facility_name": "MEMORIAL HOSPITAL OF GARDENA D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050468",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "MEMORIAL HOSPITAL OF GARDENA",
+          "cms_address": "1145 W REDONDO BEACH BLVD",
+          "cms_city": "GARDENA",
+          "cms_zip": "90247",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050468"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190522",
+      "hospital_name": "GLENDALE MEMORIAL HOSPITAL AND HEALTH CENTER",
+      "address": "1420 SOUTH CENTRAL AVENUE",
+      "zip_code": "91204",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050058",
+          "facility_name": "GLENDALE MEMORIAL HOSPITAL AND HEALTH CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050058",
+          "facility_name": "GLENDALE MEMORIAL HOSPITAL AND HEALTH CTR. D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050058",
+          "facility_name": "GLENDALE MEMORIAL HOSPITAL AND HEALTH CTR. D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050239",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city"
+          ],
+          "cms_facility_name": "GLENDALE ADVENTIST MEDICAL CENTER",
+          "cms_address": "1509 E WILSON TERRACE",
+          "cms_city": "GLENDALE",
+          "cms_zip": "91206",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 3,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050058"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190524",
+      "hospital_name": "MISSION COMMUNITY HOSPITAL - PANORAMA CAMPUS",
+      "address": "14850 ROSCOE BOULEVARD",
+      "zip_code": "91402",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050704",
+          "facility_name": "MISSION COMMUNITY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050704",
+          "facility_name": "MISSION COMMUNITY HOSPITAL-PANORAMA CAMPUS-D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050704"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190525",
+      "hospital_name": "MEMORIALCARE LONG BEACH MEDICAL CENTER",
+      "address": "2801 ATLANTIC AVENUE",
+      "zip_code": "90806",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050485",
+          "facility_name": "MEMORIALCARE LONG BEACH MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050485",
+          "facility_name": "LONG BEACH MEMORIAL MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050485",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "MEMORIALCARE LONG BEACH MEDICAL CENTER",
+          "cms_address": "2801 ATLANTIC AVE",
+          "cms_city": "LONG BEACH",
+          "cms_zip": "90806",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050485"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190529",
+      "hospital_name": "USC ARCADIA HOSPITAL",
+      "address": "300 WEST HUNTINGTON DRIVE",
+      "zip_code": "91007",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050238",
+          "facility_name": "USC ARCADIA HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050238",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "USC ARCADIA HOSPITAL",
+          "cms_address": "300 W HUNTINGTON DR",
+          "cms_city": "ARCADIA",
+          "cms_zip": "91007",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050238"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190547",
+      "hospital_name": "MONTEREY PARK HOSPITAL",
+      "address": "900 SOUTH ATLANTIC BOULEVARD",
+      "zip_code": "91754",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050736",
+          "facility_name": "MONTEREY PARK HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050736",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "MONTEREY PARK HOSPITAL",
+          "cms_address": "900 S ATLANTIC BLVD",
+          "cms_city": "MONTEREY PARK",
+          "cms_zip": "91754",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050736"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190555",
+      "hospital_name": "CEDARS-SINAI MEDICAL CENTER",
+      "address": "8700 BEVERLY BOULEVARD",
+      "zip_code": "90048",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050625",
+          "facility_name": "CEDARS-SINAI MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050625",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "CEDARS-SINAI MEDICAL CENTER",
+          "cms_address": "8700 BEVERLY BLVD",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90048",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050625"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190568",
+      "hospital_name": "NORTHRIDGE HOSPITAL MEDICAL CENTER",
+      "address": "18300 ROSCOE BOULEVARD",
+      "zip_code": "91325",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050116",
+          "facility_name": "NORTHRIDGE HOSPITAL MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050116",
+          "facility_name": "NORTHRIDGE HOSPITAL MEDICAL CENTER D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050116",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "NORTHRIDGE HOSPITAL MEDICAL CENTER",
+          "cms_address": "18300 ROSCOE BLVD",
+          "cms_city": "NORTHRIDGE",
+          "cms_zip": "91325",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050116"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190570",
+      "hospital_name": "NORWALK COMMUNITY HOSPITAL",
+      "address": "13222 BLOOMFIELD AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "NORWALK COMMUNITY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190587",
+      "hospital_name": "COLLEGE MEDICAL CENTER",
+      "address": "2776 PACIFIC AVENUE",
+      "zip_code": "90806",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050776",
+          "facility_name": "COLLEGE MEDICAL CENTER",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050776",
+          "facility_name": "COLLEGE MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050776",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "COLLEGE MEDICAL CENTER",
+          "cms_address": "2776 PACIFIC AVENUE",
+          "cms_city": "LONG BEACH",
+          "cms_zip": "90806",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050776"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190599",
+      "hospital_name": "KINDRED HOSPITAL PARAMOUNT",
+      "address": "16453 COLORADO AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "KINDRED HOSPITAL PARAMOUNT",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190630",
+      "hospital_name": "POMONA VALLEY HOSPITAL MEDICAL CENTER",
+      "address": "1798 NORTH GAREY AVENUE",
+      "zip_code": "91767",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050231",
+          "facility_name": "POMONA VALLEY HOSPITAL MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050231",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "POMONA VALLEY HOSPITAL MEDICAL CENTER",
+          "cms_address": "1798 N GAREY AVE",
+          "cms_city": "POMONA",
+          "cms_zip": "91767",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050231"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190631",
+      "hospital_name": "PIH HEALTH WHITTIER HOSPITAL",
+      "address": "12401 WASHINGTON BLVD.",
+      "zip_code": "90602",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050169",
+          "facility_name": "PIH HEALTH WHITTIER HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555654",
+          "facility_name": "PRESBYTERIAN INTERCOMMUNITY HOSPITAL D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050169",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "PIH HEALTH HOSPITAL-WHITTIER",
+          "cms_address": "12401 WASHINGTON BLVD",
+          "cms_city": "WHITTIER",
+          "cms_zip": "90602",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        },
+        {
+          "ccn": "050735",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city"
+          ],
+          "cms_facility_name": "WHITTIER HOSPITAL MEDICAL CENTER",
+          "cms_address": "9080 COLIMA RD",
+          "cms_city": "WHITTIER",
+          "cms_zip": "90605",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050169"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190636",
+      "hospital_name": "EMANATE HEALTH QUEEN OF THE VALLEY HOSPITAL",
+      "address": "1115 SOUTH SUNSET AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "EMANATE HEALTH QUEEN OF THE VALLEY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190646",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - MENTAL HEALTH CENTER D/P APH",
+      "address": "765 COLLEGE STREET",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "no_gach_crosswalk_row",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050138",
+          "facility_name": "KAISER FOUNDATION HOSP MENTAL HEALTH CTR D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "no_gach_crosswalk_rows_for_hcai_id"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "no_gach_crosswalk_rows_for_hcai_id",
+      "recommended_resolution": "Crosswalk has no General Acute Care Hospital row for this HCAI_ID; use distinct-part CCNs only after manual clinical review (not auto-matched here)."
+    },
+    {
+      "facility_id": "106190661",
+      "hospital_name": "L.A. DOWNTOWN MEDICAL CENTER",
+      "address": "1711 WEST TEMPLE STREET",
+      "zip_code": "90026",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050763",
+          "facility_name": "L.A. DOWNTOWN MEDICAL CENTER-D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050763",
+          "facility_name": "L.A. DOWNTOWN MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050763",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "L A DOWNTOWN MEDICAL CENTER",
+          "cms_address": "1711 WEST TEMPLE STREET",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90026",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050763"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190673",
+      "hospital_name": "SAN DIMAS COMMUNITY HOSPITAL",
+      "address": "1350 WEST COVINA BOULEVARD",
+      "zip_code": "91773",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050588",
+          "facility_name": "SAN DIMAS COMMUNITY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050588",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "SAN DIMAS COMMUNITY HOSPITAL",
+          "cms_address": "1350 W COVINA BLVD",
+          "cms_city": "SAN DIMAS",
+          "cms_zip": "91773",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050588"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190680",
+      "hospital_name": "PROVIDENCE LITTLE COMPANY OF MARY MC - SAN PEDRO",
+      "address": "1300 WEST SEVENTH STREET",
+      "zip_code": "90732",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050078",
+          "facility_name": "PROVIDENCE LITTLE COMPANY OF MARY MEDICAL CENTER SAN PEDRO",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050078",
+          "facility_name": "PROVIDENCE LITTLE COMPANY OF MARY RECOVERY CENTER",
+          "facility_type": "CHEMICAL DEPENDENCY RECOVERY HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050078",
+          "facility_name": "PROVIDENCE LITTLE COMPANY OF MARY MEDICAL CENTER SAN PEDRO",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 3,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050078"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190687",
+      "hospital_name": "SANTA MONICA - UCLA MEDICAL CENTER AND ORTHOPAEDIC HOSPITAL",
+      "address": "1250 16TH STREET",
+      "zip_code": "90404",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050112",
+          "facility_name": "SANTA MONICA - UCLA MEDICAL CENTER AND ORTHOPAEDIC HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050112",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "SANTA MONICA - UCLA MED CTR & ORTHOPAEDIC HOSPITAL",
+          "cms_address": "1250 16TH STREET",
+          "cms_city": "SANTA MONICA",
+          "cms_zip": "90404",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050112"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190696",
+      "hospital_name": "PACIFICA HOSPITAL OF THE VALLEY",
+      "address": "9449 SAN FERNANDO ROAD",
+      "zip_code": "91352",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050378",
+          "facility_name": "PACIFICA HOSPITAL OF THE VALLEY",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555217",
+          "facility_name": "PACIFICA HOSPITAL OF THE VALLEY D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050378",
+          "facility_name": "PACIFICA HOSPITAL OF THE VALLEY D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050378",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "PACIFICA HOSPITAL OF THE VALLEY",
+          "cms_address": "9449 SAN FERNANDO RD",
+          "cms_city": "SUN VALLEY",
+          "cms_zip": "91352",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 3,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050378"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190708",
+      "hospital_name": "SHERMAN OAKS HOSPITAL",
+      "address": "4929 VAN NUYS BOULEVARD",
+      "zip_code": "91403",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050755",
+          "facility_name": "SHERMAN OAKS HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555885",
+          "facility_name": "SHERMAN OAKS HOSPITAL",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050755",
+          "facility_name": "SHERMAN OAKS HOSPITAL AND HEALTH CENTER, D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050755",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "SHERMAN OAKS HOSPITAL",
+          "cms_address": "4929 VAN NUYS BLVD",
+          "cms_city": "SHERMAN OAKS",
+          "cms_zip": "91403",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 3,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050755"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190754",
+      "hospital_name": "ST. FRANCIS MEDICAL CENTER",
+      "address": "3630 E. IMPERIAL HIGHWAY",
+      "zip_code": "90262",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050104",
+          "facility_name": "ST. FRANCIS MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050104",
+          "facility_name": "SAINT FRANCIS MEDICAL CENTER D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050104",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "SAINT FRANCIS MEDICAL CENTER",
+          "cms_address": "3630 EAST IMPERIAL HIGHWAY",
+          "cms_city": "LYNWOOD",
+          "cms_zip": "90262",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050104"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190756",
+      "hospital_name": "SAINT JOHN'S HEALTH CENTER",
+      "address": "2121 SANTA MONICA BLVD.",
+      "zip_code": "90404",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050290",
+          "facility_name": "SAINT JOHN'S HEALTH CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050290",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "SAINT JOHN'S HEALTH CENTER",
+          "cms_address": "2121 SANTA MONICA BLVD",
+          "cms_city": "SANTA MONICA",
+          "cms_zip": "90404",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050290"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190758",
+      "hospital_name": "PROVIDENCE SAINT JOSEPH MEDICAL CENTER",
+      "address": "501 S BUENA VISTA STREET",
+      "zip_code": "91505",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050235",
+          "facility_name": "PROVIDENCE SAINT JOSEPH MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050235",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "PROVIDENCE SAINT JOSEPH MEDICAL CTR",
+          "cms_address": "501 SOUTH BUENA VISTA STREET",
+          "cms_city": "BURBANK",
+          "cms_zip": "91505",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050235"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190796",
+      "hospital_name": "RONALD REAGAN UCLA MEDICAL CENTER",
+      "address": "757 WESTWOOD PLAZA",
+      "zip_code": "90095",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050262",
+          "facility_name": "RONALD REAGAN UCLA MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050262",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "RONALD REAGAN UCLA MEDICAL CENTER",
+          "cms_address": "757 WESTWOOD PLAZA",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90095",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050262"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190812",
+      "hospital_name": "VALLEY PRESBYTERIAN HOSPITAL",
+      "address": "15107 VANOWEN STREET",
+      "zip_code": "91405",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050126",
+          "facility_name": "VALLEY PRESBYTERIAN HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050126",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "VALLEY PRESBYTERIAN HOSPITAL",
+          "cms_address": "15107 VANOWEN ST",
+          "cms_city": "VAN NUYS",
+          "cms_zip": "91405",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050126"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190818",
+      "hospital_name": "USC VERDUGO HILLS HOSPITAL",
+      "address": "1812 VERDUGO BOULEVARD",
+      "zip_code": "91208",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050124",
+          "facility_name": "USC VERDUGO HILLS HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050124",
+          "facility_name": "VERDUGO HILLS HOSPITAL D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050124",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "USC VERDUGO HILLS HOSPITAL",
+          "cms_address": "1812 VERDUGO BLVD",
+          "cms_city": "GLENDALE",
+          "cms_zip": "91208",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050124"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190857",
+      "hospital_name": "WEST COVINA MEDICAL CENTER",
+      "address": "725 SOUTH ORANGE AVENUE",
+      "zip_code": null,
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "unmatched",
+      "issue_class": "gach_licensed_only_no_medicare_ccn",
+      "crosswalk_candidates": [
+        {
+          "ccn": null,
+          "facility_name": "WEST COVINA MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED ONLY",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555649",
+          "facility_name": "WEST COVINA MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "gach_present_but_licensed_only_without_medicare_certification"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": null
+      },
+      "reason_for_status": "gach_present_but_licensed_only_without_medicare_certification",
+      "recommended_resolution": "Crosswalk lists a GACH row as LICENSED ONLY with no Medicare CCN; Facility_Affiliation cannot be joined without a certified CCN."
+    },
+    {
+      "facility_id": "106190859",
+      "hospital_name": "UCLA WEST VALLEY MEDICAL CENTER",
+      "address": "7300 MEDICAL CENTER DRIVE, BLDG A",
+      "zip_code": "91307",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050481",
+          "facility_name": "UCLA WEST VALLEY MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050481",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "UCLA WEST VALLEY MEDICAL CENTER",
+          "cms_address": "7300 MEDICAL CENTER DR",
+          "cms_city": "WEST HILLS",
+          "cms_zip": "91307",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050481"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190878",
+      "hospital_name": "ADVENTIST HEALTH WHITE MEMORIAL",
+      "address": "1720 E. CESAR E. CHAVEZ AVENUE",
+      "zip_code": "90033",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050103",
+          "facility_name": "ADVENTIST HEALTH WHITE MEMORIAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555312",
+          "facility_name": "WHITE MEMORIAL MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050103",
+          "facility_name": "WHITE MEMORIAL MEDICAL CENTER D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050103",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "ADVENTIST HEALTH WHITE MEMORIAL",
+          "cms_address": "1720 CESAR E CHAVEZ AVENUE",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90033",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 3,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050103"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190883",
+      "hospital_name": "WHITTIER HOSPITAL MEDICAL CENTER",
+      "address": "9080 COLIMA ROAD",
+      "zip_code": "90605",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050735",
+          "facility_name": "WHITTIER HOSPITAL MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "555589",
+          "facility_name": "WHITTIER HOSPITAL MEDICAL CENTER D/P SNF",
+          "facility_type": "SKILLED NURSING FACILITY",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050169",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city"
+          ],
+          "cms_facility_name": "PIH HEALTH HOSPITAL-WHITTIER",
+          "cms_address": "12401 WASHINGTON BLVD",
+          "cms_city": "WHITTIER",
+          "cms_zip": "90602",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        },
+        {
+          "ccn": "050735",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "WHITTIER HOSPITAL MEDICAL CENTER",
+          "cms_address": "9080 COLIMA RD",
+          "cms_city": "WHITTIER",
+          "cms_zip": "90605",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050735"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106190949",
+      "hospital_name": "HENRY MAYO NEWHALL HOSPITAL",
+      "address": "23845 MCBEAN PARKWAY",
+      "zip_code": "91355",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050624",
+          "facility_name": "HENRY MAYO NEWHALL HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050624",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "HENRY MAYO NEWHALL  HOSPITAL",
+          "cms_address": "23845  MCBEAN PKWY",
+          "cms_city": "VALENCIA",
+          "cms_zip": "91355",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050624"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106191216",
+      "hospital_name": "USC KENNETH NORRIS JR. CANCER HOSPITAL",
+      "address": "1441 EASTLAKE AVENUE",
+      "zip_code": "90089",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050660",
+          "facility_name": "USC KENNETH NORRIS JR. CANCER HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050660",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "USC KENNETH NORRIS JR CANCER HOSPITAL",
+          "cms_address": "1441 EASTLAKE AVE",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90089",
+          "cms_hospital_type": "Dedicated Cancer Care",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050660"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106191227",
+      "hospital_name": "LAC/HARBOR-UCLA MEDICAL CENTER",
+      "address": "1000 WEST CARSON STREET",
+      "zip_code": "90509",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050376",
+          "facility_name": "LAC/HARBOR UCLA MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050376",
+          "facility_name": "LAC/HARBOR-UCLA MEDICAL CENTER D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050376",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number"
+          ],
+          "cms_facility_name": "LAC/HARBOR-UCLA MED CENTER",
+          "cms_address": "1000 W CARSON ST",
+          "cms_city": "TORRANCE",
+          "cms_zip": "90509",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050376"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106191228",
+      "hospital_name": "LOS ANGELES GENERAL MEDICAL CENTER",
+      "address": "2051 MARENGO STREET, ROOM C2K100",
+      "zip_code": "90033",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050373",
+          "facility_name": "LOS ANGELES GENERAL MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050373",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "partial_address"
+          ],
+          "cms_facility_name": "LOS ANGELES GENERAL MEDICAL CENTER",
+          "cms_address": "2051 MARENGO ST, ROOM C2K100",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90033",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050373"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106191230",
+      "hospital_name": "MARTIN LUTHER KING, JR. COMMUNITY HOSPITAL",
+      "address": "1680 EAST 120TH STREET",
+      "zip_code": "90059",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050779",
+          "facility_name": "MARTIN LUTHER KING, JR. COMMUNITY HOSPITAL",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050779",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "MARTIN LUTHER KING, JR. COMMUNITY HOSPITAL",
+          "cms_address": "1680 EAST 120TH STREET",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90059",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050779"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106191231",
+      "hospital_name": "LOS ANGELES COUNTY OLIVE VIEW-UCLA MEDICAL CENTER",
+      "address": "14445 OLIVE VIEW DRIVE",
+      "zip_code": "91342",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050040",
+          "facility_name": "LAC/OLIVE VIEW-UCLA MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050040",
+          "facility_name": "LOS ANGELES COUNTY OLIVE VIEW-UCLA MED CTR D/P APH",
+          "facility_type": "ACUTE PSYCHIATRIC HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050040",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "LAC/OLIVE VIEW-UCLA MEDICAL CENTER",
+          "cms_address": "14445 OLIVE VIEW DRIVE",
+          "cms_city": "SYLMAR",
+          "cms_zip": "91342",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050040"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106191306",
+      "hospital_name": "LAC/RANCHO LOS AMIGOS NATIONAL REHAB CENTER",
+      "address": "7601 EAST IMPERIAL HIGHWAY",
+      "zip_code": "90242",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050717",
+          "facility_name": "LAC/RANCHO LOS AMIGOS NATIONAL REHABILITATION CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050717",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "LAC/RANCHO LOS AMIGOS NATIONAL REHABILITATION  CTR",
+          "cms_address": "7601 EAST IMPERIAL HIGHWAY",
+          "cms_city": "DOWNEY",
+          "cms_zip": "90242",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050717"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106191450",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - WOODLAND HILLS",
+      "address": "5601 DE SOTO AVENUE",
+      "zip_code": "91367",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "052381",
+          "facility_name": "KAISER FOUNDATION HOSPITAL, WOOLAND HILLS/PD",
+          "facility_type": "END STAGE RENAL DISEASE",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050677",
+          "facility_name": "KAISER FOUNDATION HOSPITAL - WOODLAND HILLS",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050677",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "KAISER FOUNDATION HOSPITAL - WOODLAND HILLS",
+          "cms_address": "5601 DE SOTO AVENUE",
+          "cms_city": "WOODLAND HILLS",
+          "cms_zip": "91367",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050677"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106194219",
+      "hospital_name": "KECK HOSPITAL OF USC",
+      "address": "1500 SAN PABLO STREET",
+      "zip_code": "90033",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050696",
+          "facility_name": "KECK HOSPITAL OF USC",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050696",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "KECK HOSPITAL OF USC",
+          "cms_address": "1500 SAN PABLO STREET",
+          "cms_city": "LOS ANGELES",
+          "cms_zip": "90033",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050696"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106196035",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - BALDWIN PARK",
+      "address": "1011 BALDWIN PARK BLVD.",
+      "zip_code": "91706",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "052399",
+          "facility_name": "KAISER FOUNDAION HOSPITAL BALDWIN PARK ESRD",
+          "facility_type": "END STAGE RENAL DISEASE",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        },
+        {
+          "ccn": "050723",
+          "facility_name": "KAISER FOUNDATION HOSPITAL - BALDWIN PARK",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050723",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "KAISER FOUNDATION HOSPITAL - BALDWIN PARK",
+          "cms_address": "1011 BALDWIN PARK BLVD",
+          "cms_city": "BALDWIN PARK",
+          "cms_zip": "91706",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 2,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050723"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106196168",
+      "hospital_name": "MEMORIALCARE MILLER CHILDREN'S & WOMEN'S HOSPITAL LONG BEACH",
+      "address": "2801 ATLANTIC AVENUE",
+      "zip_code": "90806",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "053309",
+          "facility_name": "MEMORIALCARE MILLER CHILDREN'S & WOMEN'S HOSPITAL LONG BEACH",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": null,
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "053309"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106196403",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - DOWNEY",
+      "address": "9333 IMPERIAL HIGHWAY",
+      "zip_code": "90242",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050139",
+          "facility_name": "KAISER FOUNDATION HOSPITAL-DOWNEY",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050139",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "KAISER FOUNDATION HOSPITAL - DOWNEY",
+          "cms_address": "9333 IMPERIAL HIGHWAY",
+          "cms_city": "DOWNEY",
+          "cms_zip": "90242",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        },
+        {
+          "ccn": "050393",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city"
+          ],
+          "cms_facility_name": "PIH HEALTH DOWNEY HOSPITAL",
+          "cms_address": "11500 BROOKSHIRE AVENUE",
+          "cms_city": "DOWNEY",
+          "cms_zip": "90241",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050139"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    },
+    {
+      "facility_id": "106196405",
+      "hospital_name": "PALMDALE REGIONAL MEDICAL CENTER",
+      "address": "38600 MEDICAL CENTER DRIVE",
+      "zip_code": "93552",
+      "facility_type": "General Acute Care Hospital",
+      "match_status": "matched",
+      "issue_class": "resolved",
+      "crosswalk_candidates": [
+        {
+          "ccn": "050204",
+          "facility_name": "PALMDALE REGIONAL MEDICAL CENTER",
+          "facility_type": "GENERAL ACUTE CARE HOSPITAL",
+          "licensed_certified": "LICENSED AND CERTIFIED",
+          "license_status": "ACTIVE"
+        }
+      ],
+      "heuristic_cms_candidates": [
+        {
+          "ccn": "050204",
+          "score": 1.0,
+          "match_reasons": [
+            "normalized_name_equality",
+            "same_city",
+            "matching_street_number",
+            "exact_address"
+          ],
+          "cms_facility_name": "PALMDALE REGIONAL MEDICAL CENTER",
+          "cms_address": "38600 MEDICAL CENTER DRIVE",
+          "cms_city": "PALMDALE",
+          "cms_zip": "93552",
+          "cms_hospital_type": "Acute Care Hospitals",
+          "source": "heuristic_investigation_only"
+        }
+      ],
+      "matching_evidence": {
+        "crosswalk_reasons": [
+          "elms_aspen_oshpd_crosswalk",
+          "unique_medicare_certified_gach_ccn"
+        ],
+        "crosswalk_row_count": 1,
+        "cms_hospital_presence": {
+          "listed_in_cms_hospital_general_information": true,
+          "ccn": "050204"
+        }
+      },
+      "reason_for_status": "unique_medicare_certified_gach_ccn",
+      "recommended_resolution": "Use GACH CCN from ELMS-ASPEN-OSHPD crosswalk for Facility_Affiliation join."
+    }
+  ]
+}
