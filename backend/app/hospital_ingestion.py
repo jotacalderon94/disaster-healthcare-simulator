@@ -96,7 +96,7 @@ IMPORTANT_MISSING_FIELDS = {
     "intensive_care_licensed_bed_days": "IC_LIC_BED_DAYS",
     "intensive_care_census_days": "IC_CEN_DAYS",
     "annual_emergency_department_visits": "ER_TRAFFIC_TOT",
-    "emergency_treatment_stations": "EMER_MED_TREAT_STATIONS_ON_1231",
+    "emergency_treatment_stations_dec_31": "EMER_MED_TREAT_STATIONS_ON_1231",
     "admissions_from_emergency_department": "ADMITTED_FROM_EMER_DEPT_TOT",
 }
 
@@ -626,6 +626,7 @@ def _data_summary(features: list[dict[str, Any]]) -> dict[str, Any]:
         "general_acute_care_licensed_beds": reported_total("general_acute_care_licensed_beds"),
         "intensive_care_licensed_beds": reported_total("intensive_care_licensed_beds"),
         "burn_care_licensed_beds": reported_total("burn_care_licensed_beds"),
+        "total_reported_emergency_treatment_stations": reported_total("emergency_treatment_stations_dec_31"),
         "bed_capacity_categories_are_non_additive": True,
         "missing_data_counts": missing_data,
         "historical_utilization_indicators": {

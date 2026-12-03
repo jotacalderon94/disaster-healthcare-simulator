@@ -16,12 +16,12 @@ HCAI describes this dataset as annual hospital reporting for the prior calendar 
 | `LIC_CAT`, `LICENSE_STATUS`, `FACILITY_LEVEL`, `FAC_OPERATED_THIS_YR` | `license_category`, `license_status`, `facility_level`, `operated_during_2025` | Filter requires Los Angeles, General Acute Care Hospital, Open, and Yes. |
 | `LIC_ED_LEV_BEGIN`, `LIC_ED_LEV_END` | `emergency_department_level_jan_1`, `emergency_department_level_dec_31` | Retain the year-end level as the ED classification for the network view. |
 | `TRAUMA_CTR`, `EMSA_TRAUMA_DESIGNATION`, `EMSA_TRAUMA_DESIGNATION_PEDIATRIC` | `trauma_center_designation`, `emsa_trauma_designation_year_end`, `pediatric_trauma_designation_year_end` | Keep source classifications separately; use EMSA year-end designation first in map detail. |
-| `TOT_LIC_BEDS`, `GAC_SUBTOT_LIC_BEDS`, `MED_SURG_LIC_BEDS`, `IC_LIC_BEDS`, `BURN_LIC_BEDS` | `total_licensed_beds`, `general_acute_care_licensed_beds`, `medical_surgical_licensed_beds`, `intensive_care_licensed_beds`, `burn_care_licensed_beds` | Licensed bed snapshots, not staffed beds. Categories can overlap. |
+| `TOT_LIC_BEDS`, `GAC_SUBTOT_LIC_BEDS`, `MED_SURG_LIC_BEDS`, `IC_LIC_BEDS`, `BURN_LIC_BEDS` | `total_licensed_beds`, `general_acute_care_licensed_beds`, `medical_surgical_licensed_beds`, `intensive_care_licensed_beds`, `burn_care_licensed_beds` | Licensed bed snapshots, not staffed beds. Total and GAC overlap; ICU, medical/surgical, and burn are GAC designations and must not be added to the GAC subtotal. |
 | `TOT_LIC_BED_DAYS`, `GAC_SUBTOT_LIC_BED_DAYS`, `IC_LIC_BED_DAYS` | corresponding `*_licensed_bed_days` properties | Annual/period bed-day denominators. |
 | `GAC_SUBTOT_CEN_DAYS`, `IC_CEN_DAYS` | `general_acute_care_census_days`, `intensive_care_census_days` | Annual/period patient census-day numerators. |
 | `ER_TRAFFIC_TOT` | `annual_emergency_department_visits` | Source-reported period total. |
 | `EMS_VISITS_NON_URGENT_TOT`, `EMS_VISITS_URGENT_TOT`, `EMS_VISITS_MODERATE_TOT`, `EMS_VISITS_SEVERE_TOT`, `EMS_VISITS_CRITICAL_TOT` | `emergency_visits_by_severity` | Keep source categories in their own keys; do not infer missing values. |
-| `EMER_MED_TREAT_STATIONS_ON_1231` | `emergency_treatment_stations_dec_31` | End-of-year snapshot. |
+| `EMER_MED_TREAT_STATIONS_ON_1231` | `emergency_treatment_stations_dec_31` | End-of-year snapshot; copied from the latest reporting period and not derived. |
 | `ADMITTED_FROM_EMER_DEPT_TOT` | `admissions_from_emergency_department` | Period total. |
 
 Blank source cells become JSON `null`. Explicit suppression markers are counted and converted to null. No unavailable value is filled with zero. The 2025 workbook's relevant bed, ED, and trauma fields contain no explicit suppression markers; missing counts below refer to blank fields.
@@ -49,7 +49,7 @@ Every filtered reporting hospital remains in the GeoJSON, including facilities w
 
 ## Historical indicators
 
-For each reporting facility, `reported_operating_days` is the union length of its report periods. For the unique partial-year facility the two periods span all 365 days with no gap.
+For each reporting facility, `reported_operating_days` is the union length of its report periods. For the unique partial-year facility the two periods span all 365 days with no gap. HCAI's annual utilization instructions identify nine bed designations within General Acute Care (lines 1–9) and state that the GAC subtotal (line 15) is their sum. Intensive Care is designation line 4, so ICU beds and utilization are included in the GAC subtotal. The 2025 workbook's Tips tab says there were no changes to the report form. This supports treating ICU as a subset of GAC; P0.2 derives non-ICU GAC as GAC minus ICU and checks derived occupied-bed consistency before estimating availability. See the [HCAI utilization report instructions and form](https://reports.siera.hcai.ca.gov/).
 
 ```text
 GAC occupancy proxy = GAC census days / GAC licensed bed days
@@ -63,7 +63,7 @@ Missing inputs produce null. A zero bed-day denominator produces a null occupanc
 
 ## Data quality snapshot
 
-For the 87 output hospitals, missing values are: total licensed beds 1; GAC beds 2; medical/surgical, ICU, and burn beds 0 each; GAC bed-days 2; GAC census days 3; ICU bed-days 0; ICU census days 5; ED traffic 20; ED treatment stations 87; ED admissions 19. The 87 missing ED treatment-station values reflect source availability and should not be interpreted as zero stations. All 87 coordinates pass WGS84 range validation. IDs are unique after consolidation. Annual capacity totals in summary are sums of reported values only (with no imputation); total, GAC, ICU, and burn categories overlap and must not be added together.
+For the 87 output hospitals, missing values are: total licensed beds 1; GAC beds 2; medical/surgical, ICU, and burn beds 0 each; total bed-days 1; GAC bed-days 2; GAC census days 3; ICU bed-days 0; ICU census days 5; ED visits 20; ED treatment stations 16; ED admissions 19. The current GeoJSON reports 71 treatment-station values (including 3 explicit zeros) totaling 2,188. Missing stations are not zero. Metadata uses the exact GeoJSON property key `emergency_treatment_stations_dec_31` and is regenerated by the ingestion pipeline. All 87 coordinates pass WGS84 range validation. IDs are unique after consolidation. Annual capacity totals are sums of reported values only (with no imputation); capacity categories overlap and must not be added together.
 
 ## Regenerate and consume
 
@@ -86,6 +86,6 @@ The operation is offline and reproducible; FastAPI never opens Excel or makes an
 
 1. `hospital_ingestion.py` reads the workbook tabs and validates expected headers.
 2. It removes the footer, filters to open, operating Los Angeles GACH reports, parses nullable metrics, and resolves only verified non-overlapping partial-year duplicates.
-3. It validates coordinates and calculates transparent historical ratios, flags suspicious records, then writes one GeoJSON Point per facility plus metadata.
+3. It validates coordinates and calculates transparent historical ratios, flags suspicious records, then writes one GeoJSON Point per facility plus metadata. Missing counts use GeoJSON property names so field availability is auditable.
 4. FastAPI serves these files unchanged from read-only routes.
 5. `county-map.tsx` fetches the GeoJSON and paints an independent Leaflet point layer; `hospital-summary.tsx` presents persisted network counts. No simulation or patient allocation runs in this data path.

@@ -4,7 +4,7 @@
   "source_extract_date": "2026-10-01",
   "reporting_year": 2025,
   "reporting_period": "2025 calendar year or the facility's reported operating period within 2025",
-  "generated_at_utc": "2026-12-02T17:38:02.702894+00:00",
+  "generated_at_utc": "2026-12-03T18:28:46.797985+00:00",
   "coordinate_reference_system": "EPSG:4326",
   "geometry_type": "Point",
   "source_workbook": "hosp25_util_data_final.xlsx",
@@ -38,6 +38,7 @@
     "general_acute_care_licensed_beds": 20745,
     "intensive_care_licensed_beds": 2037,
     "burn_care_licensed_beds": 40,
+    "total_reported_emergency_treatment_stations": 2188,
     "bed_capacity_categories_are_non_additive": true,
     "missing_data_counts": {
       "total_licensed_beds": 1,
@@ -50,7 +51,7 @@
       "intensive_care_licensed_bed_days": 0,
       "intensive_care_census_days": 5,
       "annual_emergency_department_visits": 20,
-      "emergency_treatment_stations": 87,
+      "emergency_treatment_stations_dec_31": 16,
       "admissions_from_emergency_department": 19
     },
     "historical_utilization_indicators": {
@@ -161,7 +162,7 @@
       "intensive_care_licensed_bed_days": 0,
       "intensive_care_census_days": 5,
       "annual_emergency_department_visits": 20,
-      "emergency_treatment_stations": 87,
+      "emergency_treatment_stations_dec_31": 16,
       "admissions_from_emergency_department": 19
     },
     "suppressed_value_counts": {},

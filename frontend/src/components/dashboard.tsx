@@ -7,6 +7,7 @@ import PopulationSummary from "@/components/population-summary";
 import HospitalSummary from "@/components/hospital-summary";
 import EarthquakeSimulation from "@/components/earthquake-simulation";
 import MedicalDemand from "@/components/medical-demand";
+import HospitalCapacity from "@/components/hospital-capacity";
 import type { EarthquakeExposureResult } from "@/lib/earthquake";
 import type { MedicalDemandResult } from "@/lib/medical-demand";
 import { apiUrl } from "@/lib/api";
@@ -94,6 +95,7 @@ export default function Dashboard() {
             <HospitalSummary />
             <EarthquakeSimulation onResult={setSimulationResult} />
             <MedicalDemand onResult={setMedicalDemandResult} />
+            <HospitalCapacity />
           </aside>
         </div>
 

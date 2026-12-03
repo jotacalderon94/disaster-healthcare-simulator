@@ -65,6 +65,31 @@ The pipeline writes `data/processed/earthquake_scenarios.json` and one result un
 
 `POST /api/simulations/medical-demand` accepts a custom stress test or caller-supplied historical reference and returns deterministic expected patient counts by tract, severity, and arrival interval. Population-weighted custom demand does not require an earthquake. Earthquake-exposure-weighted demand reuses stored tract exposure and reports incomplete ShakeMap coverage. The model does not assign hospitals or estimate capacity. Parameters are illustrative and unvalidated; see [docs/medical-demand-model.md](docs/medical-demand-model.md) for the contract, assumptions, and limitations.
 
+### Estimate hospital capacity
+
+`POST /api/simulations/hospital-capacity` returns versioned per-hospital and network estimates using HCAI's 2025 licensed beds and historical utilization. It supports the same 48-hour P0.1 arrival buckets, illustrative ED treatment/acute LOS/critical LOS parameters, network-wide and facility-level reductions, closures, and surge additions. Basic and Comprehensive ED levels are eligible under the conservative MVP policy; Standby and unreported levels remain unverified. Missing or inconsistent source values remain unknown. This endpoint does not allocate patients, infer damage from MMI, or use CMS affiliations as staffing. Example request:
+
+```json
+{
+  "ed_treatment_duration_hours": 4,
+  "acute_inpatient_los_hours": 72,
+  "critical_inpatient_los_hours": 120,
+  "network_intervention": {
+    "non_icu_gac_capacity_reduction_percent": 10,
+    "icu_capacity_reduction_percent": 0,
+    "ed_station_capacity_reduction_percent": 15,
+    "additional_non_icu_gac_beds": 0,
+    "additional_icu_beds": 0,
+    "additional_ed_treatment_stations": 0
+  },
+  "hospital_interventions": {
+    "106190243": {"additional_icu_beds": 4}
+  }
+}
+```
+
+The response includes `schema_version`, a deterministic `scenario_id`, `parameters_used`, `hospital_capacity` keyed by HCAI `facility_id`, and `network_totals` with known-value coverage. See [docs/hospital-capacity-model.md](docs/hospital-capacity-model.md) for formulas, precedence, response details, and limitations.
+
 ### Frontend
 
 ```powershell
@@ -85,6 +110,7 @@ backend/
     api/                FastAPI routes
     data_ingestion.py   Census API and TIGER population ingestion CLI
     hospital_ingestion.py HCAI workbook filtering and hospital GeoJSON CLI
+    hospital_capacity.py Deterministic hospital resource and intervention estimates
     earthquake_ingestion.py USGS grid validation and exposure precompute CLI
     exposure_model.py   Shared indexed spatial exposure engine
     simulation.py       Future scenario logic

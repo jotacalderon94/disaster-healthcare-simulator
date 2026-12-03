@@ -110,6 +110,18 @@ class HospitalIngestionTests(unittest.TestCase):
             self.assertEqual(feature["geometry"]["coordinates"][0], feature["properties"]["longitude"])
             json.dumps(collection, allow_nan=False)
             self.assertEqual(metadata["summary"]["hospital_count"], 87)
+            self.assertEqual(
+                metadata["summary"]["missing_data_counts"]["emergency_treatment_stations_dec_31"],
+                16,
+            )
+            self.assertEqual(
+                metadata["summary"]["missing_data_counts"]["emergency_treatment_stations_dec_31"],
+                metadata["quality"]["missing_data_counts"]["emergency_treatment_stations_dec_31"],
+            )
+            self.assertEqual(
+                metadata["summary"]["total_reported_emergency_treatment_stations"],
+                2188,
+            )
             self.assertTrue(metadata_path.is_file())
 
     def test_api_routes_serve_data_and_return_503_when_missing(self):

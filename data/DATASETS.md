@@ -17,7 +17,7 @@ English reference for files under `data/raw/` (source snapshots) and `data/proce
 
 - **Source:** [HCAI Final 2025 Hospital Annual Utilization Database](https://hcai.ca.gov/data/healthcare-utilization/hospital-utilization/).
 - **Contents:** Statewide hospital utilization and facility attributes (354 columns on the main sheet). The ingestion pipeline filters to open, operating Los Angeles County general acute care hospitals.
-- **Regenerate hospitals:** `cd backend && python -m app.hospital_data_ingestion` (see [docs/hospital-data.md](../docs/hospital-data.md)).
+- **Regenerate hospitals:** `cd backend && python -m app.hospital_ingestion` (see [docs/hospital-data.md](../docs/hospital-data.md)).
 
 ### `tl_2024_06_tract.zip` (expected path)
 
@@ -67,8 +67,9 @@ English reference for files under `data/raw/` (source snapshots) and `data/proce
 ### `la_county_hospitals_2025.geojson`
 
 - **What it is:** Point features for **87** LA County general acute care hospitals (HCAI 2025 utilization filter).
-- **Key fields:** `facility_id` (FAC_NO), name, address, coordinates, licensed beds, ED level, and selected utilization metrics as properties.
+- **Key fields:** `facility_id` (FAC_NO), name, address, coordinates, licensed bed counts, `emergency_treatment_stations_dec_31`, ED level, utilization metrics, and data-quality flags as properties. The current artifact reports ED treatment stations for 71 hospitals (2,188 total); 16 are missing.
 - **API:** `GET /api/hospitals`, `GET /api/hospitals/summary`.
+- **Capacity model:** `POST /api/simulations/hospital-capacity` reads this processed layer and returns versioned deterministic capacity estimates; see [docs/hospital-capacity-model.md](../docs/hospital-capacity-model.md).
 
 ### `la_county_hospitals_2025_metadata.json`
 
@@ -130,7 +131,7 @@ English reference for files under `data/raw/` (source snapshots) and `data/proce
 | Product | Command |
 |---------|---------|
 | Population | `cd backend && python -m app.data_ingestion` |
-| Hospitals (HCAI 2025) | `cd backend && python -m app.hospital_data_ingestion` |
+| Hospitals (HCAI 2025) | `cd backend && python -m app.hospital_ingestion` |
 | Earthquake scenarios | `cd backend && python -m app.earthquake_ingestion` |
 | CMS hospital staffing | `cd backend && python -m app.cms_hospital_staffing_ingestion` |
 

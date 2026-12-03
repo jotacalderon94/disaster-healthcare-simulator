@@ -8,6 +8,13 @@ from pydantic import BaseModel, Field
 
 from app.data_ingestion import POPULATION_GEOJSON_PATH
 from app.earthquake_ingestion import PROCESSED_DIR, SCENARIO_INDEX_PATH
+from app.hospital_ingestion import HOSPITAL_GEOJSON_PATH
+from app.hospital_capacity import (
+    HospitalCapacityDataError,
+    HospitalCapacityRequest,
+    HospitalCapacityResponse,
+    calculate_hospital_capacity,
+)
 from app.medical_demand import (
     MedicalDemandDataError,
     MedicalDemandError,
@@ -110,4 +117,17 @@ def medical_demand(request: MedicalDemandRequest) -> MedicalDemandResponse:
     except MedicalDemandDataError as error:
         raise HTTPException(status_code=503, detail=str(error)) from None
     except MedicalDemandError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+
+
+@router.post("/hospital-capacity", response_model=HospitalCapacityResponse)
+def hospital_capacity(request: HospitalCapacityRequest) -> HospitalCapacityResponse:
+    """Return deterministic HCAI-based capacity estimates and interventions."""
+    hospitals = _read_json_artifact(HOSPITAL_GEOJSON_PATH, "hospital GeoJSON")
+    try:
+        result = calculate_hospital_capacity(request, hospitals)
+        return HospitalCapacityResponse.model_validate(result)
+    except HospitalCapacityDataError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from None
+    except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from None
