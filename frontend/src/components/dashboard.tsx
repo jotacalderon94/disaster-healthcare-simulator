@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import PopulationSummary from "@/components/population-summary";
 import HospitalSummary from "@/components/hospital-summary";
 import EarthquakeSimulation from "@/components/earthquake-simulation";
+import AccessibilitySimulation from "@/components/accessibility-simulation";
+import type { AccessibilityResult } from "@/lib/accessibility";
 import type { EarthquakeExposureResult } from "@/lib/earthquake";
 import { apiUrl } from "@/lib/api";
 
@@ -19,6 +21,10 @@ type ConnectionState = "checking" | "connected" | "unavailable";
 export default function Dashboard() {
   const [connection, setConnection] = useState<ConnectionState>("checking");
   const [simulationResult, setSimulationResult] = useState<EarthquakeExposureResult | null>(null);
+  const [view, setView] = useState<"access" | "earthquake">("access");
+  const [accessResult, setAccessResult] = useState<AccessibilityResult | null>(null);
+  const [threshold, setThreshold] = useState(15);
+  const [selectedGeoid, setSelectedGeoid] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -60,7 +66,7 @@ export default function Dashboard() {
           <div>
             <div className="eyebrow"><span className="eyebrow-line" /> COUNTY RESILIENCE PLANNER</div>
             <h1>Disaster response, <span>in context.</span></h1>
-            <p className="page-intro">Explore how a changing landscape could shape healthcare demand across Los Angeles County.</p>
+            <p className="page-intro">Compare reported road closures and modeled access to emergency care across western Los Angeles.</p>
           </div>
           <div className="location-tag"><span aria-hidden="true">⌖</span> LOS ANGELES COUNTY, CA</div>
         </div>
@@ -69,27 +75,33 @@ export default function Dashboard() {
           <span className="notice-icon" aria-hidden="true">i</span>
           <div>
             <strong>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</strong>
-            <span> Population values below are ACS estimates for 2020–2024, not exact real-time counts.</span>
+            <span> County population uses 2020–2024 ACS estimates; the Palisades road analysis uses 2020 Census block counts.</span>
           </div>
         </aside>
         <aside className="hospital-notice" role="note">
           HCAI source: Final 2025 Hospital Annual Utilization Database. Licensed beds are reported snapshots; utilization indicators are historical proxies, not real-time capacity.
         </aside>
 
-        <div className="workspace-grid">
+        <nav className="scenario-views" aria-label="Analysis view">
+          <button aria-pressed={view === "access"} onClick={() => { setView("access"); setSimulationResult(null); }}>Palisades · road access</button>
+          <button aria-pressed={view === "earthquake"} onClick={() => setView("earthquake")}>County · earthquake exposure</button>
+        </nav>
+        <div className={`workspace-grid ${view === "access" ? "access-workspace" : ""}`}>
           <section className="map-card" aria-labelledby="map-heading">
             <div className="card-heading map-card-heading">
-              <div><div className="section-kicker">GEOGRAPHIC OVERVIEW</div><h2 id="map-heading">County map</h2></div>
-              <span className="map-badge"><span /> BASE MAP</span>
+              <div><div className="section-kicker">{view === "access" ? "GEOGRAPHIC ACCESS NETWORK" : "GEOGRAPHIC OVERVIEW"}</div><h2 id="map-heading">{view === "access" ? "Reported closures & modeled routes" : "County map"}</h2></div>
+              <span className="map-badge"><span /> {view === "access" ? "SCENARIO" : "BASE MAP"}</span>
             </div>
-            <div className="map-wrap"><CountyMap simulationResult={simulationResult} /></div>
+            <div className="map-wrap"><CountyMap simulationResult={view === "earthquake" ? simulationResult : null} accessResult={view === "access" ? accessResult : null} threshold={threshold} selectedGeoid={selectedGeoid} onSelectOrigin={setSelectedGeoid} /></div>
             <div className="map-caption"><span>Los Angeles County · OpenStreetMap</span><span>Pan and zoom to explore</span></div>
           </section>
 
           <aside className="side-panels">
-            <PopulationSummary />
-            <HospitalSummary />
-            <EarthquakeSimulation onResult={setSimulationResult} />
+            {view === "access" ? <AccessibilitySimulation result={accessResult} onResult={setAccessResult} threshold={threshold} onThreshold={setThreshold} selectedGeoid={selectedGeoid} onSelect={setSelectedGeoid} /> : <>
+              <PopulationSummary />
+              <HospitalSummary />
+              <EarthquakeSimulation onResult={setSimulationResult} />
+            </>}
           </aside>
         </div>
 

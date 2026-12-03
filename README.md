@@ -1,6 +1,6 @@
 # Disaster Healthcare Simulator
 
-An experimental Los Angeles County MVP for exploring how wildfire and earthquake scenarios may affect healthcare demand and hospital capacity. The dashboard includes a tract-level population layer from the 2020-2024 ACS 5-Year Estimates, a hospital network layer from HCAI's Final 2025 Hospital Annual Utilization Database, and precomputed historical earthquake spatial exposure using USGS ShakeMap MMI grids. Population values are ACS estimates; hospital utilization indicators are historical proxies. The earthquake engine estimates residential population and hospital-location exposure only; it does not estimate injury, damage, or operational capacity loss.
+An experimental Los Angeles County MVP for comparing disaster exposure and geographic access to emergency care. The Palisades prototype applies three reported January 8, 2025 road restrictions to a contemporary OpenStreetMap network and compares modeled ED routes for 2020 Census blocks. The dashboard also includes a 2020–2024 ACS tract layer, HCAI 2025 hospital data, and historical earthquake exposure from USGS ShakeMap MMI grids. These are planning estimates, not measured disaster traffic, patient demand, or live hospital capacity.
 
 ## Requirements
 
@@ -61,11 +61,19 @@ python -m app.earthquake_ingestion
 
 The pipeline writes `data/processed/earthquake_scenarios.json` and one result under `data/processed/earthquake_exposure/` per supported event. The API exposes `GET /api/disasters/earthquakes` and `POST /api/simulations/exposure`; the latter accepts a `disaster_type` and `event_id`. Wildfire scenarios are not implemented. Review [docs/earthquake-data.md](docs/earthquake-data.md) for source validation and [docs/exposure-model.md](docs/exposure-model.md) for grid reconstruction, formulas, performance, results, and the developer walkthrough.
 
+### Palisades road accessibility
+
+The default dashboard view displays precomputed paired routes, an adjustable additional-delay threshold, newly disconnected blocks, estimated adults with asthma, and source/mapping notes. The three reported restrictions are a subset; the contemporary road graph does not reconstruct actual January 2025 journeys.
+
+The API serves `GET /api/simulations/accessibility/palisades-20250108` from the included result artifact. To regenerate after downloading the documented source files, run `python -m app.palisades_ingestion` from `backend/`. See [docs/palisades-accessibility.md](docs/palisades-accessibility.md) for measured results, exact inputs, methods, exclusions, and reproduction instructions. This does not implement a wildfire spread model.
+
 ### Frontend
 
 ```powershell
 cd frontend
 Copy-Item .env.example .env.local
+npm ci
+npx next typegen
 npm run dev
 ```
 
@@ -83,6 +91,8 @@ backend/
     hospital_ingestion.py HCAI workbook filtering and hospital GeoJSON CLI
     earthquake_ingestion.py USGS grid validation and exposure precompute CLI
     exposure_model.py   Shared indexed spatial exposure engine
+    road_accessibility.py Directed road matching and paired ED routing
+    palisades_ingestion.py Census/PLACES/road closure ingestion CLI
     simulation.py       Future scenario logic
   main.py               Compatibility entry point
 frontend/
@@ -90,7 +100,8 @@ frontend/
   src/components/       Dashboard and client-rendered Leaflet map
 data/
   raw/                  Ignored local source datasets
-  processed/            Generated population, hospital, and earthquake exposure artifacts
+  processed/            Generated population, hospital, exposure, and access artifacts
+  scenarios/            Curated closure definitions, source links, and assumptions
 ```
 
 ## Checks

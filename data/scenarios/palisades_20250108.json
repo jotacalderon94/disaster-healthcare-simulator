@@ -1,0 +1,58 @@
+{
+  "id": "palisades-20250108-subset",
+  "name": "Palisades reported road closures",
+  "report_timestamp": "2025-01-08T23:10:00-08:00",
+  "source_url": "https://www.fire.ca.gov/incidents/2025/1/7/palisades-fire/updates/fb42ddab-8486-4dc5-be48-c6f1144a1647",
+  "study_label": "Western LA prototype · three reported restrictions",
+  "road_query_bounds": [-118.96, 33.94, -118.30, 34.29],
+  "closures": [
+    {
+      "id": "pch-entrada-malibu-canyon",
+      "label": "PCH · Entrada Drive to Malibu Canyon Road",
+      "kind": "corridor",
+      "direction": "both directions",
+      "source_text": "Pacific Coast Highway is closed between Entrada Drive and Malibu Canyon Road",
+      "road_names": ["Pacific Coast Highway"],
+      "start_cross_names": ["Entrada Drive"],
+      "end_cross_names": ["Malibu Canyon Road", "South Malibu Canyon Road"],
+      "mapping_note": "Trace the named PCH corridor between shared OSM intersections; include same-name divided carriageways within a 75 m mapping tolerance, clipped between endpoints. This tolerance is not a fire-exposure buffer."
+    },
+    {
+      "id": "topanga-mulholland-southbound",
+      "label": "Topanga Canyon · southbound at Mulholland Drive",
+      "kind": "southbound_gate",
+      "direction": "southbound entry only",
+      "source_text": "Southbound Topanga Canyon Road is closed at Mulholland Drive",
+      "road_names": ["Topanga Canyon Boulevard", "North Topanga Canyon Boulevard", "South Topanga Canyon Boulevard"],
+      "cross_names": ["Mulholland Drive", "West Mulholland Drive"],
+      "mapping_note": "The report's Topanga Canyon Road is mapped to the named CA-27/Topanga Canyon Boulevard intersection, retaining northbound travel."
+    },
+    {
+      "id": "stunt-mulholland-southbound",
+      "label": "Stunt Road · southbound at Mulholland",
+      "kind": "southbound_gate",
+      "direction": "southbound entry only",
+      "source_text": "Southbound Stunt Road is closed at Mulholland Drive",
+      "road_names": ["Stunt Road"],
+      "cross_names": ["Mulholland Highway", "Mulholland Drive"],
+      "mapping_note": "The source says Mulholland Drive; OSM calls the intersecting road Mulholland Highway. This name reconciliation is a mapping interpretation, not a correction of the source."
+    }
+  ],
+  "sources": [
+    {"id": "closures", "classification": "reported observation", "title": "CAL FIRE · January 8, 2025, 23:10 PST incident update", "url": "https://www.fire.ca.gov/incidents/2025/1/7/palisades-fire/updates/fb42ddab-8486-4dc5-be48-c6f1144a1647"},
+    {"id": "roads", "classification": "mapped road data", "title": "OpenStreetMap · contemporary snapshot, not January 2025 traffic", "url": "https://www.openstreetmap.org/copyright"},
+    {"id": "census", "classification": "Census counts", "title": "2020 Census PL94-171 · usual-residence block population and P3 adults", "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/California/ca2020.pl.zip"},
+    {"id": "asthma", "classification": "model-based estimate", "title": "CDC PLACES · 2025 release, current adult asthma, primarily 2023 BRFSS", "url": "https://data.cdc.gov/d/yjkw-uj5s"},
+    {"id": "hospitals", "classification": "reported historical classification", "title": "HCAI 2025 utilization · ED level reported on January 1", "url": "https://hcai.ca.gov/data/healthcare-utilization/hospital-utilization/"}
+  ],
+  "assumptions": [
+    "Only three selected reported restrictions are applied. The report time is not the observed closure start or end time.",
+    "This is a historical-report counterfactual on a contemporary OSM network, not a reconstruction of actual January 2025 journeys.",
+    "Travel times use OSM posted speeds or the published road-class defaults. Congestion, signals, turn restrictions, queues and ambulance response are not modeled.",
+    "2020 resident blocks are represented by their Census internal point and snapped to a public local-road node within 500 m. Off-road connectors are not timed; evacuated residents are not tracked.",
+    "Destinations are LA hospitals inside the modeled network extent with a reported January 1, 2025 ED level. January 8 operation, patient acceptance, insurance participation and capacity are not verified.",
+    "Results describe access within this bounded network and modeled hospital set. Cross-boundary alternatives may be missing.",
+    "Estimated adults with asthma equal 2020 block adults times their tract's PLACES prevalence. Within-tract prevalence is assumed uniform; this is not smoke exposure, a diagnosis count, or predicted ED demand.",
+    "A 15-minute additional delay is an adjustable analysis threshold, not a clinical standard. Newly unreachable and baseline-unreachable origins are counted separately."
+  ]
+}

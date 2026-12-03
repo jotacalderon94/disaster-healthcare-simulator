@@ -7,6 +7,7 @@ import { CircleMarker, GeoJSON as LeafletGeoJSON, MapContainer, Pane, TileLayer,
 
 import { apiUrl } from "@/lib/api";
 import type { EarthquakeExposureResult, ImpactZoneProperties } from "@/lib/earthquake";
+import { accessColor, type AccessOrigin, type AccessibilityResult } from "@/lib/accessibility";
 
 type TractProperties = {
   GEOID: string;
@@ -79,6 +80,15 @@ function FitScenarioBounds({ result }: { result: EarthquakeExposureResult }) {
   return null;
 }
 
+function FitAccessBounds({ result }: { result: AccessibilityResult }) {
+  const map = useMap();
+  useEffect(() => {
+    const [west, south, east, north] = result.study_bounds;
+    map.fitBounds([[south, west], [north, east]], { padding: [20, 20] });
+  }, [map, result]);
+  return null;
+}
+
 function formatNumber(value: number | null | undefined, maximumFractionDigits = 0): string {
   if (value === null || value === undefined || !Number.isFinite(value)) return "Not available";
   return new Intl.NumberFormat("en-US", { maximumFractionDigits }).format(value);
@@ -91,7 +101,13 @@ function hospitalColor(level: string | null): string {
   return "#64748b";
 }
 
-export default function CountyMap({ simulationResult }: { simulationResult: EarthquakeExposureResult | null }) {
+export default function CountyMap({ simulationResult, accessResult, threshold, selectedGeoid, onSelectOrigin }: {
+  simulationResult: EarthquakeExposureResult | null;
+  accessResult: AccessibilityResult | null;
+  threshold: number;
+  selectedGeoid: string | null;
+  onSelectOrigin: (geoid: string) => void;
+}) {
   const [state, setState] = useState<LoadState>("loading");
   const [tracts, setTracts] = useState<PopulationCollection | null>(null);
   const [layerEnabled, setLayerEnabled] = useState(true);
@@ -181,6 +197,16 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
     interactive: false,
   }), []);
 
+  const accessPointToLayer = useCallback((feature: Feature<Geometry, AccessOrigin>, latlng: L.LatLng) => L.circleMarker(latlng, {
+    pane: "accessOrigins", radius: feature.properties.status === "newly_unreachable" ? 5 : 3,
+    color: "#fff", weight: 0.5, fillColor: accessColor(feature.properties, threshold), fillOpacity: 0.85,
+  }), [threshold]);
+  const bindOriginClick = useCallback((feature: Feature<Geometry, AccessOrigin>, layer: L.Layer) => {
+    layer.on("click", () => onSelectOrigin(feature.properties.geoid));
+  }, [onSelectOrigin]);
+  const selectedExample = accessResult?.route_examples.find((example) => example.geoid === (selectedGeoid ?? accessResult.route_examples.find((item) => item.closure)?.geoid ?? accessResult.route_examples[0]?.geoid));
+  const selectedOrigin = accessResult?.origins.features.find((feature) => feature.properties.geoid === (selectedGeoid ?? selectedExample?.geoid));
+
   return (
     <div className="county-map-frame">
       <MapContainer
@@ -189,14 +215,14 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
         minZoom={7}
         scrollWheelZoom
         className="county-map"
-        aria-label="Interactive Los Angeles County population density map"
+        aria-label={accessResult ? "Modeled emergency access, reported closures and route comparison" : "Interactive Los Angeles County population density map"}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <Pane name="populationPolygons" style={{ zIndex: 400 }}>
-          {tracts && layerEnabled && state === "ready" && (
+          {!accessResult && tracts && layerEnabled && state === "ready" && (
             <>
               <LeafletGeoJSON data={tracts} pane="populationPolygons" style={styleFeature} onEachFeature={bindTractClick} />
               <FitCountyBounds data={tracts} />
@@ -224,14 +250,29 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
             </>
           )}
         </Pane>
+        <Pane name="accessOrigins" style={{ zIndex: 460 }}>
+          {accessResult && <>
+            <LeafletGeoJSON key={`origins-${threshold}`} data={accessResult.origins} pane="accessOrigins" pointToLayer={accessPointToLayer} onEachFeature={bindOriginClick} />
+            <FitAccessBounds result={accessResult} />
+          </>}
+        </Pane>
+        <Pane name="accessRoutes" style={{ zIndex: 470 }}>
+          {accessResult && <>
+            <LeafletGeoJSON data={accessResult.closures} pane="accessRoutes" style={{ color: "#b83235", weight: 4, opacity: 0.85 }} interactive={false} />
+            {selectedExample?.baseline && <LeafletGeoJSON key={`${selectedExample.geoid}-before`} data={selectedExample.baseline} pane="accessRoutes" style={{ color: "#2257ac", weight: 5, dashArray: "8 6", opacity: 0.9 }} interactive={false} />}
+            {selectedExample?.closure && <LeafletGeoJSON key={`${selectedExample.geoid}-after`} data={selectedExample.closure} pane="accessRoutes" style={{ color: "#d47615", weight: 4, opacity: 0.9 }} interactive={false} />}
+            {selectedOrigin && <CircleMarker center={[selectedOrigin.geometry.coordinates[1], selectedOrigin.geometry.coordinates[0]]} radius={8} pane="accessRoutes" pathOptions={{ color: "#18221f", weight: 2, fillColor: "#fff", fillOpacity: 1 }} interactive={false} />}
+          </>}
+        </Pane>
         <Pane name="hospitalMarkers" style={{ zIndex: 500 }}>
-          {hospitals && hospitalLayerEnabled && hospitalState === "ready" && (
+          {!accessResult && hospitals && hospitalLayerEnabled && hospitalState === "ready" && (
             <LeafletGeoJSON data={hospitals} pane="hospitalMarkers" pointToLayer={hospitalPointToLayer} onEachFeature={bindHospitalClick} />
           )}
+          {accessResult?.hospitals.features.map((feature) => <CircleMarker key={feature.properties.facility_id} center={[feature.geometry.coordinates[1], feature.geometry.coordinates[0]]} pane="hospitalMarkers" radius={6} pathOptions={{ color: "#fff", weight: 2, fillColor: "#245a47", fillOpacity: 1 }} interactive={false} />)}
         </Pane>
       </MapContainer>
 
-      <label className="population-layer-toggle">
+      {!accessResult && <><label className="population-layer-toggle">
         <input
           type="checkbox"
           checked={layerEnabled}
@@ -253,10 +294,17 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
         <span className="toggle-indicator" />
         <span>Earthquake impact</span>
       </label>
+      </>}
 
-      {state === "loading" && <div className="map-state map-state-loading" role="status">Loading ACS tract estimates…</div>}
-      {state === "empty" && <div className="map-state" role="status">No population tract features were returned.</div>}
-      {state === "error" && (
+      {accessResult && <div className="access-map-legend" aria-label="Modeled access legend">
+        <strong>Additional ED travel time · model</strong>
+        {[["#498979", `<${threshold} min`], ["#b65c19", `≥${threshold} min`], ["#872a60", "Newly disconnected"], ["#86918a", "No baseline route"], ["#b83235", "Reported closures · mapped"], ["#245a47", "Modeled ED destinations"]].map(([color, label]) => <span className="legend-row" key={label}><i style={{ backgroundColor: color }} />{label}</span>)}
+        <small>Click a block for its comparison.</small>
+      </div>}
+
+      {!accessResult && state === "loading" && <div className="map-state map-state-loading" role="status">Loading ACS tract estimates…</div>}
+      {!accessResult && state === "empty" && <div className="map-state" role="status">No population tract features were returned.</div>}
+      {!accessResult && state === "error" && (
         <div className="map-state map-state-error" role="alert">
           <strong>Population layer unavailable</strong>
           <span>Processed GeoJSON could not be loaded from the API.</span>
@@ -271,11 +319,11 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
         </div>
       )}
 
-      {hospitalState === "loading" && <div className="hospital-map-state" role="status">Loading HCAI hospital points...</div>}
-      {hospitalState === "empty" && <div className="hospital-map-state" role="status">No hospital points were returned.</div>}
-      {hospitalState === "error" && <div className="hospital-map-state hospital-error" role="alert">Hospital layer unavailable. Check the processed HCAI file and API.</div>}
+      {!accessResult && hospitalState === "loading" && <div className="hospital-map-state" role="status">Loading HCAI hospital points...</div>}
+      {!accessResult && hospitalState === "empty" && <div className="hospital-map-state" role="status">No hospital points were returned.</div>}
+      {!accessResult && hospitalState === "error" && <div className="hospital-map-state hospital-error" role="alert">Hospital layer unavailable. Check the processed HCAI file and API.</div>}
 
-      {tracts && state === "ready" && layerEnabled && (
+      {!accessResult && tracts && state === "ready" && layerEnabled && (
         <div className="population-legend" aria-label="Population density legend">
           <strong>Population density</strong>
           <span className="legend-unit">people per km² of land</span>
@@ -288,7 +336,7 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
         </div>
       )}
 
-      {hospitals && hospitalState === "ready" && hospitalLayerEnabled && (
+      {!accessResult && hospitals && hospitalState === "ready" && hospitalLayerEnabled && (
         <div className="hospital-legend" aria-label="Hospital marker legend">
           <strong>Hospital ED level · 2025</strong>
           {["Basic", "Standby", "Comprehensive", "Not reported"].map((level) => (
@@ -308,7 +356,7 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
         </div>
       )}
 
-      {selectedHospital && (
+      {!accessResult && selectedHospital && (
         <section className="hospital-detail" aria-label="Selected hospital details">
           <button type="button" className="tract-detail-close" onClick={() => setSelectedHospital(null)} aria-label="Close hospital details">×</button>
           <span className="section-kicker">HCAI FACILITY {selectedHospital.facility_id}</span>
@@ -333,7 +381,7 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
         </section>
       )}
 
-      {selected && (
+      {!accessResult && selected && (
         <section className="tract-detail" aria-label="Selected census tract details">
           <button type="button" className="tract-detail-close" onClick={() => setSelected(null)} aria-label="Close tract details">×</button>
           <span className="section-kicker">SELECTED CENSUS TRACT</span>
