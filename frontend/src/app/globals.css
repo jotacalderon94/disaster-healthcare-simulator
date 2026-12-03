@@ -62,11 +62,19 @@ h2 { margin: 0; color: #27332e; font-size: 16px; font-weight: 600; letter-spacin
 .hospital-layer-toggle input:focus-visible + .toggle-indicator { outline: 2px solid #244f3d; outline-offset: 2px; }
 .hospital-layer-toggle input:disabled + .toggle-indicator { opacity: .55; }
 .impact-layer-toggle { position: absolute; z-index: 500; top: 102px; right: 14px; display: inline-flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #e1e7e1; border-radius: 6px; background: #fff; box-shadow: 0 2px 8px #24382d18; color: #425148; font-size: 11px; font-weight: 600; cursor: pointer; }
+.medical-demand-layer-toggle { position: absolute; z-index: 500; top: 146px; right: 14px; display: inline-flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #e1e7e1; border-radius: 6px; background: #fff; box-shadow: 0 2px 8px #24382d18; color: #425148; font-size: 11px; font-weight: 600; cursor: pointer; }
+.medical-demand-layer-toggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.medical-demand-layer-toggle input:checked + .toggle-indicator { background: #4c8e9b; }
+.medical-demand-layer-toggle input:checked + .toggle-indicator::after { transform: translateX(11px); }
+.medical-demand-layer-toggle input:focus-visible + .toggle-indicator { outline: 2px solid #244f3d; outline-offset: 2px; }
+.medical-demand-layer-toggle input:disabled + .toggle-indicator { opacity: .55; }
 .impact-layer-toggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .impact-layer-toggle input:checked + .toggle-indicator { background: #c57546; }
 .impact-layer-toggle input:checked + .toggle-indicator::after { transform: translateX(11px); }
 .impact-layer-toggle input:focus-visible + .toggle-indicator { outline: 2px solid #244f3d; outline-offset: 2px; }
 .impact-layer-toggle input:disabled + .toggle-indicator { opacity: .55; }
+.impact-layer-copy { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.impact-layer-copy small { color: #8a7468; font-size: 9px; font-weight: 500; }
 .population-layer-toggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .toggle-indicator { width: 26px; height: 15px; padding: 2px; border-radius: 99px; background: #c8d0ca; transition: background .15s ease; }
 .toggle-indicator::after { display: block; width: 11px; height: 11px; border-radius: 50%; background: #fff; content: ""; transition: transform .15s ease; }
@@ -89,6 +97,13 @@ h2 { margin: 0; color: #27332e; font-size: 16px; font-weight: 600; letter-spacin
 .impact-legend { position: absolute; z-index: 500; bottom: 30px; left: 190px; display: flex; max-height: 62%; min-width: 150px; flex-direction: column; gap: 6px; overflow: auto; padding: 11px 12px; border: 1px solid #e2e7e1; border-radius: 6px; background: #fff; box-shadow: 0 2px 9px #24382d1a; color: #4c5951; font-size: 10px; }
 .impact-legend > strong { color: #34433a; font-size: 10px; }
 .impact-legend > small { color: #8a948e; font-size: 9px; }
+.medical-demand-legend { position: absolute; z-index: 500; bottom: 188px; left: 15px; display: flex; min-width: 159px; flex-direction: column; gap: 6px; padding: 11px 12px; border: 1px solid #e2e7e1; border-radius: 6px; background: #fff; box-shadow: 0 2px 9px #24382d1a; color: #4c5951; font-size: 10px; }
+.medical-demand-legend > strong { color: #34433a; font-size: 10px; }
+.medical-demand-legend > small { color: #8a948e; font-size: 9px; }
+.medical-demand-popup strong { display: block; margin-bottom: 7px; color: #34433a; font-size: 12px; }
+.medical-demand-popup dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; font-size: 10px; }
+.medical-demand-popup dt { color: #68756d; }
+.medical-demand-popup dd { margin: 0; color: #34433a; font-weight: 600; text-align: right; }
 .impact-legend .legend-row i { height: 12px; }
 .population-legend > strong { color: #34433a; font-size: 10px; }
 .legend-unit { margin-top: -4px; margin-bottom: 2px; color: #8a948e; font-size: 9px; }
@@ -112,6 +127,25 @@ h2 { margin: 0; color: #27332e; font-size: 16px; font-weight: 600; letter-spacin
 .hospital-detail dd { max-width: 58%; margin: 0; color: #39483f; font-size: 9px; font-weight: 600; text-align: right; }
 .map-caption { display: flex; justify-content: space-between; padding: 11px 17px; color: #89938d; border-top: 1px solid #edf0ec; font-size: 10px; }
 .side-panels { display: flex; flex-direction: column; gap: 18px; }
+.medical-demand-card { display: flex; flex-direction: column; gap: 11px; }
+.demand-field-label { display: grid; gap: 6px; color: #59665f; font-size: 10px; font-weight: 600; }
+.demand-field-label input, .demand-inline-field input { width: 100%; min-width: 0; padding: 8px 9px; border: 1px solid #dfe5df; border-radius: 5px; background: #fff; color: #39483f; font: inherit; }
+.demand-field-label small, .demand-form-hint { color: #8a948e; font-size: 9px; font-weight: 400; }
+.demand-reference-fields { display: grid; gap: 10px; }
+.demand-experimental-note, .demand-warning { padding: 9px 10px; border: 1px solid #ead8b7; border-radius: 5px; background: #fffaf0; color: #755f3e; font-size: 10px; line-height: 1.5; }
+.demand-warning { margin: 0; }
+.demand-check-label { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 7px; color: #59665f; font-size: 10px; }
+.demand-check-label input { margin: 0; accent-color: #4c8e9b; }
+.demand-check-label small { grid-column: 2; color: #8a948e; font-size: 9px; }
+.demand-advanced { padding-top: 8px; border-top: 1px solid #edf0ec; color: #59665f; font-size: 10px; }
+.demand-advanced summary { margin-bottom: 10px; color: #425148; font-size: 11px; font-weight: 600; cursor: pointer; }
+.demand-advanced > strong { display: block; margin: 12px 0 7px; color: #59665f; font-size: 9px; text-transform: uppercase; letter-spacing: .4px; }
+.demand-inline-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0; color: #68756d; font-size: 10px; text-transform: capitalize; }
+.demand-inline-field input { width: 76px; padding: 6px 7px; text-align: right; }
+.demand-advanced > small { display: block; margin: 7px 0 10px; color: #8a948e; font-size: 9px; line-height: 1.45; }
+.demand-empty { min-height: 90px; }
+.demand-empty p { max-width: 250px; }
+.demand-result { padding-top: 5px; }
 .panel-card { padding: 20px; }
 .county-summary-card { flex: 0 0 auto; }
 .summary-mark { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; background: #edf4ee; color: var(--green); font-size: 14px; }
@@ -196,9 +230,11 @@ h2 { margin: 0; color: #27332e; font-size: 16px; font-weight: 600; letter-spacin
   .population-layer-toggle { top: 10px; right: 10px; padding: 8px 9px; }
   .hospital-layer-toggle { top: 51px; right: 10px; padding: 8px 9px; }
   .impact-layer-toggle { top: 92px; right: 10px; padding: 8px 9px; }
+  .medical-demand-layer-toggle { top: 133px; right: 10px; padding: 8px 9px; }
   .population-legend { bottom: 10px; left: 10px; min-width: 143px; padding: 9px 10px; }
   .hospital-legend { right: 10px; bottom: 25px; min-width: 130px; padding: 9px 10px; }
   .impact-legend { bottom: 150px; left: 10px; max-height: 42%; min-width: 135px; padding: 9px 10px; }
+  .medical-demand-legend { bottom: 180px; left: auto; right: 10px; min-width: 135px; padding: 9px 10px; }
   .tract-detail { top: 54px; left: 10px; }
   .hospital-detail { top: 52px; left: 10px; }
   .map-state { top: 53px; }

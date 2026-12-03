@@ -1,12 +1,12 @@
 # Development Status and Shared Project Memory
 
-**Last updated:** 2026-12-02
-**Repository snapshot inspected:** branch `main`, commit `a5dc874` (`origin/main`), clean working tree before this documentation task.
+**Last updated:** 2026-12-03
+**Repository snapshot at task start:** branch `main`, commit `a5dc874` (`origin/main`), clean working tree before P0.1 changes.
 **Purpose:** Current shared handoff for developers and AI coding assistants. This is a snapshot, not a transcript or final team-approved roadmap.
 
 ## Project overview
 
-The project is an experimental Los Angeles County healthcare-network simulator for exploring how disaster exposure could create medical demand and how available hospitals might absorb or coordinate that demand. The current application visualizes population, hospitals, and historical earthquake exposure; it does not yet simulate injuries, resource demand, capacity loss, patient allocation, or outcomes.
+The project is an experimental Los Angeles County healthcare-network simulator for exploring how disaster exposure could create medical demand and how available hospitals might absorb or coordinate that demand. The application visualizes population, hospitals, and historical earthquake exposure, and now supports configured expected medical-demand scenarios. It does not infer medically validated injury counts from exposure or model hospital capacity loss, patient allocation, or outcomes.
 
 Intended users are emergency planners, healthcare network planners, researchers, and hackathon reviewers. The project is being developed collaboratively for a hackathon. The stated submission deadline is **Friday, December 4, 2026, at noon Mountain Time**.
 
@@ -19,7 +19,7 @@ Intended users are emergency planners, healthcare network planners, researchers,
 - **Offline ingestion and precomputation:** Census/ACS, HCAI, CMS, and USGS processing runs as Python command-line modules. The web request path reads processed JSON/GeoJSON; it does not run these ingestion pipelines.
 - **Geospatial processing:** GeoPandas/Shapely process tract and hospital geometry. Earthquake grids are reconstructed as cells and overlaid with tract geometry in California Albers (EPSG:3310). Output GeoJSON uses WGS84 (EPSG:4326).
 - **Artifacts:** The repository tracks normalized JSON and GeoJSON under `data/processed/`. Raw source data under `data/raw/` is ignored by Git.
-- **Separation:** `data/raw/` holds source snapshots; `backend/app/*_ingestion.py` handles normalization and precomputation; `backend/app/exposure_model.py` is the shared area-weighted exposure engine; `backend/app/simulation.py` remains a placeholder; FastAPI serves processed artifacts; frontend components present them. CMS staffing is currently an independent investigation output, not a simulation input.
+- **Separation:** `data/raw/` holds source snapshots; `backend/app/*_ingestion.py` handles normalization and precomputation; `backend/app/exposure_model.py` is the shared area-weighted exposure engine; `backend/app/medical_demand.py` consumes existing population/exposure outputs to calculate scenario demand; `backend/app/simulation.py` remains a placeholder for later system-level simulation; FastAPI serves results; frontend components present them. CMS staffing remains an independent investigation output, not a demand-model input.
 
 ### Existing API endpoints
 
@@ -32,12 +32,13 @@ Intended users are emergency planners, healthcare network planners, researchers,
 | `GET /api/hospitals/summary` | Persisted hospital metadata and summary. |
 | `GET /api/disasters/earthquakes` | Earthquake scenario registry. |
 | `POST /api/simulations/exposure` | Request `{ "disaster_type": "earthquake", "event_id": "ci3144585" }`; returns an allow-listed, precomputed exposure artifact. Wildfire returns 501; unknown event IDs return 404; missing/corrupt artifacts return 503. |
+| `POST /api/simulations/medical-demand` | Validated historical-reference or custom stress-test request; returns deterministic tract, severity, and arrival-bucket expected patient counts. No hospital capacity or allocation is applied. |
 
-There is no CMS staffing endpoint and no medical-demand, hospital-capacity, patient-allocation, or scenario-comparison endpoint. Request models and route implementations are in `backend/app/api/routes/`.
+There is no CMS staffing endpoint and no hospital-capacity, patient-allocation, or strategy-comparison endpoint. Request models and route implementations are in `backend/app/api/routes/`.
 
 ## Development status
 
-Statuses describe implementation state. “Validation” differentiates existing automated tests or recorded artifact checks from interactive/manual verification. Four backend test modules contain **27 test methods** by source inspection (8 population, 8 hospital, 8 earthquake exposure, 3 CMS); no automated test suite was run during this documentation task.
+Statuses describe implementation state. “Validation” differentiates automated tests from interactive/manual verification. Five backend test modules contain **50 test methods** (8 population, 8 hospital, 8 earthquake exposure, 3 CMS, 23 medical demand); the full backend suite passed for P0.1.
 
 | Phase or component | Status | Relevant implementation files | Validation status | Dependencies | Remaining work |
 | --- | --- | --- | --- | --- | --- |
@@ -46,7 +47,8 @@ Statuses describe implementation state. “Validation” differentiates existing
 | Phase 2B — HCAI hospital layer | COMPLETE | `backend/app/hospital_ingestion.py`, `data/processed/la_county_hospitals_2025.geojson`, `frontend/src/components/hospital-summary.tsx`, map component | Artifact has 87 hospitals. Docs record duplicate consolidation and data-quality checks. Eight hospital-ingestion test methods exist. API/UI interaction not rerun. | Local HCAI workbook to regenerate; processed GeoJSON and metadata to run app. | Address missing fields and clearly distinguish utilization proxies from capacity. |
 | Phase 3 — historical earthquake exposure | COMPLETE | `backend/app/earthquake_ingestion.py`, `backend/app/exposure_model.py`, `backend/app/api/routes/{disasters,simulations}.py`, `frontend/src/components/earthquake-simulation.tsx`, `data/processed/earthquake_*` | Three recorded scenarios and population conservation checks; eight exposure test methods exist. Docs report residuals below 2×10⁻⁹ people before serialization. Those checks are recorded in artifacts/docs and were not rerun here; interactive browser verification not repeated. | USGS catalog and ShakeMap source files plus population/hospital processed layers to regenerate; scenario/result artifacts at runtime. | Add model phases only after team agreement on contracts and assumptions. |
 | CMS staffing ingestion and matching investigation | COMPLETE for ingestion; PARTIAL for usefulness to simulation | `backend/app/cms_hospital_staffing_ingestion.py`, four CMS artifacts under `data/processed/`, `backend/tests/test_cms_hospital_staffing_ingestion.py` | Committed output covers 87 HCAI records; metadata records 79 CCN matches, 8 unmatched, 31,140 DAC profiles, and uniqueness/deduplication checks. Three automated test methods exist. No staffing artifact is served or consumed by a model. | HCAI processed layer, CDPH crosswalk, CMS Hospital General Information, Facility Affiliation, DAC files. | Resolve or document unmatched cases; review size/retention; assess whether aggregate fields can inform future scenarios without treating affiliations as on-shift staff. |
-| Phase 4 — human behavior and medical demand | PLANNED | No implementation. `backend/app/simulation.py` is a placeholder. | Not implemented or validated. | Exposure outputs; defensible medical literature/data; agreed demand contract and time horizon. | Define geography-to-demand assumptions, severity/resource classes, care-seeking behavior, uncertainty, sensitivity analysis; document evidence and limits. |
+| P0.1 — deterministic medical demand engine | COMPLETE | `backend/app/medical_demand.py`, `backend/app/api/routes/simulations.py`, `frontend/src/components/medical-demand.tsx`, `frontend/src/lib/medical-demand.ts`, `frontend/src/components/county-map.tsx` | 23 focused tests; the full 50-test backend suite and both API modes passed during P0.1 implementation. For the 2026-12-03 map interaction follow-up, frontend lint/typecheck/build pass; backend pytest could not be rerun because the local backend venv lacks pytest. Demand rendering was manually observed; popup/hospital overlap was checked by pane and event configuration, but no browser automation is configured. No clinical/historical calibration validation. | ACS population GeoJSON; optional precomputed earthquake exposure; explicit caller reference in historical mode. | Team review of contract and illustrative parameters; no verified historic countywide demand source is bundled. |
+| Phase 4 — remaining human behavior and medical demand research | IN PROGRESS | `backend/app/medical_demand.py`; `docs/medical-demand-model.md`; `backend/app/simulation.py` remains placeholder. | P0.1 model is deterministic and tested; assumptions are explicitly labeled synthetic/unvalidated. | Exposure outputs; evidence for clinical rates and behavior; future approved contract extensions. | Validate assumptions with domain evidence; consider uncertainty/sensitivity analysis and severity-specific arrival behavior. |
 | Phase 5 — hospital capacity and disruption | PLANNED | HCAI fields in `backend/app/hospital_ingestion.py`; CMS data is not integrated. | No operational capacity model. Existing HCAI values are historical proxies, not current capacity. | Demand/resource definitions; baseline utilization; suitable capacity and disruption inputs. | Separate licensed, staffed, and operational beds; estimate baseline availability; consider GAC/ICU/ED/surge; configure reductions; explicitly handle missingness. |
 | Phase 6 — patient allocation and transport | PLANNED | No implementation. | Not implemented or validated. | Demand and capacity contracts; eligibility rules; distance basis. | Nearest eligible baseline; capacity-aware coordinated allocation; unserved/overload measures; travel distance. Evaluate OSM routing only if time and data access permit. |
 | Phase 7 — comparison and optimization | PLANNED | No implementation. | Not implemented or validated. | Phases 4–6 outputs and agreed comparison metrics. | Compare allocation strategies, unmet demand, utilization/overload, supported travel measures; sensitivity analysis and bottlenecks. |
@@ -87,17 +89,27 @@ The recent merge added a reproducible offline CMS pipeline and four generated ar
 
 **Recorded counts and interpretation.** Metadata counts 16,214 distinct physician NPIs across the region and 26,751 hospital-level physician affiliations. This difference is expected from cross-hospital affiliations. Counts and specialty summaries are snapshot affiliation indicators and may be investigated as potential historical covariates only after review; they are not estimates of disaster-time staff or operational capacity. HCAI historical utilization and licensed beds may inform future baseline hypotheses only with explicit assumptions and additional validation.
 
+### P0.1 — medical demand model
+
+Added `backend/app/medical_demand.py`, a validated request/response contract, `POST /api/simulations/medical-demand`, a dashboard panel, and a toggleable tract demand layer. It reuses existing ACS `GEOID` and `population_estimate` fields and earthquake `population_exposure.tract_results` (`population_by_intensity`, `population_outside_shakemap_coverage`, and `coverage_fraction`) without duplicating geospatial intersections.
+
+Custom stress tests accept additional patients already seeking care, with population-weighted allocation (no event required) or experimental exposure-weighted allocation. Historical-reference mode requires caller-provided reference value and metadata. No project-verified countywide demand reference was found; unverified inputs are marked assumption-based. Optional target/reference weighted exposure scaling is flagged as an unvalidated assumption. Missing ShakeMap population remains unknown and is reported; the engine does not assign it zero risk or estimate demand there. Positive demand with zero observed weighted risk returns a validation error rather than falling back to uniform distribution.
+
+Default severity and 48-hour arrival profiles are configurable and explicitly labeled synthetic/illustrative. Care-seeking reduction is applied only when the reference counts people needing care; custom inputs and references already counting care-seeking patients do not receive a second reduction. All output counts remain fractional expectations. Demand does not use hospital capacity or allocate patients.
+
+Twenty-three focused backend tests cover both geographic strategies, demand conservation, severity/time combinations, zero demand and risk, invalid values/proportions, incomplete coverage, absent datasets, historical scaling, care-seeking semantics, and deterministic repeatability. The full backend suite passed all 50 tests. Frontend lint, typecheck, and production build passed. Live API smoke requests for custom and historical-reference modes returned 200 with 2,498 tract rows and conserved demand. The historical Chino Hills smoke case reported incomplete exposure coverage and an assumption-based reference. No manual browser QA or clinical validation was performed.
+
 ## Remaining development roadmap (provisional)
 
 The following phases express the requested planning scope. They are **proposed**, not team-approved priorities, formulas, module contracts, or medical assumptions.
 
-### Phase 4 — human behavior and medical demand
+### Phase 4 — remaining human behavior and medical demand research
 
-- Estimate disaster-related medical demand from geographic exposure.
-- Define patient severity and resource requirements.
-- Model care-seeking behavior and simulation time horizon.
-- Consider uncertainty and sensitivity analysis.
-- Research and document assumptions; do not present arbitrary rates as established medical facts.
+P0.1 now provides deterministic geographic demand allocation, configurable mutually exclusive severity categories, arrival buckets, and an optional care-seeking fraction when the reference counts people needing care. The default proportions and earthquake intensity weights remain illustrative, unvalidated assumptions.
+
+- Validate the current categories, time horizon, arrival profile, and care-seeking behavior with domain evidence and team review.
+- Consider uncertainty and sensitivity analysis and severity-specific arrival distributions.
+- Keep future refinements backward-compatible or explicitly version the API contract.
 
 ### Phase 5 — hospital capacity and disruption
 
@@ -139,14 +151,14 @@ Integrate and validate the complete workflow, improve dashboard clarity, documen
 | Shared exposure engine | Projected tract polygons, impact-cell polygons, integer class indices | Per-tract area-weighted population by class, outside coverage, excluded geometry details, and conservation values. |
 | Earthquake precompute | Catalog, per-event ShakeMap grid and supporting files, processed population and hospital GeoJSON | Scenario registry plus per-event JSON containing event/configuration, aggregate and tract population exposure, hospital exposure, coverage, warnings, and county-clipped impact-zone GeoJSON. |
 | Exposure API request | `{disaster_type: "earthquake" | "wildfire", event_id: string}` | Precomputed earthquake result for supported event; current wildfire behavior is 501. |
+| Medical-demand API request | `MedicalDemandRequest`: mode, distribution, scenario/reference value, optional event(s), experimental weights, severity and arrival proportions; see `docs/medical-demand-model.md`. | Deterministic JSON totals and tract rows keyed by ACS `GEOID`, including severity, arrival and joint distributions, coverage, parameters, historical metadata, warnings and conservation totals. |
 | CMS staffing investigation | HCAI hospitals, crosswalk, CMS hospital directory, Facility Affiliation, DAC | Per-hospital match/affiliation summary, metadata/audit, optional per-NPI detail. No runtime integration. |
 
-### Contracts still to agree
+### Existing P0.1 medical-demand contract and remaining contracts
 
-Do not finalize or implement these contracts without team agreement:
+The initial medical-demand request and response contract is implemented and documented in [`medical-demand-model.md`](medical-demand-model.md). Its synthetic parameters are provisional and may change only through an agreed contract update. Do not finalize or implement the remaining contracts below without team agreement:
 
 - **Disaster exposure:** hazard-specific event/time/geometry, exposure measure, spatial unit, uncertainty and coverage/missing-data representation.
-- **Medical demand:** geography and time step, patient severity, resource requirements, care-seeking, demand uncertainty and provenance.
 - **Hospital capacity:** facility identity, resource classes, baseline and time-varying availability, disruption/uncertainty, missingness, and distinction among licensed/staffed/operational beds.
 - **Patient allocation:** patient/resource eligibility, objective and constraints, transport-cost measure, overload and unserved definitions, tie-breaking and reproducibility.
 - **Scenario comparison:** common time horizon, baseline/coordinated strategy semantics, output metrics, uncertainty summaries, and comparable denominators.
@@ -206,6 +218,12 @@ The optional export contains per-clinician identifying/profile fields, and the l
 - Historical disaster scenarios are applied to newer population and hospital datasets. Results are retrospective exposure overlays, not reconstructions of contemporaneous population or hospital conditions.
 - ShakeMap grid point values are assigned to reconstructed midpoint-bounded cells; these cells are model geometry, not supplied filled intensity zones.
 - MMI bins are not injury, damage, or capacity thresholds.
+- Demand severity shares (80/17/3), arrival shares (40/25/20/15), and default exposure weights (0/1/2/5/15/40) are synthetic/illustrative assumptions, not clinically validated probabilities or empirical demand coefficients.
+- Default MMI risk weights are mapped approximately onto the repository's existing 4.5-wide MMI bins. The intervals do not exactly match integer MMI V/VI/VII/VIII/IX categories.
+- Earthquake-weighted demand allocation is conditional on observed valid ShakeMap coverage; demand in uncovered areas is unknown and is not estimated. Optional relative scenario scaling is unvalidated.
+- The historical-reference endpoint has no built-in observed countywide demand total. Caller-supplied reference verification is not independently checked by the service.
+- Patient severity classes are mutually exclusive counts. Acute and critical inpatient patients may also require ED resources; resource use must not be interpreted as additional unique patients.
+- Default arrival shares are identical across severity classes; severity-specific timing is not modeled.
 
 ### Limitations that must remain visible
 
@@ -253,19 +271,23 @@ Wildfire support, detailed road routing, Monte Carlo simulation, and additional 
 
 | Date | Decision | Rationale | Tradeoffs | Relevant files/docs |
 | --- | --- | --- | --- | --- |
-| 2026-12-02 | Treat the existing app as an exposure dashboard, not a healthcare demand/capacity simulation. | Inspected routes and source; only population, hospital, and precomputed earthquake exposure are implemented. | The core research question remains unanswered until future phases are agreed and built. | `backend/app/api/routes/`, `backend/app/simulation.py`, this document. |
+| 2026-12-02 | Keep medical demand as a separate deterministic stage that consumes existing tract population/exposure; do not bind hospital assignment into P0.1. | Demand can reuse precomputed exposure while leaving capacity and allocation for later phases. | Demand is an expected count under explicit assumptions; it does not answer network absorption or coordinated allocation. | `backend/app/medical_demand.py`, `docs/medical-demand-model.md`. |
+| 2026-12-02 | Do not fabricate a historical countywide demand total; require a caller-supplied reference with provenance and verification metadata. | No verified demand reference exists in the repository; hospital visits, admissions, and injuries are different outcomes. | Historical-reference mode is assumption-based unless the caller supplies a verified observation; the service does not independently verify that claim. | `backend/app/medical_demand.py`, `docs/medical-demand-model.md`. |
 | 2026-12-02 | Use only a unique Medicare-certified GACH CCN from the CDPH crosswalk for primary CMS linkage; keep heuristic candidates investigation-only. | Deterministic facility identifier mapping is more auditable than name/address assignment; 79/87 current matches. | Eight hospitals remain unmatched; CMS affiliation coverage is not equivalent to operational staffing. | `backend/app/cms_hospital_staffing_ingestion.py`, CMS outputs, `data/DATASETS.md`. |
 | 2026-12-02 | Preserve source nulls and distinguish licensed beds, historical utilization, and clinician affiliations from operational availability. | Inputs do not measure real-time open capacity or disaster-time staff. | Future capacity estimates require additional data and explicit modeling assumptions. | `docs/hospital-data.md`, `docs/exposure-model.md`, CMS pipeline. |
 | 2026-12-02 | This handoff leaves existing artifacts and models unchanged. | Scope is documentation and repository inspection. | Large files remain pending team review. | `docs/dev-status.md`. |
+| 2026-12-03 | Keep the earthquake-impact toggle disabled until an earthquake exposure result exists, and explain that prerequisite in the map control. | Toggling an absent impact layer has no effect; population-weighted demand does not produce earthquake exposure. | `frontend/src/components/county-map.tsx`. |
+| 2026-12-03 | Make demand polygons interactive for tract popups while preserving the existing pane order, with demand below earthquake overlays and hospital markers. | The demand layer had been explicitly noninteractive; existing noninteractive earthquake fills allow clicks to reach the demand layer, and hospital markers remain above it. | `frontend/src/components/county-map.tsx`, `frontend/src/app/globals.css`. |
 
 ## Development handoff
 
-- **Most recently completed repository work:** CMS staffing ingestion and matching investigation merged in `5bf8e42`; current `main` is `a5dc874`, following `b3708d8` (earthquake exposure). This handoff adds shared project memory.
-- **Current active work:** No active implementation branch/work is evident from the inspected repository snapshot. This documentation handoff is complete in the current change.
-- **Next recommended tasks:** Team review of proposed MVP scope; agree Phase 4–6 module contracts and evidence-backed assumptions; review large individual-level CMS/legacy artifacts and retention; correct the stale HCAI command in `data/DATASETS.md` in a separate documentation task.
-- **Outstanding blockers:** Medical-demand evidence and assumptions; operational capacity definition and baseline; allocation objective/constraints; unresolved CMS facility matching; no end-to-end validation of full simulation because future phases do not exist.
-- **Unresolved decisions:** Time horizon and timestep; severity/resource categories; demand uncertainty; hospital eligibility; capacity units and disruption model; travel metric; comparison metrics; whether/how to retain CMS clinician-level exports.
-- **Branch/commit:** `main` at `a5dc874`, tracking `origin/main`; working tree was clean before this documentation change. No commits or pushes were made.
+- **Most recently completed work:** P0.1 map interaction follow-up: clarified why earthquake impact cannot be toggled without an exposure result and added tract-level demand popups. This followed P0.1 engine/dashboard integration and CMS staffing merge `5bf8e42` (`main` was at `a5dc874` at task start).
+- **Current active work:** No other active implementation branch/work was evident; P0.1 map interaction changes are in the current uncommitted working tree.
+- **Next recommended tasks:** Review P0.1 illustrative distributions and the historical-reference contract with domain reviewers; then define hospital capacity inputs and patient-allocation objectives. Review CMS export retention and the stale HCAI command separately.
+- **Outstanding blockers:** No verified historical countywide demand source; severity and timing assumptions lack clinical validation; operational capacity definition/baseline and allocation objectives remain undecided; eight CMS matches remain unresolved; the complete network workflow does not yet exist.
+- **Unresolved decisions:** Validate severity/resource categories, demand uncertainty, hospital eligibility, capacity units and disruption model, travel metric, comparison metrics, and whether/how to retain CMS clinician-level exports.
+- **P0.1 contract choices:** Historical mode requires explicit caller-provided reference metadata; custom patient counts mean additional patients already seeking care; severity and arrival proportions each sum to one; alternate horizons require matching arrival buckets. See `docs/medical-demand-model.md`.
+- **Branch/commit:** `main` based on `a5dc874`, tracking `origin/main`; P0.1 changes are in the current uncommitted working tree. No commits or pushes were made.
 
 ## Shared memory maintenance protocol
 

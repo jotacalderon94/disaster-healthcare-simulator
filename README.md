@@ -61,6 +61,10 @@ python -m app.earthquake_ingestion
 
 The pipeline writes `data/processed/earthquake_scenarios.json` and one result under `data/processed/earthquake_exposure/` per supported event. The API exposes `GET /api/disasters/earthquakes` and `POST /api/simulations/exposure`; the latter accepts a `disaster_type` and `event_id`. Wildfire scenarios are not implemented. Review [docs/earthquake-data.md](docs/earthquake-data.md) for source validation and [docs/exposure-model.md](docs/exposure-model.md) for grid reconstruction, formulas, performance, results, and the developer walkthrough.
 
+### Estimate medical demand
+
+`POST /api/simulations/medical-demand` accepts a custom stress test or caller-supplied historical reference and returns deterministic expected patient counts by tract, severity, and arrival interval. Population-weighted custom demand does not require an earthquake. Earthquake-exposure-weighted demand reuses stored tract exposure and reports incomplete ShakeMap coverage. The model does not assign hospitals or estimate capacity. Parameters are illustrative and unvalidated; see [docs/medical-demand-model.md](docs/medical-demand-model.md) for the contract, assumptions, and limitations.
+
 ### Frontend
 
 ```powershell

@@ -6,7 +6,9 @@ import { useEffect, useState } from "react";
 import PopulationSummary from "@/components/population-summary";
 import HospitalSummary from "@/components/hospital-summary";
 import EarthquakeSimulation from "@/components/earthquake-simulation";
+import MedicalDemand from "@/components/medical-demand";
 import type { EarthquakeExposureResult } from "@/lib/earthquake";
+import type { MedicalDemandResult } from "@/lib/medical-demand";
 import { apiUrl } from "@/lib/api";
 
 const CountyMap = dynamic(() => import("@/components/county-map"), {
@@ -19,6 +21,7 @@ type ConnectionState = "checking" | "connected" | "unavailable";
 export default function Dashboard() {
   const [connection, setConnection] = useState<ConnectionState>("checking");
   const [simulationResult, setSimulationResult] = useState<EarthquakeExposureResult | null>(null);
+  const [medicalDemandResult, setMedicalDemandResult] = useState<MedicalDemandResult | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -82,7 +85,7 @@ export default function Dashboard() {
               <div><div className="section-kicker">GEOGRAPHIC OVERVIEW</div><h2 id="map-heading">County map</h2></div>
               <span className="map-badge"><span /> BASE MAP</span>
             </div>
-            <div className="map-wrap"><CountyMap simulationResult={simulationResult} /></div>
+            <div className="map-wrap"><CountyMap simulationResult={simulationResult} medicalDemandResult={medicalDemandResult} /></div>
             <div className="map-caption"><span>Los Angeles County · OpenStreetMap</span><span>Pan and zoom to explore</span></div>
           </section>
 
@@ -90,6 +93,7 @@ export default function Dashboard() {
             <PopulationSummary />
             <HospitalSummary />
             <EarthquakeSimulation onResult={setSimulationResult} />
+            <MedicalDemand onResult={setMedicalDemandResult} />
           </aside>
         </div>
 

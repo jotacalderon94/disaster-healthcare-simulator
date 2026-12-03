@@ -2,11 +2,12 @@
 
 import L from "leaflet";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { CircleMarker, GeoJSON as LeafletGeoJSON, MapContainer, Pane, TileLayer, useMap } from "react-leaflet";
 
 import { apiUrl } from "@/lib/api";
 import type { EarthquakeExposureResult, ImpactZoneProperties } from "@/lib/earthquake";
+import type { GeographicDistribution, MedicalDemandResult, SeverityCategory } from "@/lib/medical-demand";
 
 type TractProperties = {
   GEOID: string;
@@ -18,6 +19,11 @@ type TractProperties = {
 };
 
 type PopulationCollection = FeatureCollection<Geometry, TractProperties>;
+type DemandTractProperties = TractProperties & {
+  medical_demand_expected: number | null;
+  medical_demand_by_severity: number[] | null;
+};
+type DemandCollection = FeatureCollection<Geometry, DemandTractProperties>;
 type HospitalProperties = {
   facility_id: string;
   hospital_name: string | null;
@@ -54,10 +60,22 @@ const densityBands = [
   { threshold: 10_000, label: "6,001–10,000", color: "#4fa77f" },
   { threshold: Number.POSITIVE_INFINITY, label: ">10,000", color: "#17664f" },
 ];
+const demandBands = [
+  { threshold: 0.1, label: "0–0.1", color: "#edf2f3" },
+  { threshold: 1, label: "0.1–1", color: "#c5d9df" },
+  { threshold: 5, label: "1–5", color: "#86b9c2" },
+  { threshold: 20, label: "5–20", color: "#4c8e9b" },
+  { threshold: Number.POSITIVE_INFINITY, label: ">20", color: "#285966" },
+];
 
 function densityColor(density: number | null): string {
   if (density === null || !Number.isFinite(density)) return "#d8ddda";
   return densityBands.find((band) => density <= band.threshold)?.color ?? "#17664f";
+}
+
+function demandColor(demand: number | null): string {
+  if (demand === null || !Number.isFinite(demand) || demand <= 0) return "#d8ddda";
+  return demandBands.find((band) => demand <= band.threshold)?.color ?? "#285966";
 }
 
 function FitCountyBounds({ data }: { data: PopulationCollection }) {
@@ -84,6 +102,58 @@ function formatNumber(value: number | null | undefined, maximumFractionDigits = 
   return new Intl.NumberFormat("en-US", { maximumFractionDigits }).format(value);
 }
 
+function formatExpectedPatients(value: number | null | undefined): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) return "Not available";
+  if (value === 0) return "0";
+  const options = Math.abs(value) < 1
+    ? { maximumSignificantDigits: 4 }
+    : { maximumFractionDigits: 2 };
+  return new Intl.NumberFormat("en-US", options).format(value);
+}
+
+function createMedicalDemandPopup(
+  properties: DemandTractProperties,
+  severityOrder: SeverityCategory[],
+  distribution: GeographicDistribution,
+): HTMLElement {
+  const container = document.createElement("div");
+  container.className = "medical-demand-popup";
+
+  const heading = document.createElement("strong");
+  heading.textContent = `Census tract ${properties.GEOID}`;
+  container.append(heading);
+
+  const values: Array<[string, number | string | null | undefined, boolean?]> = [
+    ["Tract population", properties.population_estimate],
+    ["Total estimated patients", properties.medical_demand_expected, true],
+    ["ED-only patients", demandForSeverity(properties, severityOrder, "ed_only"), true],
+    ["Acute inpatient patients", demandForSeverity(properties, severityOrder, "acute_inpatient"), true],
+    ["Critical inpatient patients", demandForSeverity(properties, severityOrder, "critical_inpatient"), true],
+    ["Geographic distribution", distribution === "population_weighted" ? "Population weighted" : "Earthquake exposure weighted"],
+  ];
+  const details = document.createElement("dl");
+  for (const [label, value, isExpectedCount] of values) {
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const description = document.createElement("dd");
+    description.textContent = typeof value === "number"
+      ? isExpectedCount ? formatExpectedPatients(value) : formatNumber(value)
+      : value ?? "Not available";
+    details.append(term, description);
+  }
+  container.append(details);
+  return container;
+}
+
+function demandForSeverity(
+  properties: DemandTractProperties,
+  severityOrder: SeverityCategory[],
+  severity: SeverityCategory,
+): number | null {
+  const index = severityOrder.indexOf(severity);
+  return index >= 0 ? properties.medical_demand_by_severity?.[index] ?? null : null;
+}
+
 function hospitalColor(level: string | null): string {
   if (level === "Comprehensive") return "#793b75";
   if (level === "Standby") return "#d38a32";
@@ -91,7 +161,13 @@ function hospitalColor(level: string | null): string {
   return "#64748b";
 }
 
-export default function CountyMap({ simulationResult }: { simulationResult: EarthquakeExposureResult | null }) {
+export default function CountyMap({
+  simulationResult,
+  medicalDemandResult,
+}: {
+  simulationResult: EarthquakeExposureResult | null;
+  medicalDemandResult: MedicalDemandResult | null;
+}) {
   const [state, setState] = useState<LoadState>("loading");
   const [tracts, setTracts] = useState<PopulationCollection | null>(null);
   const [layerEnabled, setLayerEnabled] = useState(true);
@@ -102,6 +178,7 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
   const [hospitalLayerEnabled, setHospitalLayerEnabled] = useState(true);
   const [selectedHospital, setSelectedHospital] = useState<HospitalProperties | null>(null);
   const [impactLayerEnabled, setImpactLayerEnabled] = useState(true);
+  const [medicalDemandLayerEnabled, setMedicalDemandLayerEnabled] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -157,6 +234,38 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
     layer.on("click", () => setSelected(feature.properties));
   }, []);
 
+  const demandFeatures = useMemo<DemandCollection | null>(() => {
+    if (!tracts || !medicalDemandResult) return null;
+    const byGeoid = new Map(medicalDemandResult.demand_by_tract.map((tract) => [tract.GEOID, tract]));
+    return {
+      type: "FeatureCollection",
+      features: tracts.features.map((feature) => ({
+        ...feature,
+        properties: {
+          ...feature.properties,
+          medical_demand_expected: byGeoid.get(feature.properties.GEOID)?.demand_total ?? null,
+          medical_demand_by_severity: byGeoid.get(feature.properties.GEOID)?.demand_by_severity ?? null,
+        },
+      })),
+    };
+  }, [medicalDemandResult, tracts]);
+
+  const styleDemandFeature = useCallback((feature?: Feature<Geometry, DemandTractProperties>) => ({
+    color: "#ffffff",
+    weight: 0.5,
+    opacity: 0.9,
+    fillColor: demandColor(feature?.properties?.medical_demand_expected ?? null),
+    fillOpacity: 0.78,
+  }), []);
+
+  const bindDemandPopup = useCallback((feature: Feature<Geometry, DemandTractProperties>, layer: L.Layer) => {
+    layer.bindPopup(createMedicalDemandPopup(
+      feature.properties,
+      medicalDemandResult?.severity_category_order ?? [],
+      medicalDemandResult?.geographic_distribution ?? "population_weighted",
+    ), { maxWidth: 280, className: "medical-demand-popup-shell" });
+  }, [medicalDemandResult]);
+
   const hospitalPointToLayer = useCallback((_feature: Feature<Geometry, HospitalProperties>, latlng: L.LatLng) => {
     return L.circleMarker(latlng, {
       pane: "hospitalMarkers",
@@ -201,6 +310,11 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
               <LeafletGeoJSON data={tracts} pane="populationPolygons" style={styleFeature} onEachFeature={bindTractClick} />
               <FitCountyBounds data={tracts} />
             </>
+          )}
+        </Pane>
+        <Pane name="medicalDemand" style={{ zIndex: 430 }}>
+          {demandFeatures && medicalDemandLayerEnabled && (
+            <LeafletGeoJSON data={demandFeatures} pane="medicalDemand" style={styleDemandFeature} onEachFeature={bindDemandPopup} />
           )}
         </Pane>
         {/* Reserved between population and hospital panes for future disaster impact layers. */}
@@ -249,9 +363,24 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
       </label>
 
       <label className="impact-layer-toggle">
-        <input type="checkbox" checked={impactLayerEnabled} disabled={!simulationResult} onChange={(event) => setImpactLayerEnabled(event.target.checked)} />
+        <input
+          type="checkbox"
+          checked={impactLayerEnabled}
+          disabled={!simulationResult}
+          aria-describedby={!simulationResult ? "earthquake-toggle-reason" : undefined}
+          onChange={(event) => setImpactLayerEnabled(event.target.checked)}
+        />
         <span className="toggle-indicator" />
-        <span>Earthquake impact</span>
+        <span className="impact-layer-copy">
+          <span>Earthquake impact</span>
+          {!simulationResult && <small id="earthquake-toggle-reason">Run earthquake exposure first</small>}
+        </span>
+      </label>
+
+      <label className="medical-demand-layer-toggle">
+        <input type="checkbox" checked={medicalDemandLayerEnabled} disabled={!demandFeatures} onChange={(event) => setMedicalDemandLayerEnabled(event.target.checked)} />
+        <span className="toggle-indicator" />
+        <span>Medical demand</span>
       </label>
 
       {state === "loading" && <div className="map-state map-state-loading" role="status">Loading ACS tract estimates…</div>}
@@ -305,6 +434,15 @@ export default function CountyMap({ simulationResult }: { simulationResult: Eart
             <span className="legend-row" key={intensity.id}><i style={{ backgroundColor: intensity.color }} />{intensity.label}</span>
           ))}
           <small>MMI exposure zones · no damage inference</small>
+        </div>
+      )}
+
+      {demandFeatures && medicalDemandLayerEnabled && (
+        <div className="medical-demand-legend" aria-label="Expected medical demand per tract legend">
+          <strong>Expected patients per tract</strong>
+          <small>Fractional scenario estimate</small>
+          {demandBands.map((band) => <span className="legend-row" key={band.label}><i style={{ backgroundColor: band.color }} />{band.label}</span>)}
+          <small>Gray means zero or no estimate.</small>
         </div>
       )}
 
