@@ -1,0 +1,928 @@
+{
+  "generated_at_utc": "2026-12-03T04:38:24.447574+00:00",
+  "data_release_dates": {
+    "cms_hospital_general_information_released": "2026-11-12",
+    "cms_hospital_general_information_modified": "2026-10-26",
+    "cms_dac_released": "2026-11-12",
+    "cms_dac_modified": "2026-10-30",
+    "cms_facility_affiliation_released": "2026-11-12",
+    "cms_facility_affiliation_modified": "2026-10-30",
+    "cms_facility_affiliation_file": "data/raw/cms/Facility_Affiliation.csv",
+    "cms_dac_file": "data/raw/cms/DAC_NationalDownloadableFile.csv"
+  },
+  "hospital_matching_coverage": {
+    "hcai_hospitals_total": 87,
+    "matched_to_ccn": 79,
+    "ambiguous": 0,
+    "unmatched": 8,
+    "match_rate_exact": 0.908,
+    "match_method": "elms_aspen_oshpd_crosswalk_gach_ccn"
+  },
+  "hospital_matching_coverage_prior_name_heuristic": {
+    "matched_to_ccn": 64,
+    "ambiguous": 4,
+    "unmatched": 19,
+    "match_method": "conservative_name_address_heuristic",
+    "unresolved_facility_count": 23
+  },
+  "hospital_matching_validation": {
+    "resolved_from_prior_unresolved_count": 15,
+    "resolved_from_prior_ambiguous_facility_ids": [
+      "106190243",
+      "106190631",
+      "106190883",
+      "106196403"
+    ],
+    "remaining_unresolved_count": 8,
+    "remaining_unresolved_facility_ids": [
+      "106190066",
+      "106190110",
+      "106190458",
+      "106190570",
+      "106190599",
+      "106190636",
+      "106190646",
+      "106190857"
+    ]
+  },
+  "staffing_validation_checks": {
+    "per_hospital_npi_unique": true,
+    "per_hospital_npi_violations": [],
+    "shared_ccns": null,
+    "staffing_not_double_counted_within_hospital_specialty": true,
+    "unmatched_hospitals_use_null_specialty_lists": true,
+    "regional_unique_physician_npi_count": 16214,
+    "sum_of_hospital_level_physician_counts": 26751,
+    "note": "Regional physician NPIs are unique across the county; hospital-level physician counts may sum higher because clinicians can affiliate with multiple hospitals."
+  },
+  "matched_hospitals": [
+    {
+      "facility_id": "106190017",
+      "hospital_name": "ALHAMBRA HOSPITAL MEDICAL CENTER",
+      "ccn": "050281",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190034",
+      "hospital_name": "ANTELOPE VALLEY MEDICAL CENTER",
+      "ccn": "050056",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190045",
+      "hospital_name": "CATALINA ISLAND MEDICAL CENTER",
+      "ccn": "051307",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190049",
+      "hospital_name": "KINDRED HOSPITAL - BALDWIN PARK",
+      "ccn": "052045",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190052",
+      "hospital_name": "BARLOW RESPIRATORY HOSPITAL",
+      "ccn": "052031",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190053",
+      "hospital_name": "ST. MARY MEDICAL CENTER - LONG BEACH",
+      "ccn": "050191",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190081",
+      "hospital_name": "ADVENTIST HEALTH WHITE MEMORIAL MONTEBELLO",
+      "ccn": "050350",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190125",
+      "hospital_name": "CALIFORNIA HOSPITAL MEDICAL CENTER - LOS ANGELES",
+      "ccn": "050149",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190137",
+      "hospital_name": "CASA COLINA HOSPITAL",
+      "ccn": "050782",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190148",
+      "hospital_name": "CENTINELA HOSPITAL MEDICAL CENTER",
+      "ccn": "050739",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190155",
+      "hospital_name": "CALIFORNIA REHABILITATION INSTITUTE, LLC",
+      "ccn": "053039",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190170",
+      "hospital_name": "CHILDREN'S HOSPITAL OF LOS ANGELES",
+      "ccn": "053302",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190176",
+      "hospital_name": "CITY OF HOPE HELFORD CLINICAL RESEARCH HOSPITAL",
+      "ccn": "050146",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190196",
+      "hospital_name": "KINDRED HOSPITAL - SOUTH BAY",
+      "ccn": "052050",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190197",
+      "hospital_name": "COMMUNITY HOSPITAL OF HUNTINGTON PARK",
+      "ccn": "050091",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190198",
+      "hospital_name": "LOS ANGELES COMMUNITY HOSPITAL",
+      "ccn": "050663",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190200",
+      "hospital_name": "SAN GABRIEL VALLEY MEDICAL CENTER",
+      "ccn": "050132",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190243",
+      "hospital_name": "PIH HEALTH DOWNEY HOSPITAL",
+      "ccn": "050393",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190256",
+      "hospital_name": "EAST LOS ANGELES DOCTORS HOSPITAL",
+      "ccn": "050641",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190280",
+      "hospital_name": "ENCINO HOSPITAL MEDICAL CENTER",
+      "ccn": "050158",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190298",
+      "hospital_name": "EMANATE HEALTH FOOTHILL PRESBYTERIAN HOSPITAL",
+      "ccn": "050597",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190305",
+      "hospital_name": "KINDRED HOSPITAL - LOS ANGELES",
+      "ccn": "052032",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190315",
+      "hospital_name": "GARFIELD MEDICAL CENTER",
+      "ccn": "050737",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190323",
+      "hospital_name": "ADVENTIST HEALTH GLENDALE",
+      "ccn": "050239",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190352",
+      "hospital_name": "GREATER EL MONTE COMMUNITY HOSPITAL",
+      "ccn": "050738",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190380",
+      "hospital_name": "SOUTHERN CALIFORNIA HOSPITAL AT HOLLYWOOD",
+      "ccn": "050135",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190382",
+      "hospital_name": "HOLLYWOOD PRESBYTERIAN MEDICAL CENTER",
+      "ccn": "050063",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190385",
+      "hospital_name": "PROVIDENCE HOLY CROSS MEDICAL CENTER",
+      "ccn": "050278",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190392",
+      "hospital_name": "PIH HEALTH GOOD SAMARITAN HOSPITAL",
+      "ccn": "050471",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190400",
+      "hospital_name": "HUNTINGTON HOSPITAL",
+      "ccn": "050438",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190413",
+      "hospital_name": "EMANATE HEALTH INTER-COMMUNITY HOSPITAL",
+      "ccn": "050382",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190422",
+      "hospital_name": "TORRANCE MEMORIAL MEDICAL CENTER",
+      "ccn": "050351",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190429",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - LOS ANGELES",
+      "ccn": "050138",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190431",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - SOUTH BAY",
+      "ccn": "050411",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190432",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - PANORAMA CITY",
+      "ccn": "050137",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190434",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - WEST LA",
+      "ccn": "050561",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190449",
+      "hospital_name": "VISTA SPECIALTY HOSPITAL OF LA MIRADA",
+      "ccn": "052038",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190470",
+      "hospital_name": "PROVIDENCE LITTLE COMPANY OF MARY MEDICAL CENTER TORRANCE",
+      "ccn": "050353",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190500",
+      "hospital_name": "CEDARS-SINAI MARINA HOSPITAL",
+      "ccn": "050740",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190517",
+      "hospital_name": "PROVIDENCE CEDARS-SINAI TARZANA MEDICAL CENTER",
+      "ccn": "050761",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190521",
+      "hospital_name": "MEMORIAL HOSPITAL OF GARDENA",
+      "ccn": "050468",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190522",
+      "hospital_name": "GLENDALE MEMORIAL HOSPITAL AND HEALTH CENTER",
+      "ccn": "050058",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190524",
+      "hospital_name": "MISSION COMMUNITY HOSPITAL - PANORAMA CAMPUS",
+      "ccn": "050704",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190525",
+      "hospital_name": "MEMORIALCARE LONG BEACH MEDICAL CENTER",
+      "ccn": "050485",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190529",
+      "hospital_name": "USC ARCADIA HOSPITAL",
+      "ccn": "050238",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190547",
+      "hospital_name": "MONTEREY PARK HOSPITAL",
+      "ccn": "050736",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190555",
+      "hospital_name": "CEDARS-SINAI MEDICAL CENTER",
+      "ccn": "050625",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190568",
+      "hospital_name": "NORTHRIDGE HOSPITAL MEDICAL CENTER",
+      "ccn": "050116",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190587",
+      "hospital_name": "COLLEGE MEDICAL CENTER",
+      "ccn": "050776",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190630",
+      "hospital_name": "POMONA VALLEY HOSPITAL MEDICAL CENTER",
+      "ccn": "050231",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190631",
+      "hospital_name": "PIH HEALTH WHITTIER HOSPITAL",
+      "ccn": "050169",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190661",
+      "hospital_name": "L.A. DOWNTOWN MEDICAL CENTER",
+      "ccn": "050763",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190673",
+      "hospital_name": "SAN DIMAS COMMUNITY HOSPITAL",
+      "ccn": "050588",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190680",
+      "hospital_name": "PROVIDENCE LITTLE COMPANY OF MARY MC - SAN PEDRO",
+      "ccn": "050078",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190687",
+      "hospital_name": "SANTA MONICA - UCLA MEDICAL CENTER AND ORTHOPAEDIC HOSPITAL",
+      "ccn": "050112",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190696",
+      "hospital_name": "PACIFICA HOSPITAL OF THE VALLEY",
+      "ccn": "050378",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190708",
+      "hospital_name": "SHERMAN OAKS HOSPITAL",
+      "ccn": "050755",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190754",
+      "hospital_name": "ST. FRANCIS MEDICAL CENTER",
+      "ccn": "050104",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190756",
+      "hospital_name": "SAINT JOHN'S HEALTH CENTER",
+      "ccn": "050290",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190758",
+      "hospital_name": "PROVIDENCE SAINT JOSEPH MEDICAL CENTER",
+      "ccn": "050235",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190796",
+      "hospital_name": "RONALD REAGAN UCLA MEDICAL CENTER",
+      "ccn": "050262",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190812",
+      "hospital_name": "VALLEY PRESBYTERIAN HOSPITAL",
+      "ccn": "050126",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190818",
+      "hospital_name": "USC VERDUGO HILLS HOSPITAL",
+      "ccn": "050124",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190859",
+      "hospital_name": "UCLA WEST VALLEY MEDICAL CENTER",
+      "ccn": "050481",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190878",
+      "hospital_name": "ADVENTIST HEALTH WHITE MEMORIAL",
+      "ccn": "050103",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190883",
+      "hospital_name": "WHITTIER HOSPITAL MEDICAL CENTER",
+      "ccn": "050735",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106190949",
+      "hospital_name": "HENRY MAYO NEWHALL HOSPITAL",
+      "ccn": "050624",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106191216",
+      "hospital_name": "USC KENNETH NORRIS JR. CANCER HOSPITAL",
+      "ccn": "050660",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106191227",
+      "hospital_name": "LAC/HARBOR-UCLA MEDICAL CENTER",
+      "ccn": "050376",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106191228",
+      "hospital_name": "LOS ANGELES GENERAL MEDICAL CENTER",
+      "ccn": "050373",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106191230",
+      "hospital_name": "MARTIN LUTHER KING, JR. COMMUNITY HOSPITAL",
+      "ccn": "050779",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106191231",
+      "hospital_name": "LOS ANGELES COUNTY OLIVE VIEW-UCLA MEDICAL CENTER",
+      "ccn": "050040",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106191306",
+      "hospital_name": "LAC/RANCHO LOS AMIGOS NATIONAL REHAB CENTER",
+      "ccn": "050717",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106191450",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - WOODLAND HILLS",
+      "ccn": "050677",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106194219",
+      "hospital_name": "KECK HOSPITAL OF USC",
+      "ccn": "050696",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106196035",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - BALDWIN PARK",
+      "ccn": "050723",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106196168",
+      "hospital_name": "MEMORIALCARE MILLER CHILDREN'S & WOMEN'S HOSPITAL LONG BEACH",
+      "ccn": "053309",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106196403",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - DOWNEY",
+      "ccn": "050139",
+      "match_score": 1.0
+    },
+    {
+      "facility_id": "106196405",
+      "hospital_name": "PALMDALE REGIONAL MEDICAL CENTER",
+      "ccn": "050204",
+      "match_score": 1.0
+    }
+  ],
+  "ambiguous_hospitals": [],
+  "unmatched_hospitals": [
+    {
+      "facility_id": "106190066",
+      "hospital_name": "LOS ANGELES COMMUNITY HOSPITAL AT BELLFLOWER",
+      "city": "BELLFLOWER"
+    },
+    {
+      "facility_id": "106190110",
+      "hospital_name": "SOUTHERN CALIFORNIA HOSPITAL AT CULVER CITY",
+      "city": "CULVER CITY"
+    },
+    {
+      "facility_id": "106190458",
+      "hospital_name": "KINDRED HOSPITAL - SAN GABRIEL VALLEY",
+      "city": "WEST COVINA"
+    },
+    {
+      "facility_id": "106190570",
+      "hospital_name": "NORWALK COMMUNITY HOSPITAL",
+      "city": "NORWALK"
+    },
+    {
+      "facility_id": "106190599",
+      "hospital_name": "KINDRED HOSPITAL PARAMOUNT",
+      "city": "PARAMOUNT"
+    },
+    {
+      "facility_id": "106190636",
+      "hospital_name": "EMANATE HEALTH QUEEN OF THE VALLEY HOSPITAL",
+      "city": "WEST COVINA"
+    },
+    {
+      "facility_id": "106190646",
+      "hospital_name": "KAISER FOUNDATION HOSPITAL - MENTAL HEALTH CENTER D/P APH",
+      "city": "LOS ANGELES"
+    },
+    {
+      "facility_id": "106190857",
+      "hospital_name": "WEST COVINA MEDICAL CENTER",
+      "city": "WEST COVINA"
+    }
+  ],
+  "ccn_to_npi_affiliation_coverage": {
+    "facility_affiliation_rows_read_total": 2280232,
+    "facility_affiliation_hospital_rows_read": 1938301,
+    "unique_ccns_with_npis_in_source": 4639,
+    "matched_hcai_ccns_with_any_npi": 72,
+    "matched_hcai_ccns_without_npi": [
+      "052045",
+      "052031",
+      "050350",
+      "053039",
+      "052050",
+      "052032",
+      "052038"
+    ],
+    "total_affiliated_npi_assignments": 31151
+  },
+  "npi_to_dac_coverage": {
+    "dac_rows_read": 3621155,
+    "unique_npis_in_dac": 1640076,
+    "affiliated_npis_on_matched_hospitals": 31151,
+    "affiliated_npis_with_dac_profile": 31140
+  },
+  "clinician_aggregates": {
+    "hospital_level_physician_md_do_sum": 26751,
+    "regional_unique_physician_md_do_npi_count": 16214,
+    "note": "Regional physician NPIs are unique across the county; hospital-level physician counts may sum higher because clinicians can affiliate with multiple hospitals.",
+    "physicians_by_primary_specialty_summed_across_hospitals_may_double_count": [
+      {
+        "specialty": "INTERNAL MEDICINE",
+        "physician_count": 4374
+      },
+      {
+        "specialty": "DIAGNOSTIC RADIOLOGY",
+        "physician_count": 2157
+      },
+      {
+        "specialty": "FAMILY PRACTICE",
+        "physician_count": 2056
+      },
+      {
+        "specialty": "ANESTHESIOLOGY",
+        "physician_count": 1724
+      },
+      {
+        "specialty": "EMERGENCY MEDICINE",
+        "physician_count": 1607
+      },
+      {
+        "specialty": "CARDIOVASCULAR DISEASE (CARDIOLOGY)",
+        "physician_count": 1081
+      },
+      {
+        "specialty": "HOSPITALIST",
+        "physician_count": 992
+      },
+      {
+        "specialty": "ORTHOPEDIC SURGERY",
+        "physician_count": 835
+      },
+      {
+        "specialty": "NEUROLOGY",
+        "physician_count": 802
+      },
+      {
+        "specialty": "GENERAL SURGERY",
+        "physician_count": 759
+      },
+      {
+        "specialty": "HEMATOLOGY/ONCOLOGY",
+        "physician_count": 727
+      },
+      {
+        "specialty": "GASTROENTEROLOGY",
+        "physician_count": 693
+      },
+      {
+        "specialty": "NEPHROLOGY",
+        "physician_count": 670
+      },
+      {
+        "specialty": "PATHOLOGY",
+        "physician_count": 647
+      },
+      {
+        "specialty": "PULMONARY DISEASE",
+        "physician_count": 602
+      },
+      {
+        "specialty": "OBSTETRICS/GYNECOLOGY",
+        "physician_count": 580
+      },
+      {
+        "specialty": "UROLOGY",
+        "physician_count": 576
+      },
+      {
+        "specialty": "OPHTHALMOLOGY",
+        "physician_count": 367
+      },
+      {
+        "specialty": "INFECTIOUS DISEASE",
+        "physician_count": 366
+      },
+      {
+        "specialty": "ENDOCRINOLOGY",
+        "physician_count": 364
+      },
+      {
+        "specialty": "OTOLARYNGOLOGY",
+        "physician_count": 361
+      },
+      {
+        "specialty": "NEUROSURGERY",
+        "physician_count": 288
+      },
+      {
+        "specialty": "PSYCHIATRY",
+        "physician_count": 286
+      },
+      {
+        "specialty": "INTERVENTIONAL RADIOLOGY",
+        "physician_count": 276
+      },
+      {
+        "specialty": "RHEUMATOLOGY",
+        "physician_count": 258
+      },
+      {
+        "specialty": "VASCULAR SURGERY",
+        "physician_count": 238
+      },
+      {
+        "specialty": "CRITICAL CARE (INTENSIVISTS)",
+        "physician_count": 222
+      },
+      {
+        "specialty": "INTERVENTIONAL CARDIOLOGY",
+        "physician_count": 215
+      },
+      {
+        "specialty": "MEDICAL ONCOLOGY",
+        "physician_count": 211
+      },
+      {
+        "specialty": "PHYSICAL MEDICINE AND REHABILITATION",
+        "physician_count": 194
+      },
+      {
+        "specialty": "RADIATION ONCOLOGY",
+        "physician_count": 191
+      },
+      {
+        "specialty": "CARDIAC ELECTROPHYSIOLOGY",
+        "physician_count": 184
+      },
+      {
+        "specialty": "PLASTIC AND RECONSTRUCTIVE SURGERY",
+        "physician_count": 171
+      },
+      {
+        "specialty": "DERMATOLOGY",
+        "physician_count": 160
+      },
+      {
+        "specialty": "THORACIC SURGERY",
+        "physician_count": 140
+      },
+      {
+        "specialty": "SURGICAL ONCOLOGY",
+        "physician_count": 126
+      },
+      {
+        "specialty": "GENERAL PRACTICE",
+        "physician_count": 117
+      },
+      {
+        "specialty": "GERIATRIC MEDICINE",
+        "physician_count": 101
+      },
+      {
+        "specialty": "SPORTS MEDICINE",
+        "physician_count": 95
+      },
+      {
+        "specialty": "HOSPICE/PALLIATIVE CARE",
+        "physician_count": 95
+      },
+      {
+        "specialty": "PEDIATRIC MEDICINE",
+        "physician_count": 85
+      },
+      {
+        "specialty": "COLORECTAL SURGERY (PROCTOLOGY)",
+        "physician_count": 83
+      },
+      {
+        "specialty": "HEMATOLOGY",
+        "physician_count": 73
+      },
+      {
+        "specialty": "GYNECOLOGICAL ONCOLOGY",
+        "physician_count": 69
+      },
+      {
+        "specialty": "NUCLEAR MEDICINE",
+        "physician_count": 68
+      },
+      {
+        "specialty": "HAND SURGERY",
+        "physician_count": 62
+      },
+      {
+        "specialty": "ADVANCED HEART FAILURE AND TRANSPLANT CARDIOLOGY",
+        "physician_count": 62
+      },
+      {
+        "specialty": "CARDIAC SURGERY",
+        "physician_count": 60
+      },
+      {
+        "specialty": "PAIN MANAGEMENT",
+        "physician_count": 58
+      },
+      {
+        "specialty": "ALLERGY/IMMUNOLOGY",
+        "physician_count": 48
+      },
+      {
+        "specialty": "UNDEFINED PHYSICIAN TYPE (SPECIFY)",
+        "physician_count": 35
+      },
+      {
+        "specialty": "INTERVENTIONAL PAIN MANAGEMENT",
+        "physician_count": 30
+      },
+      {
+        "specialty": "SLEEP MEDICINE",
+        "physician_count": 19
+      },
+      {
+        "specialty": "NEUROPSYCHIATRY",
+        "physician_count": 13
+      },
+      {
+        "specialty": "OSTEOPATHIC MANIPULATIVE MEDICINE",
+        "physician_count": 12
+      },
+      {
+        "specialty": "MEDICAL GENETICS AND GENOMICS",
+        "physician_count": 9
+      },
+      {
+        "specialty": "PERIPHERAL VASCULAR DISEASE",
+        "physician_count": 9
+      },
+      {
+        "specialty": "EPILEPTOLOGISTS",
+        "physician_count": 9
+      },
+      {
+        "specialty": "MICROGRAPHIC DERMATOLOGIC SURGERY (MDS)",
+        "physician_count": 8
+      },
+      {
+        "specialty": "ADDICTION MEDICINE",
+        "physician_count": 6
+      },
+      {
+        "specialty": "GERIATRIC PSYCHIATRY",
+        "physician_count": 6
+      },
+      {
+        "specialty": "MAXILLOFACIAL SURGERY",
+        "physician_count": 4
+      },
+      {
+        "specialty": "NURSE PRACTITIONER",
+        "physician_count": 4
+      },
+      {
+        "specialty": "PODIATRY",
+        "physician_count": 2
+      },
+      {
+        "specialty": "REGISTERED DIETITIAN OR NUTRITION PROFESSIONAL",
+        "physician_count": 2
+      },
+      {
+        "specialty": "PREVENTIVE MEDICINE",
+        "physician_count": 2
+      },
+      {
+        "specialty": "ADULT CONGENITAL HEART DISEASE (ACHD)",
+        "physician_count": 2
+      },
+      {
+        "specialty": "HEMATOPOIETIC CELL TRANSPLANTATION AND CELLULAR THERAPY",
+        "physician_count": 1
+      },
+      {
+        "specialty": "UNDERSEA AND HYPERBARIC MEDICINE",
+        "physician_count": 1
+      },
+      {
+        "specialty": "CERTIFIED REGISTERED NURSE ANESTHETIST (CRNA)",
+        "physician_count": 1
+      }
+    ],
+    "physicians_by_primary_specialty_regional_unique": null
+  },
+  "deduplication": {
+    "duplicate_affiliation_rows_removed_by_npi_dedupe": 40,
+    "duplicate_dac_rows_removed_within_npi": 78710,
+    "method": "One DAC profile per affiliated NPI per hospital; keep most complete DAC row for that NPI."
+  },
+  "comparison_to_legacy_heuristic_output": {
+    "legacy_dac_practice_match_file": "data/processed/la_county_hospitals_dac_clinicians_by_hospital.json",
+    "legacy_dac_practice_match_stats": {
+      "hospitals_with_dac_rows": 81,
+      "total_dac_row_assignments": 41960,
+      "method": "direct DAC group-name and practice-address heuristics"
+    },
+    "prior_pipeline_name_heuristic_matching": {
+      "matched_to_ccn": 64,
+      "ambiguous": 4,
+      "unmatched": 19,
+      "match_method": "conservative_name_address_heuristic",
+      "unresolved_facility_count": 23
+    },
+    "current_ccn_matched_hospitals_with_affiliation_data": 72,
+    "current_total_affiliated_npis": 31151
+  },
+  "investigation_report_file": "data/processed/la_county_hospital_matching_investigation.json",
+  "output_files": {
+    "la_county_hospital_staffing.json": {
+      "path": "data/processed/la_county_hospital_staffing.json",
+      "bytes": 905836
+    },
+    "la_county_hospital_staffing_metadata.json": {
+      "path": "data/processed/la_county_hospital_staffing_metadata.json",
+      "bytes": 24855
+    },
+    "la_county_hospital_staffing_clinicians_optional.json": {
+      "path": "data/processed/la_county_hospital_staffing_clinicians_optional.json",
+      "bytes": 14446419
+    },
+    "la_county_hospital_matching_investigation.json": {
+      "path": "data/processed/la_county_hospital_matching_investigation.json",
+      "bytes": 163036
+    }
+  }
+}
