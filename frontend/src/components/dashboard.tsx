@@ -19,8 +19,18 @@ const CountyMap = dynamic(() => import("@/components/county-map"), {
 
 type ConnectionState = "checking" | "connected" | "unavailable";
 
+const SIDE_TABS = [
+  { id: "population", label: "Population" },
+  { id: "hospitals", label: "Hospitals" },
+  { id: "earthquake", label: "Earthquake" },
+  { id: "demand", label: "Demand" },
+  { id: "capacity", label: "Capacity" },
+] as const;
+type SideTabId = (typeof SIDE_TABS)[number]["id"];
+
 export default function Dashboard() {
   const [connection, setConnection] = useState<ConnectionState>("checking");
+  const [activeTab, setActiveTab] = useState<SideTabId>("population");
   const [simulationResult, setSimulationResult] = useState<EarthquakeExposureResult | null>(null);
   const [medicalDemandResult, setMedicalDemandResult] = useState<MedicalDemandResult | null>(null);
 
@@ -91,11 +101,38 @@ export default function Dashboard() {
           </section>
 
           <aside className="side-panels">
-            <PopulationSummary />
-            <HospitalSummary />
-            <EarthquakeSimulation onResult={setSimulationResult} />
-            <MedicalDemand onResult={setMedicalDemandResult} />
-            <HospitalCapacity />
+            <div className="side-tabs" role="tablist" aria-label="Dashboard panels">
+              {SIDE_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  id={`side-tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab.id}
+                  aria-controls={`side-panel-${tab.id}`}
+                  className={`side-tab${activeTab === tab.id ? " side-tab-active" : ""}`}
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            {/* All panels stay mounted (hidden) so form inputs and results survive tab switches. */}
+            <div className="side-tabpanel" role="tabpanel" id="side-panel-population" aria-labelledby="side-tab-population" hidden={activeTab !== "population"}>
+              <PopulationSummary />
+            </div>
+            <div className="side-tabpanel" role="tabpanel" id="side-panel-hospitals" aria-labelledby="side-tab-hospitals" hidden={activeTab !== "hospitals"}>
+              <HospitalSummary />
+            </div>
+            <div className="side-tabpanel" role="tabpanel" id="side-panel-earthquake" aria-labelledby="side-tab-earthquake" hidden={activeTab !== "earthquake"}>
+              <EarthquakeSimulation onResult={setSimulationResult} />
+            </div>
+            <div className="side-tabpanel" role="tabpanel" id="side-panel-demand" aria-labelledby="side-tab-demand" hidden={activeTab !== "demand"}>
+              <MedicalDemand onResult={setMedicalDemandResult} />
+            </div>
+            <div className="side-tabpanel" role="tabpanel" id="side-panel-capacity" aria-labelledby="side-tab-capacity" hidden={activeTab !== "capacity"}>
+              <HospitalCapacity />
+            </div>
           </aside>
         </div>
 

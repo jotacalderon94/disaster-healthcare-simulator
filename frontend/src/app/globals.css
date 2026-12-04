@@ -126,7 +126,13 @@ h2 { margin: 0; color: #27332e; font-size: 16px; font-weight: 600; letter-spacin
 .hospital-detail dt { color: #87918b; font-size: 9px; }
 .hospital-detail dd { max-width: 58%; margin: 0; color: #39483f; font-size: 9px; font-weight: 600; text-align: right; }
 .map-caption { display: flex; justify-content: space-between; padding: 11px 17px; color: #89938d; border-top: 1px solid #edf0ec; font-size: 10px; }
-.side-panels { display: flex; flex-direction: column; gap: 18px; }
+.side-panels { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.side-tabs { display: flex; gap: 4px; padding: 4px; overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 9px; }
+.side-tab { flex: 1 0 auto; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: #68756d; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.side-tab:hover { background: #f1f5f1; }
+.side-tab-active, .side-tab-active:hover { background: var(--green); color: #fff; }
+.side-tabpanel { display: flex; flex-direction: column; gap: 18px; }
+.side-tabpanel[hidden] { display: none; }
 .medical-demand-card { display: flex; flex-direction: column; gap: 11px; }
 .demand-field-label { display: grid; gap: 6px; color: #59665f; font-size: 10px; font-weight: 600; }
 .demand-field-label input, .demand-inline-field input { width: 100%; min-width: 0; padding: 8px 9px; border: 1px solid #dfe5df; border-radius: 5px; background: #fff; color: #39483f; font: inherit; }
@@ -247,7 +253,7 @@ h2 { margin: 0; color: #27332e; font-size: 16px; font-weight: 600; letter-spacin
 .capacity-bucket-list small { grid-column: 2; color: #929b95; font-size: 8px; text-align: right; }
 .capacity-warning { margin: 0; padding: 8px 9px; border: 1px solid #ead8b7; border-radius: 5px; background: #fffaf0; color: #755f3e; font-size: 9px; line-height: 1.45; }
 .capacity-footnote { padding-top: 9px; border-top: 1px solid #edf0ec; color: #929b95; font-size: 8px; line-height: 1.45; }
-@media (max-width: 900px) { .workspace-grid { grid-template-columns: 1fr; } .map-card { min-height: 550px; } .side-panels { display: grid; grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .workspace-grid { grid-template-columns: 1fr; } .map-card { min-height: 550px; } }
 @media (max-width: 620px) {
   .topbar { height: 60px; padding: 0 18px; }
   .topbar-meta { gap: 0; }
