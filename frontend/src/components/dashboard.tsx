@@ -8,6 +8,7 @@ import HospitalSummary from "@/components/hospital-summary";
 import EarthquakeSimulation from "@/components/earthquake-simulation";
 import MedicalDemand from "@/components/medical-demand";
 import HospitalCapacity from "@/components/hospital-capacity";
+import NetworkAssessment from "@/components/network-assessment";
 import AccessibilitySimulation from "@/components/accessibility-simulation";
 import type { AccessibilityResult } from "@/lib/accessibility";
 import type { EarthquakeExposureResult } from "@/lib/earthquake";
@@ -27,6 +28,7 @@ const SIDE_TABS = [
   { id: "earthquake", label: "Earthquake" },
   { id: "demand", label: "Demand" },
   { id: "capacity", label: "Capacity" },
+  { id: "assessment", label: "Assessment" },
   { id: "accessibility", label: "Accessibility" },
 ] as const;
 type SideTabId = (typeof SIDE_TABS)[number]["id"];
@@ -80,7 +82,7 @@ export default function Dashboard() {
           <div>
             <div className="eyebrow"><span className="eyebrow-line" /> COUNTY RESILIENCE PLANNER</div>
             <h1>Disaster response, <span>in context.</span></h1>
-            <p className="page-intro">Explore countywide population, hospitals, exposure, demand, and capacity alongside a focused Palisades road-access scenario.</p>
+            <p className="page-intro">Assess healthcare resilience across three dimensions: <strong>Demand</strong> estimates population healthcare needs, <strong>Supply</strong> estimates hospital resources, and <strong>Access</strong> examines geographic reach. Earthquake exposure and hypothetical demand scenarios support stress testing. The Palisades analysis independently demonstrates geographic accessibility vulnerabilities; it is not mathematically coupled to the network assessment.</p>
           </div>
           <div className="location-tag"><span aria-hidden="true">⌖</span> LOS ANGELES COUNTY, CA</div>
         </div>
@@ -147,6 +149,9 @@ export default function Dashboard() {
               </div>
               <div className="side-tabpanel" role="tabpanel" id="side-panel-capacity" aria-labelledby="side-tab-capacity" hidden={activeTab !== "capacity"}>
                 <HospitalCapacity />
+              </div>
+              <div className="side-tabpanel" role="tabpanel" id="side-panel-assessment" aria-labelledby="side-tab-assessment" hidden={activeTab !== "assessment"}>
+                <NetworkAssessment />
               </div>
               <div className="side-tabpanel" role="tabpanel" id="side-panel-accessibility" aria-labelledby="side-tab-accessibility" hidden={activeTab !== "accessibility"}>
                 <AccessibilitySimulation result={accessResult} onResult={setAccessResult} threshold={threshold} onThreshold={setThreshold} selectedGeoid={selectedGeoid} onSelect={setSelectedGeoid} />

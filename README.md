@@ -1,5 +1,7 @@
 # Disaster Healthcare Simulator
 
+The product assesses three complementary dimensions: **Demand** estimates population healthcare needs, **Supply** estimates hospital resources, and **Access** examines geographic accessibility. Earthquake exposure and hypothetical demand scenarios support stress testing. The integrated assessment compares common demand with baseline, disrupted, and mitigated resource estimates. The Palisades analysis independently demonstrates geographic accessibility vulnerabilities; it is not mathematically coupled to the network assessment.
+
 An experimental Los Angeles County MVP for exploring disaster exposure, estimated medical demand, hospital capacity, and geographic access to care. The county dashboard includes 2020–2024 ACS tract population estimates, HCAI Final 2025 hospital data, CMS staffing investigation data, and precomputed USGS ShakeMap exposure. The Palisades scenario compares modeled ED routes for 2020 Census blocks under three reported January 8, 2025 road restrictions applied to a contemporary OpenStreetMap network. Population and access values are estimates; hospital utilization indicators are historical proxies. These analyses do not measure disaster traffic, patient demand, injury, damage, or live hospital capacity, and do not predict patient choices or allocate patients.
 
 ## Requirements
@@ -89,6 +91,10 @@ The pipeline writes `data/processed/earthquake_scenarios.json` and one result un
 ```
 
 The response includes `schema_version`, a deterministic `scenario_id`, `parameters_used`, `hospital_capacity` keyed by HCAI `facility_id`, and `network_totals` with known-value coverage. See [docs/hospital-capacity-model.md](docs/hospital-capacity-model.md) for formulas, precedence, response details, and limitations.
+
+### Compare network demand and resources (P0.5)
+
+`POST /api/simulations/network-assessment` reuses one medical-demand configuration and the existing hospital-capacity intervention model to compare baseline, disrupted, and mitigated networks. ED treatment requirements are matched to the same arrival buckets as estimated additional ED slots. Acute and critical arrivals contribute concurrent non-ICU and ICU bed requirements using uniform within-bucket arrivals and fixed LOS assumptions. The UI exposes demand mix and timing, ED fractions, capacity reductions, per-hospital resource additions, ED treatment duration, and LOS. Partial resource reporting remains visible; estimates are not patient allocation, queues, denied care, outcomes, or proof of geographic access. See [docs/network-assessment-model.md](docs/network-assessment-model.md) for equations, data sources, coverage, and limits.
 
 ### Preprocess healthcare accessibility (P0.3A)
 
