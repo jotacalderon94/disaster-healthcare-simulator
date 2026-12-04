@@ -8,6 +8,8 @@ import HospitalSummary from "@/components/hospital-summary";
 import EarthquakeSimulation from "@/components/earthquake-simulation";
 import MedicalDemand from "@/components/medical-demand";
 import HospitalCapacity from "@/components/hospital-capacity";
+import AccessibilitySimulation from "@/components/accessibility-simulation";
+import type { AccessibilityResult } from "@/lib/accessibility";
 import type { EarthquakeExposureResult } from "@/lib/earthquake";
 import type { MedicalDemandResult } from "@/lib/medical-demand";
 import { apiUrl } from "@/lib/api";
@@ -25,6 +27,7 @@ const SIDE_TABS = [
   { id: "earthquake", label: "Earthquake" },
   { id: "demand", label: "Demand" },
   { id: "capacity", label: "Capacity" },
+  { id: "accessibility", label: "Accessibility" },
 ] as const;
 type SideTabId = (typeof SIDE_TABS)[number]["id"];
 
@@ -33,6 +36,9 @@ export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<SideTabId>("population");
   const [simulationResult, setSimulationResult] = useState<EarthquakeExposureResult | null>(null);
   const [medicalDemandResult, setMedicalDemandResult] = useState<MedicalDemandResult | null>(null);
+  const [accessResult, setAccessResult] = useState<AccessibilityResult | null>(null);
+  const [threshold, setThreshold] = useState(15);
+  const [selectedGeoid, setSelectedGeoid] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -74,7 +80,7 @@ export default function Dashboard() {
           <div>
             <div className="eyebrow"><span className="eyebrow-line" /> COUNTY RESILIENCE PLANNER</div>
             <h1>Disaster response, <span>in context.</span></h1>
-            <p className="page-intro">Explore how a changing landscape could shape healthcare demand across Los Angeles County.</p>
+            <p className="page-intro">Explore countywide population, hospitals, exposure, demand, and capacity alongside a focused Palisades road-access scenario.</p>
           </div>
           <div className="location-tag"><span aria-hidden="true">⌖</span> LOS ANGELES COUNTY, CA</div>
         </div>
@@ -83,7 +89,7 @@ export default function Dashboard() {
           <span className="notice-icon" aria-hidden="true">i</span>
           <div>
             <strong>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</strong>
-            <span> Population values below are ACS estimates for 2020–2024, not exact real-time counts.</span>
+            <span> County population uses 2020–2024 ACS estimates; the Palisades road analysis uses 2020 Census block counts.</span>
           </div>
         </aside>
         <aside className="hospital-notice" role="note">
@@ -93,11 +99,19 @@ export default function Dashboard() {
         <div className="workspace-grid">
           <section className="map-card" aria-labelledby="map-heading">
             <div className="card-heading map-card-heading">
-              <div><div className="section-kicker">GEOGRAPHIC OVERVIEW</div><h2 id="map-heading">County map</h2></div>
-              <span className="map-badge"><span /> BASE MAP</span>
+              <div><div className="section-kicker">{activeTab === "accessibility" ? "PALISADES REPORTED CLOSURES" : "GEOGRAPHIC OVERVIEW"}</div><h2 id="map-heading">{activeTab === "accessibility" ? "Modeled road access" : "County map"}</h2></div>
+              <span className="map-badge"><span /> {activeTab === "accessibility" ? "SCENARIO" : "BASE MAP"}</span>
             </div>
-            <div className="map-wrap"><CountyMap simulationResult={simulationResult} medicalDemandResult={medicalDemandResult} /></div>
-            <div className="map-caption"><span>Los Angeles County · OpenStreetMap</span><span>Pan and zoom to explore</span></div>
+            <div className="map-wrap"><CountyMap
+              simulationResult={simulationResult}
+              medicalDemandResult={medicalDemandResult}
+              accessibilityActive={activeTab === "accessibility"}
+              accessResult={activeTab === "accessibility" ? accessResult : null}
+              threshold={threshold}
+              selectedGeoid={selectedGeoid}
+              onSelectOrigin={setSelectedGeoid}
+            /></div>
+            <div className="map-caption"><span>{activeTab === "accessibility" ? "Western Los Angeles · OpenStreetMap" : "Los Angeles County · OpenStreetMap"}</span><span>Pan and zoom to explore</span></div>
           </section>
 
           <aside className="side-panels">
@@ -118,22 +132,25 @@ export default function Dashboard() {
               ))}
             </div>
             <div className="side-scroll">
-            {/* All panels stay mounted (hidden) so form inputs and results survive tab switches. */}
-            <div className="side-tabpanel" role="tabpanel" id="side-panel-population" aria-labelledby="side-tab-population" hidden={activeTab !== "population"}>
-              <PopulationSummary />
-            </div>
-            <div className="side-tabpanel" role="tabpanel" id="side-panel-hospitals" aria-labelledby="side-tab-hospitals" hidden={activeTab !== "hospitals"}>
-              <HospitalSummary />
-            </div>
-            <div className="side-tabpanel" role="tabpanel" id="side-panel-earthquake" aria-labelledby="side-tab-earthquake" hidden={activeTab !== "earthquake"}>
-              <EarthquakeSimulation onResult={setSimulationResult} />
-            </div>
-            <div className="side-tabpanel" role="tabpanel" id="side-panel-demand" aria-labelledby="side-tab-demand" hidden={activeTab !== "demand"}>
-              <MedicalDemand onResult={setMedicalDemandResult} />
-            </div>
-            <div className="side-tabpanel" role="tabpanel" id="side-panel-capacity" aria-labelledby="side-tab-capacity" hidden={activeTab !== "capacity"}>
-              <HospitalCapacity />
-            </div>
+              {/* Keep every panel mounted so scenario results and user inputs survive tab switches. */}
+              <div className="side-tabpanel" role="tabpanel" id="side-panel-population" aria-labelledby="side-tab-population" hidden={activeTab !== "population"}>
+                <PopulationSummary />
+              </div>
+              <div className="side-tabpanel" role="tabpanel" id="side-panel-hospitals" aria-labelledby="side-tab-hospitals" hidden={activeTab !== "hospitals"}>
+                <HospitalSummary />
+              </div>
+              <div className="side-tabpanel" role="tabpanel" id="side-panel-earthquake" aria-labelledby="side-tab-earthquake" hidden={activeTab !== "earthquake"}>
+                <EarthquakeSimulation onResult={setSimulationResult} />
+              </div>
+              <div className="side-tabpanel" role="tabpanel" id="side-panel-demand" aria-labelledby="side-tab-demand" hidden={activeTab !== "demand"}>
+                <MedicalDemand onResult={setMedicalDemandResult} />
+              </div>
+              <div className="side-tabpanel" role="tabpanel" id="side-panel-capacity" aria-labelledby="side-tab-capacity" hidden={activeTab !== "capacity"}>
+                <HospitalCapacity />
+              </div>
+              <div className="side-tabpanel" role="tabpanel" id="side-panel-accessibility" aria-labelledby="side-tab-accessibility" hidden={activeTab !== "accessibility"}>
+                <AccessibilitySimulation result={accessResult} onResult={setAccessResult} threshold={threshold} onThreshold={setThreshold} selectedGeoid={selectedGeoid} onSelect={setSelectedGeoid} />
+              </div>
             </div>
           </aside>
         </div>

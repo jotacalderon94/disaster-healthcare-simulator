@@ -1,6 +1,6 @@
 # Disaster Healthcare Simulator
 
-An experimental Los Angeles County MVP for exploring healthcare-network resilience, geographic accessibility, and infrastructure vulnerability alongside disaster exposure, estimated medical demand, and hospital capacity. The dashboard includes 2020–2024 ACS tract population estimates, HCAI Final 2025 hospital data, and precomputed USGS ShakeMap exposure. Population values are estimates; hospital utilization indicators are historical proxies. Earthquake exposure does not estimate injury, damage, or operational capacity loss. P0.3A is adding offline preprocessing for OpenStreetMap driving accessibility; it does not predict patient choices or allocate patients.
+An experimental Los Angeles County MVP for exploring disaster exposure, estimated medical demand, hospital capacity, and geographic access to care. The county dashboard includes 2020–2024 ACS tract population estimates, HCAI Final 2025 hospital data, CMS staffing investigation data, and precomputed USGS ShakeMap exposure. The Palisades scenario compares modeled ED routes for 2020 Census blocks under three reported January 8, 2025 road restrictions applied to a contemporary OpenStreetMap network. Population and access values are estimates; hospital utilization indicators are historical proxies. These analyses do not measure disaster traffic, patient demand, injury, damage, or live hospital capacity, and do not predict patient choices or allocate patients.
 
 ## Requirements
 
@@ -92,13 +92,21 @@ The response includes `schema_version`, a deterministic `scenario_id`, `paramete
 
 ### Preprocess healthcare accessibility (P0.3A)
 
-The offline pipeline uses OSMnx 2.2.0 and NetworkX 3.7 to build a cached directed OpenStreetMap driving graph and estimate tract-to-hospital free-flow travel times. From `backend/`, run `python -m app.accessibility_ingestion --download` when Overpass access is available. The raw graph is retained under ignored `data/raw/osm/`; the versioned matrix is written under `data/processed/`. It is not loaded by a runtime API endpoint or the frontend yet. The small OSMnx feasibility request is currently blocked by outbound network permissions, so the full county graph and matrix have not been generated. Details, assumptions, and validation status are in [docs/road-network-accessibility.md](docs/road-network-accessibility.md).
+The offline pipeline uses OSMnx 2.2.0 and NetworkX 3.7 to build a cached directed OpenStreetMap driving graph and estimate tract-to-hospital free-flow travel times. From `backend/`, run `python -m app.accessibility_ingestion --download` when Overpass access is available. The raw graph is retained under ignored `data/raw/osm/`; the versioned matrix is written under `data/processed/`. The matrix is not served by the runtime API or frontend. Countywide OSM ingestion is suspended while the integrated Palisades scenario uses its included precomputed artifact. The prior small OSMnx feasibility request was blocked by outbound network permissions; details and assumptions are in [docs/road-network-accessibility.md](docs/road-network-accessibility.md).
+
+### Palisades road accessibility
+
+The sixth dashboard tab displays the included precomputed paired routes, an adjustable additional-delay threshold, newly unreachable blocks, baseline-unreachable blocks, snap-excluded blocks, estimated adults with asthma, and source/mapping notes. The three reported restrictions are a subset; the contemporary road graph does not reconstruct actual January 2025 journeys. This is a modeled historical counterfactual, not observed healthcare deprivation.
+
+The API serves `GET /api/simulations/accessibility/palisades-20250108` from the included `data/processed/palisades_accessibility.json`; normal application use needs no raw-data download or regeneration. Regeneration requires the documented raw Overpass response, Census 2020 PL94-171 ZIP, CDC PLACES extract and metadata, CAL FIRE report snapshot, and existing processed HCAI hospital layer. The Palisades route set includes Basic, Standby, and Comprehensive ED classifications. P0.2 capacity uses a more conservative Basic-and-Comprehensive policy; destination sets differ and must not be compared directly. See [docs/palisades-accessibility.md](docs/palisades-accessibility.md) and [data/DATASETS.md](data/DATASETS.md) for provenance, methods, exclusions, and reproduction instructions. This does not implement wildfire spread.
 
 ### Frontend
 
 ```powershell
 cd frontend
 Copy-Item .env.example .env.local
+npm ci
+npx next typegen
 npm run dev
 ```
 
@@ -117,6 +125,8 @@ backend/
     hospital_capacity.py Deterministic hospital resource and intervention estimates
     earthquake_ingestion.py USGS grid validation and exposure precompute CLI
     exposure_model.py   Shared indexed spatial exposure engine
+    road_accessibility.py Directed road matching and paired ED routing
+    palisades_ingestion.py Census/PLACES/road closure ingestion CLI
     simulation.py       Future scenario logic
   main.py               Compatibility entry point
 frontend/
@@ -124,7 +134,8 @@ frontend/
   src/components/       Dashboard and client-rendered Leaflet map
 data/
   raw/                  Ignored local source datasets
-  processed/            Generated population, hospital, and earthquake exposure artifacts
+  processed/            Generated population, hospital, exposure, and access artifacts
+  scenarios/            Curated closure definitions, source links, and assumptions
 ```
 
 ## Checks

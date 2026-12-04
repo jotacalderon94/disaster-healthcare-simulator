@@ -45,6 +45,14 @@ English reference for files under `data/raw/` (source snapshots) and `data/proce
 - **Status:** No OSM graph has been downloaded yet. The small urban feasibility request was blocked by this environment's outbound socket permissions; see [road network and healthcare accessibility](../docs/road-network-accessibility.md).
 - **License:** OSM data is available under ODbL 1.0. Preserve `© OpenStreetMap contributors` attribution and review ODbL terms before redistributing source or derived database artifacts.
 
+### `palisades/` (local raw scenario inputs, expected under `data/raw/palisades/`)
+
+- **Sources:** Complete Overpass road response (`roads.json`), 2020 Census California PL94-171 ZIP (`ca2020.pl.zip`), CDC PLACES Los Angeles County extract and release metadata (`places_la.csv`, `places_metadata.json`), and the CAL FIRE January 8, 2025 report snapshot (`calfire_20250108.html`).
+- **Use:** Rebuild the Palisades reported-road-restriction counterfactual with `cd backend && python -m app.palisades_ingestion`. The pipeline also requires the tracked processed HCAI hospital GeoJSON.
+- **Runtime:** These raw inputs are not needed to run the integrated demo. The API serves the tracked `data/processed/palisades_accessibility.json` artifact and does not download or rerun routing.
+- **Status:** Raw inputs are ignored and are not included in this merge. Do not mistake the processed artifact's recorded input hashes for an included road cache.
+- **Limitations:** Census usual-residence block counts are not fire-time population. The 2025 PLACES asthma estimate assumes tract prevalence applies uniformly within each block. The OSM network is contemporary and uses posted or assumed speeds, not observed 2025 traffic or emergency travel. See [docs/palisades-accessibility.md](../docs/palisades-accessibility.md).
+
 ### `cms/Hospital_General_Information_2.csv`
 
 - **Source:** [CMS Care Compare / Hospital General Information](https://data.cms.gov/provider-data/dataset/xubh-q36u).
@@ -108,6 +116,15 @@ English reference for files under `data/raw/` (source snapshots) and `data/proce
 - **Status:** Pipeline and synthetic graph tests exist, but no graph feasibility run or real-network artifact has succeeded in the current environment.
 - **Limit:** Estimated free-flow driving conditions, not observed traffic, ambulance response times, or disaster-specific road conditions. See [docs/road-network-accessibility.md](../docs/road-network-accessibility.md).
 
+### `palisades_accessibility.json`
+
+- **What it is:** Version 1 precomputed block-level route comparisons for three selected CAL FIRE reported road restrictions, including modeled origins, ED destinations, closure geometry, twelve route examples, summary, coverage, assumptions, source links, OSM snapshot time, and raw-input hashes. The artifact is about 1.63 MB.
+- **API:** `GET /api/simulations/accessibility/palisades-20250108`.
+- **Runtime inputs:** This artifact alone is sufficient for the Palisades API and frontend. No road graph or raw-data download is required at application runtime.
+- **Regenerate:** `cd backend && python -m app.palisades_ingestion` requires the ignored Palisades raw files above and the processed HCAI hospital layer. Do not run it to use the checked-in artifact.
+- **ED policy:** The scenario includes Basic, Standby, and Comprehensive ED classifications. P0.2 capacity uses its existing Basic-and-Comprehensive eligibility rule; destination sets are not directly comparable.
+- **Limit:** It is a modeled counterfactual applying January 2025 reported restrictions to a contemporary OSM network. It does not establish actual travel, hospital operation or acceptance, or observed loss of healthcare access. Newly unreachable, baseline-unreachable, snap-excluded, and additional-travel populations are distinct quantities.
+
 ### `la_county_hospitals_50hospitaldata_overlap.json`
 
 - **What it is:** Rows from `50hospitaldata.xlsx` whose State OSHPD facility number matches the LA 2025 hospital layer, plus overlap statistics and source URLs in metadata.
@@ -150,5 +167,6 @@ English reference for files under `data/raw/` (source snapshots) and `data/proce
 | Earthquake scenarios | `cd backend && python -m app.earthquake_ingestion` |
 | CMS hospital staffing | `cd backend && python -m app.cms_hospital_staffing_ingestion` |
 | Road accessibility matrix | `cd backend && python -m app.accessibility_ingestion --download` |
+| Palisades accessibility scenario (only with local raw inputs) | `cd backend && python -m app.palisades_ingestion` |
 
 For field-level definitions and formulas, see [docs/hospital-data.md](../docs/hospital-data.md), [docs/population-data.md](../docs/population-data.md), [docs/earthquake-data.md](../docs/earthquake-data.md), and [docs/exposure-model.md](../docs/exposure-model.md).
