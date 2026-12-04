@@ -2,7 +2,7 @@
 
 import L from "leaflet";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { CircleMarker, GeoJSON as LeafletGeoJSON, MapContainer, Pane, TileLayer, useMap } from "react-leaflet";
 
 import { apiUrl } from "@/lib/api";
@@ -85,6 +85,35 @@ function FitCountyBounds({ data }: { data: PopulationCollection }) {
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [16, 16], maxZoom: 10 });
   }, [data, map]);
   return null;
+}
+
+const MAINLAND_MIN_LATITUDE = 33.6;
+
+function ResetViewButton({ hospitals }: { hospitals: HospitalCollection | null }) {
+  const map = useMap();
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    if (buttonRef.current) L.DomEvent.disableClickPropagation(buttonRef.current);
+  }, []);
+  const resetView = useCallback(() => {
+    // Island hospitals (Santa Catalina, ~33.3°N) are excluded so the reset view zooms in on the mainland cluster.
+    const mainland = hospitals
+      ? { ...hospitals, features: hospitals.features.filter((feature) => feature.geometry.type !== "Point" || feature.geometry.coordinates[1] >= MAINLAND_MIN_LATITUDE) }
+      : null;
+    const bounds = mainland ? L.geoJSON(mainland).getBounds() : null;
+    if (bounds && bounds.isValid()) {
+      map.fitBounds(bounds, { padding: [20, 20], maxZoom: 11 });
+    } else {
+      map.setView([34.0522, -118.2437], 9);
+    }
+  }, [hospitals, map]);
+  return (
+    <button ref={buttonRef} type="button" className="map-reset-button" onClick={resetView} aria-label="Reset map view to show all hospitals" title="Reset view to all hospitals">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+      </svg>
+    </button>
+  );
 }
 
 function FitScenarioBounds({ result }: { result: EarthquakeExposureResult }) {
@@ -170,6 +199,7 @@ export default function CountyMap({
 }) {
   const [state, setState] = useState<LoadState>("loading");
   const [tracts, setTracts] = useState<PopulationCollection | null>(null);
+  const [layerMenuOpen, setLayerMenuOpen] = useState(true);
   const [layerEnabled, setLayerEnabled] = useState(true);
   const [selected, setSelected] = useState<TractProperties | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -308,9 +338,10 @@ export default function CountyMap({
           {tracts && layerEnabled && state === "ready" && (
             <>
               <LeafletGeoJSON data={tracts} pane="populationPolygons" style={styleFeature} onEachFeature={bindTractClick} />
-              <FitCountyBounds data={tracts} />
             </>
           )}
+          {/* Mounted independently of the toggle so the county fit runs once per data load, not on every toggle. */}
+          {tracts && state === "ready" && <FitCountyBounds data={tracts} />}
         </Pane>
         <Pane name="medicalDemand" style={{ zIndex: 430 }}>
           {demandFeatures && medicalDemandLayerEnabled && (
@@ -343,45 +374,54 @@ export default function CountyMap({
             <LeafletGeoJSON data={hospitals} pane="hospitalMarkers" pointToLayer={hospitalPointToLayer} onEachFeature={bindHospitalClick} />
           )}
         </Pane>
+        <ResetViewButton hospitals={hospitals} />
       </MapContainer>
 
-      <label className="population-layer-toggle">
-        <input
-          type="checkbox"
-          checked={layerEnabled}
-          disabled={state !== "ready"}
-          onChange={(event) => setLayerEnabled(event.target.checked)}
-        />
-        <span className="toggle-indicator" />
-        <span>Population density</span>
-      </label>
-
-      <label className="hospital-layer-toggle">
-        <input type="checkbox" checked={hospitalLayerEnabled} disabled={hospitalState !== "ready"} onChange={(event) => setHospitalLayerEnabled(event.target.checked)} />
-        <span className="toggle-indicator" />
-        <span>Hospitals</span>
-      </label>
-
-      <label className="impact-layer-toggle">
-        <input
-          type="checkbox"
-          checked={impactLayerEnabled}
-          disabled={!simulationResult}
-          aria-describedby={!simulationResult ? "earthquake-toggle-reason" : undefined}
-          onChange={(event) => setImpactLayerEnabled(event.target.checked)}
-        />
-        <span className="toggle-indicator" />
-        <span className="impact-layer-copy">
-          <span>Earthquake impact</span>
-          {!simulationResult && <small id="earthquake-toggle-reason">Run earthquake exposure first</small>}
-        </span>
-      </label>
-
-      <label className="medical-demand-layer-toggle">
-        <input type="checkbox" checked={medicalDemandLayerEnabled} disabled={!demandFeatures} onChange={(event) => setMedicalDemandLayerEnabled(event.target.checked)} />
-        <span className="toggle-indicator" />
-        <span>Medical demand</span>
-      </label>
+      <div className="layer-control">
+        <button
+          type="button"
+          className="layer-control-header"
+          aria-expanded={layerMenuOpen}
+          aria-controls="map-layer-list"
+          onClick={() => setLayerMenuOpen((open) => !open)}
+        >
+          <span>Layers</span>
+          <span className={`layer-control-chevron${layerMenuOpen ? " layer-control-chevron-open" : ""}`} aria-hidden="true">▾</span>
+        </button>
+        {layerMenuOpen && (
+          <div className="layer-control-list" id="map-layer-list">
+            <label className="layer-row" style={{ "--layer-color": "var(--green)" } as CSSProperties}>
+              <input type="checkbox" checked={layerEnabled} disabled={state !== "ready"} onChange={(event) => setLayerEnabled(event.target.checked)} />
+              <span className="toggle-indicator" />
+              <span>Population density</span>
+            </label>
+            <label className="layer-row" style={{ "--layer-color": "#793b75" } as CSSProperties}>
+              <input type="checkbox" checked={hospitalLayerEnabled} disabled={hospitalState !== "ready"} onChange={(event) => setHospitalLayerEnabled(event.target.checked)} />
+              <span className="toggle-indicator" />
+              <span>Hospitals</span>
+            </label>
+            <label className="layer-row" style={{ "--layer-color": "#c57546" } as CSSProperties}>
+              <input
+                type="checkbox"
+                checked={Boolean(simulationResult) && impactLayerEnabled}
+                disabled={!simulationResult}
+                aria-describedby={!simulationResult ? "earthquake-toggle-reason" : undefined}
+                onChange={(event) => setImpactLayerEnabled(event.target.checked)}
+              />
+              <span className="toggle-indicator" />
+              <span className="impact-layer-copy">
+                <span>Earthquake impact</span>
+                {!simulationResult && <small id="earthquake-toggle-reason">Run earthquake exposure first</small>}
+              </span>
+            </label>
+            <label className="layer-row" style={{ "--layer-color": "#4c8e9b" } as CSSProperties}>
+              <input type="checkbox" checked={medicalDemandLayerEnabled} disabled={!demandFeatures} onChange={(event) => setMedicalDemandLayerEnabled(event.target.checked)} />
+              <span className="toggle-indicator" />
+              <span>Medical demand</span>
+            </label>
+          </div>
+        )}
+      </div>
 
       {state === "loading" && <div className="map-state map-state-loading" role="status">Loading ACS tract estimates…</div>}
       {state === "empty" && <div className="map-state" role="status">No population tract features were returned.</div>}
