@@ -99,7 +99,7 @@ small { font-size: var(--text-xs); }
 .side-tabpanel { display: flex; min-width: 0; flex-direction: column; gap: var(--space-3); }
 .side-tabpanel[hidden], .map-card[hidden] { display: none !important; }
 .map-card, .panel-card { min-width: 0; border: 1px solid var(--line); border-radius: .625rem; background: var(--card); box-shadow: var(--shadow); }
-.map-card { display: flex; height: clamp(23rem, 58vh, 40rem); flex-direction: column; overflow: visible; }
+.map-card { display: flex; height: clamp(32rem, 80vh, 56rem); flex-direction: column; overflow: visible; }
 .card-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .map-card-heading { min-height: 4.25rem; padding: .875rem 1.125rem; border-bottom: 1px solid var(--line); }
 .section-kicker { margin-bottom: .375rem; color: #43564b; font-size: var(--text-xs); letter-spacing: .06em; }
@@ -391,7 +391,7 @@ small { font-size: var(--text-xs); }
 @media (max-width: 900px) {
   .page-content { width: min(100% - 2rem, 82rem); }
   .dashboard-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .map-card { height: clamp(22rem, 55vh, 34rem); }
+  .map-card { height: clamp(30rem, 72vh, 48rem); }
   .access-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .assessment-resource-table { min-width: 62rem; }
 }
@@ -412,7 +412,7 @@ small { font-size: var(--text-xs); }
   .goal-links button { align-items: flex-start; flex-direction: column; gap: .125rem; }
   .dashboard-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .side-tab { min-height: 2.625rem; font-size: var(--text-sm); }
-  .map-card { height: clamp(22rem, 62vh, 30rem); }
+  .map-card { height: clamp(28rem, 70vh, 40rem); }
   .map-card-heading { min-height: 3.875rem; padding: .75rem; }
   .map-wrap { min-height: 0; }
   .map-caption { flex-direction: column; padding: .5rem .75rem; }
