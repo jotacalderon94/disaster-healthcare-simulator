@@ -37,6 +37,14 @@ English reference for files under `data/raw/` (source snapshots) and `data/proce
 - **Contents:** Maps California facility identifiers (including HCAI/OSHPD facility numbers) to facility types, license status, and Medicare CCNs where certified.
 - **Use:** Primary HCAI `facility_id` → CMS CCN matching for hospital staffing (certified GACH CCNs only).
 
+### `osm/` (local raw network, expected under `data/raw/osm/`)
+
+- **Source:** [OpenStreetMap](https://www.openstreetmap.org/) driving-road network retrieved through OSMnx/Overpass.
+- **Expected files:** `la_county_drive_buffer_10000m.graphml` and OSMnx HTTP cache under `cache/`.
+- **Use:** Offline generation of a directed tract-to-hospital free-flow travel-time matrix. The road graph and cache are raw, large, locally retained inputs and remain excluded by the existing `data/raw/` ignore rule.
+- **Status:** No OSM graph has been downloaded yet. The small urban feasibility request was blocked by this environment's outbound socket permissions; see [road network and healthcare accessibility](../docs/road-network-accessibility.md).
+- **License:** OSM data is available under ODbL 1.0. Preserve `© OpenStreetMap contributors` attribution and review ODbL terms before redistributing source or derived database artifacts.
+
 ### `cms/Hospital_General_Information_2.csv`
 
 - **Source:** [CMS Care Compare / Hospital General Information](https://data.cms.gov/provider-data/dataset/xubh-q36u).
@@ -93,6 +101,13 @@ English reference for files under `data/raw/` (source snapshots) and `data/proce
 - **What it is:** Per-event processed ShakeMap exposure (grid/MMI-related fields used by the simulation API).
 - **Examples:** `ci3144585.json` (Northridge), `ci14383980.json` (Chino Hills), `ci39645386.json` (Ojai).
 
+### `la_county_hospital_accessibility_v1.json` (planned; not generated)
+
+- **What it is:** Versioned matrix with 2,498 tract origins by 87 HCAI hospital destinations, sorted by `GEOID` and `facility_id`, with estimated directed driving travel times in seconds and separate reachable, unreachable, and unknown statuses.
+- **Generation:** `cd backend && python -m app.accessibility_ingestion --download` (requires successful OSMnx/Overpass access); subsequent regeneration uses the ignored local GraphML without network access.
+- **Status:** Pipeline and synthetic graph tests exist, but no graph feasibility run or real-network artifact has succeeded in the current environment.
+- **Limit:** Estimated free-flow driving conditions, not observed traffic, ambulance response times, or disaster-specific road conditions. See [docs/road-network-accessibility.md](../docs/road-network-accessibility.md).
+
 ### `la_county_hospitals_50hospitaldata_overlap.json`
 
 - **What it is:** Rows from `50hospitaldata.xlsx` whose State OSHPD facility number matches the LA 2025 hospital layer, plus overlap statistics and source URLs in metadata.
@@ -134,5 +149,6 @@ English reference for files under `data/raw/` (source snapshots) and `data/proce
 | Hospitals (HCAI 2025) | `cd backend && python -m app.hospital_ingestion` |
 | Earthquake scenarios | `cd backend && python -m app.earthquake_ingestion` |
 | CMS hospital staffing | `cd backend && python -m app.cms_hospital_staffing_ingestion` |
+| Road accessibility matrix | `cd backend && python -m app.accessibility_ingestion --download` |
 
 For field-level definitions and formulas, see [docs/hospital-data.md](../docs/hospital-data.md), [docs/population-data.md](../docs/population-data.md), [docs/earthquake-data.md](../docs/earthquake-data.md), and [docs/exposure-model.md](../docs/exposure-model.md).

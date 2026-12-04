@@ -1,6 +1,6 @@
 # Disaster Healthcare Simulator
 
-An experimental Los Angeles County MVP for exploring how wildfire and earthquake scenarios may affect healthcare demand and hospital capacity. The dashboard includes a tract-level population layer from the 2020-2024 ACS 5-Year Estimates, a hospital network layer from HCAI's Final 2025 Hospital Annual Utilization Database, and precomputed historical earthquake spatial exposure using USGS ShakeMap MMI grids. Population values are ACS estimates; hospital utilization indicators are historical proxies. The earthquake engine estimates residential population and hospital-location exposure only; it does not estimate injury, damage, or operational capacity loss.
+An experimental Los Angeles County MVP for exploring healthcare-network resilience, geographic accessibility, and infrastructure vulnerability alongside disaster exposure, estimated medical demand, and hospital capacity. The dashboard includes 2020–2024 ACS tract population estimates, HCAI Final 2025 hospital data, and precomputed USGS ShakeMap exposure. Population values are estimates; hospital utilization indicators are historical proxies. Earthquake exposure does not estimate injury, damage, or operational capacity loss. P0.3A is adding offline preprocessing for OpenStreetMap driving accessibility; it does not predict patient choices or allocate patients.
 
 ## Requirements
 
@@ -89,6 +89,10 @@ The pipeline writes `data/processed/earthquake_scenarios.json` and one result un
 ```
 
 The response includes `schema_version`, a deterministic `scenario_id`, `parameters_used`, `hospital_capacity` keyed by HCAI `facility_id`, and `network_totals` with known-value coverage. See [docs/hospital-capacity-model.md](docs/hospital-capacity-model.md) for formulas, precedence, response details, and limitations.
+
+### Preprocess healthcare accessibility (P0.3A)
+
+The offline pipeline uses OSMnx 2.2.0 and NetworkX 3.7 to build a cached directed OpenStreetMap driving graph and estimate tract-to-hospital free-flow travel times. From `backend/`, run `python -m app.accessibility_ingestion --download` when Overpass access is available. The raw graph is retained under ignored `data/raw/osm/`; the versioned matrix is written under `data/processed/`. It is not loaded by a runtime API endpoint or the frontend yet. The small OSMnx feasibility request is currently blocked by outbound network permissions, so the full county graph and matrix have not been generated. Details, assumptions, and validation status are in [docs/road-network-accessibility.md](docs/road-network-accessibility.md).
 
 ### Frontend
 

@@ -1,25 +1,25 @@
 # Development Status and Shared Project Memory
 
 **Last updated:** 2026-12-03
-**Repository snapshot at task start:** branch `main`, commit `a5dc874` (`origin/main`), clean working tree before P0.1 changes.
+**Repository snapshot at task start:** branch `main`, commit `6bb4a2a` (`origin/main`). `docs/dev-status.md` already contained the previous UI-review handoff update; no other local changes were present before this P0.3A work.
 **Purpose:** Current shared handoff for developers and AI coding assistants. This is a snapshot, not a transcript or final team-approved roadmap.
 
 ## Project overview
 
-The project is an experimental Los Angeles County healthcare-network simulator for exploring how disaster exposure could create medical demand and how hospitals might absorb or coordinate that demand. The application visualizes population, hospitals, and historical earthquake exposure, and supports configured expected medical-demand and estimated hospital-capacity scenarios. It does not infer medically validated injury counts, MMI-based hospital damage, patient allocation, or outcomes.
+The project is an experimental Los Angeles County healthcare-network analysis tool for geographic accessibility, network resilience, and infrastructure vulnerability alongside disaster exposure, expected medical demand, and estimated hospital capacity. Its updated P0.3 direction uses a precomputed OpenStreetMap driving network; it does not predict individual patient behavior or allocate patients.
 
 Intended users are emergency planners, healthcare network planners, researchers, and hackathon reviewers. The project is being developed collaboratively for a hackathon. The stated submission deadline is **Friday, December 4, 2026, at noon Mountain Time**.
 
-**Core research question:** Can a healthcare network absorb disaster-generated medical demand, and can coordinated patient allocation improve the outcome?
+**Core research question:** How accessible and resilient is the healthcare network, and how do geographic exposure and infrastructure disruptions affect access to care?
 
 ## Current architecture
 
 - **Frontend:** Next.js App Router, React, TypeScript, Leaflet, and React Leaflet. The dashboard displays ACS tract population density, HCAI hospital points, and selected earthquake exposure results. OpenStreetMap raster tiles are loaded by the browser.
 - **Backend:** Python 3.12 and FastAPI. Route modules serve generated files and summaries; CORS origins are configured by `FRONTEND_ORIGINS`.
 - **Offline ingestion and precomputation:** Census/ACS, HCAI, CMS, and USGS processing runs as Python command-line modules. The web request path reads processed JSON/GeoJSON; it does not run these ingestion pipelines.
-- **Geospatial processing:** GeoPandas/Shapely process tract and hospital geometry. Earthquake grids are reconstructed as cells and overlaid with tract geometry in California Albers (EPSG:3310). Output GeoJSON uses WGS84 (EPSG:4326).
+- **Geospatial processing:** GeoPandas/Shapely process tract and hospital geometry. Earthquake grids are reconstructed as cells and overlaid with tract geometry in California Albers (EPSG:3310). P0.3A adds offline OSMnx/NetworkX road routing and a Shapely STRtree node snap index; output geographic source layers remain WGS84 (EPSG:4326).
 - **Artifacts:** The repository tracks normalized JSON and GeoJSON under `data/processed/`. Raw source data under `data/raw/` is ignored by Git.
-- **Separation:** `data/raw/` holds source snapshots; `backend/app/*_ingestion.py` handles normalization and precomputation; `backend/app/exposure_model.py` is the shared area-weighted exposure engine; `backend/app/medical_demand.py` calculates tract demand; `backend/app/hospital_capacity.py` calculates scenario capacity; `backend/app/simulation.py` remains a placeholder for system-level allocation; FastAPI serves results; frontend components present them. CMS staffing remains an independent investigation output, not a capacity-model input.
+- **Separation:** `data/raw/` holds source snapshots and the future ignored OSM graph/cache; `backend/app/*_ingestion.py` handles normalization and precomputation; `backend/app/accessibility_ingestion.py` builds the future offline tract-to-hospital matrix; `backend/app/exposure_model.py` is the shared area-weighted exposure engine; `backend/app/medical_demand.py` calculates tract demand; `backend/app/hospital_capacity.py` calculates scenario capacity; FastAPI serves existing results; frontend components present them. CMS staffing remains an independent investigation output, not a capacity-model input.
 
 ### Existing API endpoints
 
@@ -35,11 +35,11 @@ Intended users are emergency planners, healthcare network planners, researchers,
 | `POST /api/simulations/medical-demand` | Validated historical-reference or custom stress-test request; returns deterministic tract, severity, and arrival-bucket expected patient counts. No hospital allocation is applied. |
 | `POST /api/simulations/hospital-capacity` | Deterministic HCAI-based baseline, ED-throughput, disruption, closure, surge, and displacement estimates; no patient allocation is applied. |
 
-There is no CMS staffing, patient-allocation, or strategy-comparison endpoint. Request models and route implementations are in `backend/app/api/routes/`.
+There is no CMS staffing, patient-allocation, accessibility, or strategy-comparison endpoint. Accessibility remains an offline preprocessing artifact and is not served by the current API. Request models and route implementations are in `backend/app/api/routes/`.
 
 ## Development status
 
-Statuses describe implementation state. “Validation” differentiates automated tests from interactive/manual verification. Six backend test modules contain **65 test methods** (8 population, 8 hospital, 8 earthquake exposure, 3 CMS, 23 medical demand, 15 hospital capacity); the full backend suite passed for P0.2.
+Statuses describe implementation state. “Validation” differentiates automated tests from interactive/manual verification. Seven backend test modules contain **74 test methods** (8 population, 8 hospital, 8 earthquake exposure, 3 CMS, 23 medical demand, 15 hospital capacity, 9 accessibility); the full backend suite passes.
 
 | Phase or component | Status | Relevant implementation files | Validation status | Dependencies | Remaining work |
 | --- | --- | --- | --- | --- | --- |
@@ -49,10 +49,11 @@ Statuses describe implementation state. “Validation” differentiates automate
 | Phase 3 — historical earthquake exposure | COMPLETE | `backend/app/earthquake_ingestion.py`, `backend/app/exposure_model.py`, `backend/app/api/routes/{disasters,simulations}.py`, `frontend/src/components/earthquake-simulation.tsx`, `data/processed/earthquake_*` | Three recorded scenarios and population conservation checks; eight exposure test methods exist. Docs report residuals below 2×10⁻⁹ people before serialization. Those checks are recorded in artifacts/docs and were not rerun here; interactive browser verification not repeated. | USGS catalog and ShakeMap source files plus population/hospital processed layers to regenerate; scenario/result artifacts at runtime. | Add model phases only after team agreement on contracts and assumptions. |
 | CMS staffing ingestion and matching investigation | COMPLETE for ingestion; PARTIAL for usefulness to simulation | `backend/app/cms_hospital_staffing_ingestion.py`, four CMS artifacts under `data/processed/`, `backend/tests/test_cms_hospital_staffing_ingestion.py` | Committed output covers 87 HCAI records; metadata records 79 CCN matches, 8 unmatched, 31,140 DAC profiles, and uniqueness/deduplication checks. Three automated test methods exist. No staffing artifact is served or consumed by a model. | HCAI processed layer, CDPH crosswalk, CMS Hospital General Information, Facility Affiliation, DAC files. | Resolve or document unmatched cases; review size/retention; assess whether aggregate fields can inform future scenarios without treating affiliations as on-shift staff. |
 | P0.1 — deterministic medical demand engine | COMPLETE | `backend/app/medical_demand.py`, `backend/app/api/routes/simulations.py`, `frontend/src/components/medical-demand.tsx`, `frontend/src/lib/medical-demand.ts`, `frontend/src/components/county-map.tsx` | 23 focused tests; the full 50-test backend suite and both API modes passed during P0.1 implementation. For the 2026-12-03 map interaction follow-up, frontend lint/typecheck/build pass; backend pytest could not be rerun because the local backend venv lacks pytest. Demand rendering was manually observed; popup/hospital overlap was checked by pane and event configuration, but no browser automation is configured. No clinical/historical calibration validation. | ACS population GeoJSON; optional precomputed earthquake exposure; explicit caller reference in historical mode. | Team review of contract and illustrative parameters; no verified historic countywide demand source is bundled. |
-| Phase 4 — remaining human behavior and medical demand research | IN PROGRESS | `backend/app/medical_demand.py`; `docs/medical-demand-model.md`; `backend/app/simulation.py` remains placeholder. | P0.1 model is deterministic and tested; assumptions are explicitly labeled synthetic/unvalidated. | Exposure outputs; evidence for clinical rates and behavior; future approved contract extensions. | Validate assumptions with domain evidence; consider uncertainty/sensitivity analysis and severity-specific arrival behavior. |
-| P0.2 / Phase 5 — hospital capacity and disruption | IMPLEMENTED AND VALIDATED FOR MVP — deterministic model; patient allocation remains P0.3 | `backend/app/hospital_capacity.py`, `backend/app/api/routes/simulations.py`, `frontend/src/components/hospital-capacity.tsx`, `docs/hospital-capacity-model.md` | 15 focused tests and full 65-test backend suite pass. Frontend lint, typecheck, build, API smoke checks, and developer-reported manual browser QA pass. Manual QA was performed by the developer on 2026-12-03 and was not independently executed by Codex. Modeling assumptions and limitations remain; team review is pending. | HCAI 2025 hospital artifacts; P0.1 arrival bucket conventions. CMS remains descriptive/investigation-only. | Review illustrative assumptions and known-value coverage with the team; use the capacity contract in P0.3 allocation. |
-| P0.3 / Phase 6 — patient allocation model | NEXT — planned | No implementation. | Not implemented or validated. | P0.1 demand and P0.2 capacity contracts; eligibility rules; distance basis. | Nearest eligible baseline; capacity-aware coordinated allocation; unserved/overload measures; travel distance. Evaluate OSM routing only if time and data access permit. |
-| Phase 7 — comparison and optimization | PLANNED | No implementation. | Not implemented or validated. | Phases 4–6 outputs and agreed comparison metrics. | Compare allocation strategies, unmet demand, utilization/overload, supported travel measures; sensitivity analysis and bottlenecks. |
+| Phase 4 — existing medical-demand model and assumptions | IMPLEMENTED; assumptions remain unvalidated | `backend/app/medical_demand.py`; `docs/medical-demand-model.md`. | P0.1 model is deterministic and tested; assumptions are explicitly labeled synthetic/unvalidated. | ACS/exposure outputs and caller-supplied reference metadata. | Maintain existing feature; no behavioral movement or allocation work is planned under the updated P0.3 direction. |
+| P0.2 / Phase 5 — hospital capacity and disruption | IMPLEMENTED AND VALIDATED FOR MVP — deterministic model; future accessibility/vulnerability analysis may compare geography with capacity scenarios | `backend/app/hospital_capacity.py`, `backend/app/api/routes/simulations.py`, `frontend/src/components/hospital-capacity.tsx`, `docs/hospital-capacity-model.md` | 15 focused tests and full 65-test backend suite pass. Frontend lint, typecheck, build, API smoke checks, and developer-reported manual browser QA pass. Manual QA was performed by the developer on 2026-12-03 and was not independently executed by Codex. Modeling assumptions and limitations remain; team review is pending. | HCAI 2025 hospital artifacts; P0.1 arrival bucket conventions. CMS remains descriptive/investigation-only. | Review illustrative assumptions and known-value coverage with the team; keep existing capacity scenarios independent of the new accessibility preprocessing. |
+| P0.3A — road network ingestion and accessibility matrix | IN PROGRESS — algorithm implemented; real OSM feasibility blocked | `backend/app/accessibility_ingestion.py`, `backend/tests/test_accessibility_ingestion.py`, `docs/road-network-accessibility.md` | Nine focused tests and all 74 backend tests pass. OSMnx 2.2.0 and NetworkX 3.7 installed and pinned. The small Overpass request hit a sandbox socket restriction; one elevated retry did not return and was stopped. No real graph or matrix artifact exists. | Existing EPSG:4326 tract/hospital artifacts; one successful OSMnx/Overpass download; 10 km buffer and 2 km snap defaults require review. | Complete small live feasibility; only then retrieve full buffered graph, validate coverage, write matrix, and report real graph/runtime/memory/artifact metrics. |
+| P0.3B — accessibility and network vulnerability analysis | PLANNED | No implementation. | Not implemented or validated. | P0.3A real matrix; agreed accessibility thresholds and disruption scenarios. | Nearest/reachable hospital metrics, closure sensitivity, redundancy, bottlenecks, and infrastructure vulnerabilities; no individual behavior or patient allocation. |
+| Phase 7 — network resilience comparisons | PLANNED | No implementation. | Not implemented or validated. | P0.3B metrics and agreed scenarios. | Compare network disruption scenarios and geographic access impacts; quantify uncertainty and incomplete coverage. |
 | Additional wildfire support | PLANNED | No wildfire ingestion or exposure implementation. Exposure request currently explicitly returns 501 for wildfire. | Not implemented or validated. | Validated CAL FIRE perimeter data; shared spatial exposure engine; separate wildfire demand assumptions. | Obtain/validate historical perimeters and add as separate hazard pipeline. |
 | Phase 8 — final demonstration and submission | PLANNED | `README.md`, dashboard, project docs. | Not complete. | Working MVP, decisions, stable artifacts and demo environment. | Integrate and check workflow; improve clarity; document limitations; prepare GitHub repository, submission memo, two-minute Loom, and live demo/technical Q&A. |
 
@@ -112,7 +113,7 @@ The implemented occupancy proxies are `gac_historical_occupancy_proxy = general_
 
 ED receiving eligibility defaults to Basic and Comprehensive; Standby and unreported levels are unverified and excluded. Configurable throughput uses stations, open hours, and 4-hour treatment duration; historical baseline visits/day use `annual_emergency_department_visits / reported_operating_days`. Acute/critical LOS defaults are 72/120 hours, with the P0.1 default 48-hour horizon and arrival buckets. All defaults are illustrative. Network interventions are inherited; explicitly supplied per-hospital fields replace network values; closures combine by OR; reductions precede surge; closure sets effective capacity to zero and ignores surge. Displacement is reported separately from new demand. The model does not use CMS staffing or MMI-derived damage.
 
-**Implemented P0.3 handoff.** `POST /api/simulations/hospital-capacity` returns schema version `1.0`, deterministic parameter-hash `scenario_id`, parameters and P0.1-aligned buckets, `hospital_capacity[]` keyed by HCAI `facility_id`, ED throughput, initial inpatient availability, LOS assumptions, interventions, displacement, resource data quality, and network known-value sums with coverage. P0.3 should combine this response with P0.1 tract × severity × arrival demand; apply LOS to allocated admission times rather than resetting beds per bucket. Allocation, routing, and optimization are not implemented.
+**P0.3 capacity handoff.** `POST /api/simulations/hospital-capacity` remains an existing independent scenario contract. P0.3A does not change it or combine it with demand. P0.3B may compare accessibility with capacity/disruption scenarios after the real OSM matrix is available and analysis definitions are agreed. No behavioral patient movement or allocation is planned in this direction update.
 
 **Manual browser QA (developer-reported, 2026-12-03).** The developer manually confirmed the following dashboard scenario results; Codex did not independently execute these browser checks:
 
@@ -122,7 +123,33 @@ ED receiving eligibility defaults to Basic and Comprehensive; Standby and unrepo
 - Surge at Adventist Health Glendale: adding 20 non-ICU beds, 5 ICU beds, and 10 ED stations produced expected increases, including 101.4 additional daily ED service slots.
 - Closure with surge: network-level results confirmed closure precedence, with 18,335 effective non-ICU beds, 1,995 effective ICU beds, 65 ED-eligible hospitals, and 208.8 potentially displaced baseline patients.
 
-P0.2 is implemented and validated for MVP purposes. Its defaults and policies remain configurable assumptions, not clinically validated parameters; teams should review known-value coverage, theoretical ED throughput, displacement, and intervention behavior before relying on the P0.3 contract.
+P0.2 is implemented and validated for MVP purposes. Its defaults and policies remain configurable assumptions, not clinically validated parameters; teams should review known-value coverage, theoretical ED throughput, displacement, and intervention behavior before interpreting capacity scenarios in future network-vulnerability analysis.
+
+### Post-P0.2 UI merge review (2026-12-03)
+
+**Repository state reviewed.** `main` is clean at `6bb4a2a` (merge PR #2, `origin/main`); its first parent is the completed P0.2 commit `feec59e`. The UI branch contains six commits, all dated 2026-12-03:
+
+| Commit | Purpose |
+| --- | --- |
+| `3f293e8` | Replace stacked dashboard side cards with tabs for Population, Hospitals, Earthquake, Demand, and Capacity. |
+| `1e38d3e` | Set a fixed desktop workspace/map height and let the side panel scroll independently. |
+| `543611c` | Combine map layer controls in a dropdown and add a reset-view control. |
+| `ce4c44e` | Stack map legends, make them collapsible, and allow the MMI legend to be dragged. |
+| `35dff95` | Keep side-panel tabs fixed while the selected panel content scrolls. |
+| `f50159b` | Tighten earthquake panel and side-card spacing. |
+
+The merge changes only `frontend/src/app/globals.css`, `frontend/src/components/county-map.tsx`, and `frontend/src/components/dashboard.tsx`. No frontend components were added or removed. `dashboard.tsx` now owns the active side-tab selection; all five existing panel components stay mounted and inactive panels are hidden, preserving their local input/result state across tab switches. The dashboard still owns earthquake exposure and medical-demand result state and passes those results to the map. Capacity remains a panel with its own component state. On desktop the map and sidebar share a 720px workspace; tabs remain fixed while the selected panel scrolls. At widths up to 900px the layout becomes one column and the sidebar content is no longer height constrained.
+
+The map keeps population tracts, HCAI hospital points, earthquake impact polygons/epicenter, and medical-demand tract polygons in their existing Leaflet panes. Their existing fetches and rendering remain in place. Layer toggles moved into one dropdown; reset view and collapsible legend controls were added, and the earthquake MMI legend can be repositioned. The dashboard's existing earthquake, demand, and capacity controls/results remain accessible in their respective tabs. Population, earthquake exposure, medical demand, and hospital/capacity functionality is preserved in the inspected implementation; UI behavior was validated by build/static checks, not interactive browser testing in this review.
+
+The UI merge contained no backend, API route/schema, dataset/artifact, dependency, or lockfile changes. Existing requests remain the health, population, hospital, earthquake exposure, medical-demand, and hospital-capacity calls documented above. P0.3A does not add an allocation endpoint, accessibility endpoint, or UI. The UI commits do not conflict at the file level with the P0.2 backend implementation. If accessibility is later exposed in the frontend, the existing tabs, shared map, and collapsible legend controls are potential integration points, subject to a separate scope decision.
+
+- Keep the first P0.3A artifact offline and separate from the existing dashboard/API; future frontend integration is deferred until the matrix has real-network validation and P0.3B metrics are agreed.
+- If a future map view is approved, pass selected accessibility results to `CountyMap`, choose a Leaflet pane deliberately, and connect its layer toggle/legend to the merged UI controls without changing existing layers.
+
+**Potential integration and UX risks.** The existing five tabs each keep their panel mounted, so their data-fetching effects can run while panels are hidden. On narrow layouts the page retains natural page flow, while desktop panel height is bounded and scrolls independently. The review did not include browser/accessibility interaction checks for keyboard behavior, map reset/legend dragging at all viewport sizes, or repeated tab-switch persistence. These are unverified UX cases, not demonstrated functional regressions. No data or service-contract regression was found in the reviewed UI diff.
+
+**Validation run against `6bb4a2a`.** Backend command `backend/.venv/Scripts/python.exe -m unittest discover -s tests -v`: **65 tests passed**. From `frontend/`, `npm run lint`, `npm run typecheck`, and `npm run build`: all passed; production build statically generated `/` and `/_not-found`. These checks do not substitute for interactive browser QA.
 
 **Recorded counts and interpretation.** Metadata counts 16,214 distinct physician NPIs across the region and 26,751 hospital-level physician affiliations. This difference is expected from cross-hospital affiliations. Counts and specialty summaries are snapshot affiliation indicators and may be investigated as potential historical covariates only after review; they are not estimates of disaster-time staff or operational capacity. HCAI historical utilization and licensed beds may inform future baseline hypotheses only with explicit assumptions and additional validation.
 
@@ -150,19 +177,24 @@ P0.1 now provides deterministic geographic demand allocation, configurable mutua
 
 ### Phase 5 — hospital capacity and disruption
 
-P0.2's deterministic capacity MVP is implemented and validated for MVP purposes. It estimates baseline inpatient availability from HCAI licensed-bed snapshots and historical utilization, keeps non-ICU GAC and ICU resources disjoint, estimates ED throughput and demand, and supports configurable reductions, closures, and surge. CMS affiliations remain descriptive and are not converted into staffed beds or throughput. The developer reported successful manual browser QA on 2026-12-03; scenario results are recorded in the P0.2 section above and were not independently executed by Codex. See [`hospital-capacity-model.md`](hospital-capacity-model.md) for formulas and limitations. Team review of assumptions remains before P0.3 allocation.
+P0.2's deterministic capacity MVP is implemented and validated for MVP purposes. It estimates baseline inpatient availability from HCAI licensed-bed snapshots and historical utilization, keeps non-ICU GAC and ICU resources disjoint, estimates ED throughput and demand, and supports configurable reductions, closures, and surge. CMS affiliations remain descriptive and are not converted into staffed beds or throughput. The developer reported successful manual browser QA on 2026-12-03; scenario results are recorded in the P0.2 section above and were not independently executed by Codex. See [`hospital-capacity-model.md`](hospital-capacity-model.md) for formulas and limitations. The new P0.3A stage is independent preprocessing, not allocation.
 
-### P0.3 / Phase 6 — patient allocation model (next)
+### P0.3A — road network ingestion and accessibility matrix (current)
 
-- Define hospital eligibility by patient needs.
-- Implement a nearest-eligible-hospital baseline and a capacity-aware coordinated strategy.
-- Estimate travel distance; consider OSM road-network integration if feasible.
-- Track unserved patients and hospital overload.
+`backend/app/accessibility_ingestion.py` now contains the offline pipeline and `backend/tests/test_accessibility_ingestion.py` contains nine passing tests, including speed imputation/travel-time calculation and the checked-in input schema. The full backend suite passes all 74 tests. Dependencies are pinned to OSMnx 2.2.0 and NetworkX 3.7; SciPy and Rtree were not added because Shapely 2 supplies the node spatial index and NetworkX supplies Dijkstra routing. The existing backend stack was not upgraded.
 
-### Phase 7 — scenario comparison and optimization
+The small urban Overpass request failed in the sandbox with `WinError 10013` (outbound socket denied). One elevated retry remained active without returning an OSMnx result and was manually interrupted; the reason it did not return is unresolved. No successful Overpass response, raw graph, full county network, or real matrix artifact exists. Full ingestion was not attempted. Required next step: restore/authorize outbound OSM access, rerun the small feasibility request, measure graph/time/memory, then decide whether the full buffered county extract is practical. The planned defaults are a 10 km buffer and 2 km maximum snap distance; both require review against real graph/snap coverage. See [`road-network-accessibility.md`](road-network-accessibility.md).
 
-- Compare baseline and coordinated allocation, unmet demand, utilization/overload, and supported travel distance/time.
-- Perform sensitivity analysis and identify network bottlenecks.
+### P0.3B — accessibility and network vulnerability analysis (planned)
+
+- Validate the real matrix, population and hospital coverage, disconnected/island routing, speeds, and snapping.
+- Define accessibility measures and infrastructure/hospital closure scenarios, with unknown coverage kept separate from unreachable routes.
+- Analyze nearest/reachable facility access, redundancy, bottlenecks, and scenario sensitivity without predicting individual patient choices or assigning patients.
+
+### Phase 7 — network resilience comparisons
+
+- Compare agreed road and hospital disruption scenarios using P0.3B access and redundancy measures.
+- Perform sensitivity analysis and identify network bottlenecks while retaining unknown coverage separately.
 
 ### Additional disaster support
 
@@ -192,8 +224,8 @@ The initial medical-demand request and response contract is implemented and docu
 
 - **Disaster exposure:** hazard-specific event/time/geometry, exposure measure, spatial unit, uncertainty and coverage/missing-data representation.
 - **Hospital capacity:** facility identity, resource classes, baseline and time-varying availability, disruption/uncertainty, missingness, and distinction among licensed/staffed/operational beds.
-- **Patient allocation:** patient/resource eligibility, objective and constraints, transport-cost measure, overload and unserved definitions, tie-breaking and reproducibility.
-- **Scenario comparison:** common time horizon, baseline/coordinated strategy semantics, output metrics, uncertainty summaries, and comparable denominators.
+- **Road network/accessibility:** source snapshot date, speed imputation policy, boundary buffer, snap-distance threshold, island coverage, route direction, missing-speed and disconnected-route representation; see [`road-network-accessibility.md`](road-network-accessibility.md).
+- **Network vulnerability comparison:** road/hospital disruption semantics, accessibility thresholds, coverage/unknown handling, output metrics, and comparable denominators.
 
 ## Data inventory and reproducibility
 
@@ -277,7 +309,7 @@ The optional export contains per-clinician identifying/profile fields, and the l
 
 - Intermittent gray map tiles during zooming have been reported; the map uses external OSM raster tiles. Exact cause has not been diagnosed.
 - Layer opacity and visual clarity may need adjustment. The map currently uses fixed opacity values and toggles; no opacity controls are implemented.
-- The map stretches vertically as the dashboard sidebar grows, creating excessive scrolling and blank map areas. Defer the layout improvement to P0.6.
+- The 2026-12-03 UI merge fixed the desktop map/sidebar workspace at 720px and made the selected sidebar panel scroll independently; responsive and interactive behavior still warrants browser QA.
 - MMI impact-zone polygons follow grid-derived stepped intensity boundaries by design; the underlying source is a gridded sample surface.
 - Historical hospital utilization is internally inconsistent for some facilities/fields and is not equivalent to live occupancy or operational capacity.
 - Hospital fields include missing values; nulls must not be treated as zero. Current GeoJSON and regenerated metadata agree on 71/87 ED treatment-station values, 16 missing, and 2,188 reported stations. The key mismatch is fixed; source values remain historical snapshots.
@@ -290,15 +322,15 @@ Do not silently fix unrelated items during documentation maintenance. Track code
 
 ## Priorities and MVP scope (proposed)
 
-Proposed priority is to complete an earthquake healthcare simulation workflow:
+Current project direction is to assess healthcare-network access and resilience:
 
 1. Geographic exposure.
 2. Estimated medical demand.
 3. Estimated hospital capacity.
-4. Patient allocation.
-5. Comparison of baseline and coordinated strategies.
+4. Precomputed OSM driving accessibility between tracts and hospitals.
+5. Scenario analysis of geographic access, redundancy, and infrastructure vulnerabilities.
 
-Wildfire support, detailed road routing, Monte Carlo simulation, and additional visualization improvements are extensions if time permits. These priorities are a proposal for team discussion, not final decisions.
+Behavioral patient movement and patient allocation are outside the updated objective. Wildfire support, Monte Carlo analysis, and accessibility frontend work remain later extensions. P0.3A is currently blocked on real OSM network feasibility.
 
 ## Decision log
 
@@ -311,16 +343,17 @@ Wildfire support, detailed road routing, Monte Carlo simulation, and additional 
 | 2026-12-02 | This handoff leaves existing artifacts and models unchanged. | Scope is documentation and repository inspection. | Large files remain pending team review. | `docs/dev-status.md`. |
 | 2026-12-03 | Keep the earthquake-impact toggle disabled until an earthquake exposure result exists, and explain that prerequisite in the map control. | Toggling an absent impact layer has no effect; population-weighted demand does not produce earthquake exposure. | `frontend/src/components/county-map.tsx`. |
 | 2026-12-03 | Make demand polygons interactive for tract popups while preserving the existing pane order, with demand below earthquake overlays and hospital markers. | The demand layer had been explicitly noninteractive; existing noninteractive earthquake fills allow clicks to reach the demand layer, and hospital markers remain above it. | `frontend/src/components/county-map.tsx`, `frontend/src/app/globals.css`. |
+| 2026-12-03 | Shift P0.3 to offline OSM road accessibility and network vulnerability analysis; do not implement behavioral movement or patient allocation. | The project direction prioritizes geographic access, network redundancy, and infrastructure vulnerabilities using public road data. | Existing P0.1 demand, P0.2 capacity, CMS, exposure, and UI behavior remain intact; road-time coverage and speed estimates have explicit limitations. | `backend/app/accessibility_ingestion.py`, `docs/road-network-accessibility.md`. |
 
 ## Development handoff
 
-- **Most recently completed work:** P0.2 hospital-capacity MVP: HCAI metadata correction, deterministic capacity model/API, dashboard controls and results, tests, and documentation.
-- **Current active work:** P0.2 is implemented and validated for MVP purposes. The developer reported completing manual browser QA on 2026-12-03; Codex did not independently run those browser checks. P0.3 patient allocation is the next development phase.
-- **Next recommended tasks:** Review illustrative parameters and known-value coverage with domain reviewers; then implement P0.3 using the P0.1 demand and P0.2 capacity contracts. Defer the dashboard map/sidebar layout improvement to P0.6. Review CMS export retention separately.
-- **Outstanding blockers:** No verified historical countywide demand source; P0.1 severity/timing assumptions remain unvalidated; eight CMS matches remain unresolved; patient allocation, transport, and strategy comparison are not implemented.
-- **Unresolved decisions:** Domain validation of P0.1/P0.2 assumptions; P0.3 patient eligibility, routing cost, allocation objective, tie-breaking, overload/unserved definitions, and comparison metrics; whether/how to retain CMS clinician-level exports.
+- **Most recently completed work:** P0.2 hospital-capacity MVP and the UI merge at `6bb4a2a`, which reorganized the dashboard into tabs and updated map controls/layout without changing data or service contracts.
+- **Current active work:** P0.3A accessibility preprocessing is in progress but blocked before real-network validation by outbound Overpass access. The routing algorithm and eight focused tests are in place. P0.2 and the UI merge remain unchanged.
+- **Next recommended tasks:** Restore OSM access; complete the small real-network feasibility test before any full download; if successful, generate and validate the 10 km buffered graph and accessibility matrix. Then define P0.3B accessibility and network-vulnerability metrics. Review CMS export retention separately.
+- **Outstanding blockers:** No successful OSM/Overpass graph retrieval, raw road graph, or real matrix artifact; therefore real graph sizes, route coverage, timings, memory, and output size are unknown. Existing P0.1 assumptions remain unvalidated, and eight CMS matches remain unresolved.
+- **Unresolved decisions:** P0.3A buffer/snap defaults and OSM speed assumptions need review against real data; P0.3B accessibility thresholds and disruption scenarios need agreement; whether/how to retain CMS clinician-level exports.
 - **P0.1 contract choices:** Historical mode requires explicit caller-provided reference metadata; custom patient counts mean additional patients already seeking care; severity and arrival proportions each sum to one; alternate horizons require matching arrival buckets. See `docs/medical-demand-model.md`.
-- **Branch/commit:** `main` at `5a22cf2`, tracking `origin/main`; P0.2 implementation changes are uncommitted. No commits or pushes were made.
+- **Branch/commit:** `main` at `6bb4a2a`, tracking `origin/main`; the working tree contains the P0.3A implementation and documentation changes listed in this task. No commits or pushes were made.
 
 ## Shared memory maintenance protocol
 

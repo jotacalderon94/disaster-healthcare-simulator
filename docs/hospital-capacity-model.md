@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-`backend/app/hospital_capacity.py` calculates deterministic hospital-level and network-level capacity estimates from the processed HCAI 2025 hospital layer. The API is `POST /api/simulations/hospital-capacity`. It does not allocate patients, route transport, optimize strategies, or infer earthquake damage. Its output is designed for P0.3 to combine with P0.1 tract, severity, and arrival-bucket demand.
+`backend/app/hospital_capacity.py` calculates deterministic hospital-level and network-level capacity estimates from the processed HCAI 2025 hospital layer. The API is `POST /api/simulations/hospital-capacity`. It does not allocate patients, route transport, optimize strategies, or infer earthquake damage. Under the updated P0.3 direction, this remains a separate scenario output that future network-vulnerability analysis may compare with geographic accessibility results.
 
 All estimates are scenario inputs for a planning demonstration. HCAI values are historical reports and licensed snapshots, not current staffed or operational availability.
 
@@ -78,7 +78,7 @@ The default horizon and buckets match P0.1:
 | `12_24_hours` | 12–24 hours | 0.20 |
 | `24_48_hours` | 24–48 hours | 0.15 |
 
-The API accepts compatible contiguous buckets and a matching horizon. Experimental defaults are **48-hour horizon**, **72-hour acute inpatient length of stay**, and **120-hour critical inpatient length of stay**. ED treatment duration defaults to **4 hours**. These parameters are illustrative, not clinically validated. The response returns the bucket order and LOS assumptions so P0.3 can integrate assigned admissions over time. It returns initial baseline availability and does not reset beds in each bucket or invent patient arrival/discharge schedules. P0.3 should apply the configured LOS to actual allocated admission times.
+The API accepts compatible contiguous buckets and a matching horizon. Experimental defaults are **48-hour horizon**, **72-hour acute inpatient length of stay**, and **120-hour critical inpatient length of stay**. ED treatment duration defaults to **4 hours**. These parameters are illustrative, not clinically validated. The response records the bucket order and LOS assumptions but does not reset beds in each bucket or invent patient arrival/discharge schedules. The current P0.3 direction does not use them to simulate individual admission times.
 
 ## Disruptions, closure, surge, and displacement
 
@@ -149,7 +149,7 @@ Example response excerpt for PIH Health Downey (`106190243`) from the default sc
 
 The example intentionally shows unknown inpatient availability at a hospital with ICU occupancy above 100%; known licensed capacity does not make historical baseline availability valid.
 
-## Limitations and P0.3 integration
+## Limitations and future accessibility analysis
 
 - Licensed snapshots plus historical averages are not contemporaneous operational availability. Baseline occupied-bed estimates combine a year-end snapshot with a 2025 utilization ratio.
 - Occupancy above 100%, missing values, zero denominators, and non-ICU derived inconsistencies reduce resource coverage. Network totals are known-value sums with explicit coverage counts, not complete-county capacity where coverage is incomplete.
@@ -158,7 +158,7 @@ The example intentionally shows unknown inpatient availability at a hospital wit
 - The model does not determine patient eligibility by trauma capability, specialty, age, or equipment, and has no travel times.
 - The model reports potential displacement, but does not transfer, discharge, or allocate baseline patients.
 
-P0.3 can combine `hospital_capacity[]` with P0.1 `demand_by_tract[]`, using `GEOID`, severity order, and arrival bucket order. It should apply admissions against initial available non-ICU/ICU beds, use LOS assumptions to compute later occupancy from assigned arrival/admission times, constrain ED demand by ED eligibility and bucket service slots, and keep displaced baseline patients separate from new demand.
+The updated P0.3A stage builds an independent tract-to-hospital road-time matrix; it does not combine this capacity output with P0.1 demand or allocate people. A later P0.3B network-vulnerability analysis may compare accessibility against HCAI capacity and explicit closure/disruption scenarios. It must preserve the difference between modeled capacity estimates, static free-flow travel times, unknown source coverage, and actual operational conditions.
 
 ## Validation
 
