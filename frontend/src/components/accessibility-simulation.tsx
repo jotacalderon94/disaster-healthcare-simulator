@@ -61,22 +61,22 @@ export default function AccessibilitySimulation({ result, onResult, threshold, o
       <section className="panel-card access-panel" aria-labelledby="access-heading">
         <div className="section-kicker">REPORTED CLOSURES · MODELED ACCESS</div>
         <h2 id="access-heading">Palisades road access</h2>
-        <p>How do three reported road restrictions change modeled routes from western Los Angeles Census blocks?</p>
+        <p>How could selected road restrictions change modeled routes from western Los Angeles Census blocks?</p>
         <div className="access-context"><strong>Report · Jan 8, 2025, 11:10 pm PST</strong><span>Three selected restrictions on a {result.network.snapshot_at_utc.slice(0, 10)} OSM network. Counterfactual comparison; actual 2025 journeys are unverified.</span></div>
         <p className="access-policy"><strong>Destination policy differs:</strong> this Palisades scenario includes hospitals classified Basic, Standby, or Comprehensive ED. P0.2 capacity treats only Basic and Comprehensive as eligible. The destination sets and results are not directly comparable.</p>
         <label className="access-threshold" htmlFor="delay-threshold">Additional travel time threshold <strong>{threshold} min</strong></label>
         <input id="delay-threshold" type="range" min="1" max="30" step="1" value={threshold} onChange={(event) => onThreshold(Number(event.target.value))} />
         <small>Analysis setting; not a clinical standard. Changing it reclassifies saved routes.</small>
-        <div className="access-metrics" aria-live="polite" aria-atomic="true">
-          <div><span>Residents with ≥{threshold} min additional modeled travel</span><strong data-testid="delayed-population">{number(delayedPopulation)}</strong><small>Only blocks with routes in both cases</small></div>
-          <div><span>Estimated adults with asthma in those blocks</span><strong>{number(asthma)}</strong><small>2020 adults × tract prevalence; not ED demand</small></div>
+        <div className="access-metrics access-primary-metrics" aria-live="polite" aria-atomic="true">
+          <div><span>Residents in newly unreachable modeled blocks</span><strong>{number(result.summary.newly_unreachable_population)}</strong><small>No path in the closure case; baseline path existed.</small></div>
+          <div><span>Residents with ≥{threshold} min added modeled travel</span><strong data-testid="delayed-population">{number(delayedPopulation)}</strong><small>Only blocks with a route in both cases.</small></div>
+          <div><span>Residents whose nearest modeled ED changes</span><strong>{number(result.summary.changed_hospital_population)}</strong><small>Destination change in the paired route results.</small></div>
+          <div><span>Estimated adults with asthma in newly unreachable blocks</span><strong>{number(result.summary.newly_unreachable_estimated_adults_with_asthma)}</strong><small>Among ≥{threshold} min delayed residents: {number(asthma)}. PLACES-based estimate; not ED demand.</small></div>
         </div>
         {delayedPopulation === 0 && <p className="access-empty">No finite detours meet this threshold. Maximum modeled increase: {number(result.summary.max_finite_delay_minutes, 1)} min.</p>}
         <dl className="access-stat-list">
-          <div><dt>Residents newly unreachable under the modeled restrictions</dt><dd>{number(result.summary.newly_unreachable_population)}</dd></div>
-          <div><dt>Estimated adults with asthma in newly unreachable blocks</dt><dd>≈{number(result.summary.newly_unreachable_estimated_adults_with_asthma)}</dd></div>
-          <div><dt>Baseline-unreachable residents (model connectivity limitation)</dt><dd>{number(result.summary.baseline_unreachable_population)} / {number(baselineUnreachableBlocks)} blocks</dd></div>
-          <div><dt>Residents whose nearest modeled ED changes</dt><dd>{number(result.summary.changed_hospital_population)}</dd></div>
+          <div><dt>Estimated adults with asthma in newly unreachable blocks</dt><dd>{number(result.summary.newly_unreachable_estimated_adults_with_asthma)}</dd></div>
+          <div><dt>Baseline-unreachable residents (separate connectivity limitation)</dt><dd>{number(result.summary.baseline_unreachable_population)} / {number(baselineUnreachableBlocks)} blocks</dd></div>
         </dl>
         <p className="access-limit">“Unreachable” means no path in this bounded road model. These modeled results do not establish observed loss of healthcare access or real-world deprivation.</p>
       </section>
@@ -90,11 +90,13 @@ export default function AccessibilitySimulation({ result, onResult, threshold, o
         </select>
         {selected && <>
           <p>{selected.status === "baseline_unreachable" ? "No baseline path: model connectivity limitation." : selected.status === "newly_unreachable" ? "A baseline path exists; no path remains in the closure case under the modeled restrictions." : `Additional modeled travel: ${number(selected.delay_minutes, 1)} min.`}</p>
+          <div className="route-pair">
+            <div><strong>Before restrictions</strong><span>{number(selected.baseline_minutes, 1)} modeled minutes</span><small>{hospitalName(selected.baseline_hospital_id)}</small></div>
+            <div><strong>After restrictions</strong><span>{number(selected.closure_minutes, 1)} modeled minutes</span><small>{hospitalName(selected.closure_hospital_id)}</small></div>
+          </div>
+          <p>Travel-time difference: {selected.delay_minutes == null ? "No paired route available" : `${number(selected.delay_minutes, 1)} minutes`}. Destination change: {selected.hospital_changed ? "Yes" : "No or unavailable"}.</p>
           <dl className="access-stat-list">
             <div><dt>2020 usual residents</dt><dd>{number(selected.population)}</dd></div>
-            <div><dt>Baseline → closures (modeled minutes)</dt><dd>{number(selected.baseline_minutes, 1)} → {number(selected.closure_minutes, 1)}</dd></div>
-            <div><dt>Baseline ED</dt><dd>{hospitalName(selected.baseline_hospital_id)}</dd></div>
-            <div><dt>Closure-case ED</dt><dd>{hospitalName(selected.closure_hospital_id)}</dd></div>
           </dl>
           <p>{examples.some((example) => example.geoid === selected.geoid) ? "Map: dashed blue baseline, orange closure-case route. A missing orange route means no model path." : "Block selected on map. Route lines are saved for the 12 examples in this menu."}</p>
         </>}
@@ -104,7 +106,7 @@ export default function AccessibilitySimulation({ result, onResult, threshold, o
         <div className="section-kicker">OBSERVATIONS, ASSUMPTIONS & ESTIMATES</div><h2 id="evidence-heading">Evidence &amp; coverage</h2>
         <p>{number(result.coverage.analyzed_population)} usual residents across {number(result.coverage.analyzed_block_count)} analyzed blocks; {result.coverage.modeled_hospital_count} modeled ED destinations.</p>
         <p>{number(result.coverage.excluded_population)} residents in {number(result.coverage.excluded_block_count)} blocks were excluded because their road snap exceeded {result.network.max_snap_meters} m. They are separate from {number(result.summary.baseline_unreachable_population)} residents in {number(baselineUnreachableBlocks)} analyzed blocks without a baseline path. Neither group is counted as newly unreachable under the restrictions.</p>
-        <small>2020 Census residents; CDC PLACES 2025 release (primarily 2023 BRFSS); HCAI ED classification on Jan 1, 2025. These are not counts of people present during evacuation.</small>
+        <small>This is a counterfactual road network analysis, not observed evacuation behavior or actual loss of healthcare access. Residents are 2020 Census usual residents, not counts of people present during evacuation. CDC PLACES 2025 release is used for the asthma estimate; HCAI ED classification is dated Jan 1, 2025.</small>
         <details><summary>Inspect the three road matches</summary>
           {result.closures.features.map(({ properties: closure }) => <div className="access-road" key={closure.id}>
             <strong>{closure.label}</strong><span>{closure.direction} · {closure.directed_segment_count} directed segments</span><p>{closure.mapping_note}</p>

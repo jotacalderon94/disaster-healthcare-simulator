@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { apiUrl } from "@/lib/api";
 import type { DemandMode, GeographicDistribution, MedicalDemandResult, SeverityCategory } from "@/lib/medical-demand";
@@ -64,6 +64,13 @@ export default function MedicalDemand({ onResult }: Props) {
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MedicalDemandResult | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!result) return;
+    const frame = requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    return () => cancelAnimationFrame(frame);
+  }, [result]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -165,9 +172,11 @@ export default function MedicalDemand({ onResult }: Props) {
   return (
     <section className="panel-card medical-demand-card" aria-labelledby="medical-demand-heading">
       <div className="card-heading">
-        <div><div className="section-kicker">DEMAND ESTIMATE · NOT CAPACITY</div><h2 id="medical-demand-heading">Medical demand</h2></div>
+        <div><div className="section-kicker">HYPOTHETICAL 48-HOUR SCENARIO</div><h2 id="medical-demand-heading">What if more people needed care?</h2></div>
         <span className="step-number">03</span>
       </div>
+      {result && <button className="jump-results-button" type="button" onClick={() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>Jump to latest results</button>}
+      <p className="demand-introduction">Test how an additional group of people seeking healthcare could be distributed across the county and over time. This stress test supports preparedness planning; it is not a prediction of actual patients.</p>
 
       <label className="scenario-select-label" htmlFor="demand-mode">Scenario mode</label>
       <select id="demand-mode" className="scenario-select" value={mode} onChange={(event) => switchMode(event.target.value as DemandMode)}>
@@ -182,7 +191,7 @@ export default function MedicalDemand({ onResult }: Props) {
         </label>
       )}
 
-      <label className="scenario-select-label" htmlFor="demand-geography">Geographic distribution</label>
+      <label className="scenario-select-label" htmlFor="demand-geography">How should people be distributed geographically?</label>
       <select
         id="demand-geography"
         className="scenario-select"
@@ -193,6 +202,7 @@ export default function MedicalDemand({ onResult }: Props) {
         <option value="population_weighted">Population weighted</option>
         <option value="earthquake_exposure_weighted">Earthquake exposure weighted</option>
       </select>
+      <small className="demand-form-hint">Population weighted follows estimated residents. Earthquake exposure weighted uses the selected historical shaking scenario and its available exposure coverage.</small>
 
       {(mode === "historical_reference" || geographicDistribution === "earthquake_exposure_weighted") && (
         <>
@@ -268,21 +278,25 @@ export default function MedicalDemand({ onResult }: Props) {
 
       {!result && !error && <div className="results-empty demand-empty"><strong>Demand model ready</strong><p>Demand estimates are separate from hospital capacity and patient allocation.</p></div>}
       {result && (
-        <div className="exposure-result-content demand-result">
-          <div className="exposure-result-heading"><strong>{number(result.total_estimated_medical_demand)} estimated patients seeking care</strong><span>{result.mode.replaceAll("_", " ")}</span></div>
+        <div className="exposure-result-content demand-result" ref={resultsRef} tabIndex={-1}>
+          <div className="exposure-result-heading"><strong>{number(result.total_estimated_medical_demand)} unique additional patients</strong><span>{result.mode === "custom_stress_test" ? "Hypothetical stress test" : "User supplied reference"}</span></div>
           {result.total_estimated_medical_need !== null && <small>Estimated medical need before care-seeking: {number(result.total_estimated_medical_need)} people</small>}
           <div className="exposure-result-section">
             <strong>Patients by category</strong>
-            {result.severity_category_order.map((category) => (
-              <div className="exposure-row" key={category}><span>{category.replaceAll("_", " ")}</span><b>{number(result.demand_totals_by_severity[category])}</b></div>
-            ))}
-            <small>Categories count unique patients. Inpatient categories may also require ED resources.</small>
+              {result.severity_category_order.map((category) => {
+                const titles: Record<SeverityCategory, string> = { ed_only: "Emergency department only", acute_inpatient: "Non-critical inpatient care", critical_inpatient: "Critical inpatient care" };
+                const value = result.demand_totals_by_severity[category];
+                const share = result.total_estimated_medical_demand > 0 ? value / result.total_estimated_medical_demand * 100 : 0;
+                return <div className="demand-category-row" key={category}><div className="exposure-row"><span>{titles[category]}</span><b>{number(value)}</b></div><div className="exposure-bar-track"><i style={{ width: `${share}%` }} /></div></div>;
+              })}
+              <small>These categories count unique patients. Inpatient categories may also need ED treatment, so ED resource requirements can include them too.</small>
           </div>
           <div className="exposure-result-section">
             <strong>Arrival across the simulation horizon</strong>
             {result.arrival_bucket_order.map((bucket) => (
-              <div className="exposure-row" key={bucket.bucket_id}><span>{bucket.start_hour}–{bucket.end_hour} hours</span><b>{number(result.demand_totals_by_arrival_bucket[bucket.bucket_id])}</b></div>
+              <div className="exposure-row exposure-bar-row" key={bucket.bucket_id}><span>{bucket.start_hour}–{bucket.end_hour} hours</span><div className="exposure-bar-track"><i style={{ width: `${result.total_estimated_medical_demand > 0 ? result.demand_totals_by_arrival_bucket[bucket.bucket_id] / result.total_estimated_medical_demand * 100 : 0}%` }} /></div><b>{number(result.demand_totals_by_arrival_bucket[bucket.bucket_id])}</b></div>
             ))}
+            {result.total_estimated_medical_demand > 0 && <small>Largest arrival group: {(() => { const top = result.arrival_bucket_order.reduce((best, bucket) => result.demand_totals_by_arrival_bucket[bucket.bucket_id] > result.demand_totals_by_arrival_bucket[best.bucket_id] ? bucket : best, result.arrival_bucket_order[0]); return `${top.start_hour}–${top.end_hour} hours (${number(result.demand_totals_by_arrival_bucket[top.bucket_id])} modeled patients)`; })()}.</small>}
           </div>
           {result.coverage.status === "incomplete" && <p className="demand-warning">{number(result.coverage.population_outside_shakemap_coverage ?? 0)} residents are outside valid ShakeMap coverage; their exposure and demand are unknown.</p>}
           <div className="exposure-limitations">
@@ -290,7 +304,7 @@ export default function MedicalDemand({ onResult }: Props) {
             <span>Calibration: {result.scenario_metadata.calibration_status.replaceAll("_", " ")}</span>
             {result.assumptions_and_warnings.map((warning) => <small key={warning}>{warning}</small>)}
           </div>
-          {result.geographic_distribution === "earthquake_exposure_weighted" && <small>Toggle “Medical demand” on the map to see tract-level expected counts.</small>}
+          <p className="demand-map-action">To see where demand is distributed, turn on the <strong>Medical demand</strong> layer in the map controls.</p>
         </div>
       )}
     </section>

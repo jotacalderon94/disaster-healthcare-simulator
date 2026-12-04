@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { apiUrl } from "@/lib/api";
 
@@ -118,6 +118,7 @@ export default function HospitalCapacity() {
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<CapacityResult | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
   const [edDuration, setEdDuration] = useState(4);
   const [acuteLos, setAcuteLos] = useState(72);
   const [criticalLos, setCriticalLos] = useState(120);
@@ -153,6 +154,12 @@ export default function HospitalCapacity() {
       });
     return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    if (!result) return;
+    const frame = requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    return () => cancelAnimationFrame(frame);
+  }, [result]);
 
   const selectedHospital = useMemo(
     () => result?.hospital_capacity.find((hospital) => hospital.facility_id === selectedFacility) ?? null,
@@ -246,17 +253,22 @@ export default function HospitalCapacity() {
         <div><div className="section-kicker">CAPACITY ESTIMATE · HISTORICAL BASELINE</div><h2 id="hospital-capacity-heading">Hospital capacity</h2></div>
         <span className="step-number">04</span>
       </div>
-      <p className="capacity-intro">2025 utilization and licensed beds inform estimates. This is not live staffed capacity.</p>
+      {result && <button className="jump-results-button" type="button" onClick={() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>Jump to latest results</button>}
+      <p className="capacity-intro">Explore how user-defined resource reductions, closures, or additions change modeled hospital capacity. A selected hospital is only the target for a hypothetical intervention; selection does not apply earthquake damage.</p>
 
-      <div className="capacity-parameter-grid">
-        <label className="capacity-number-field"><span>ED treatment duration (hours)</span><input type="number" min="0.1" step="0.5" value={edDuration} onChange={(event) => setEdDuration(Number(event.target.value))} /></label>
-        <label className="capacity-number-field"><span>Acute inpatient LOS (hours)</span><input type="number" min="0.1" step="1" value={acuteLos} onChange={(event) => setAcuteLos(Number(event.target.value))} /></label>
-        <label className="capacity-number-field"><span>Critical inpatient LOS (hours)</span><input type="number" min="0.1" step="1" value={criticalLos} onChange={(event) => setCriticalLos(Number(event.target.value))} /></label>
-      </div>
-      <p className="capacity-form-hint">Illustrative defaults: 4-hour ED treatment, 72-hour acute stay, 120-hour critical stay. Shared 48-hour P0.1 arrival buckets.</p>
+      <details className="capacity-technical-details">
+        <summary>Timing assumptions for resource estimates</summary>
+        <div className="capacity-parameter-grid">
+          <label className="capacity-number-field"><span>ED treatment duration (hours)</span><input type="number" min="0.1" step="0.5" value={edDuration} onChange={(event) => setEdDuration(Number(event.target.value))} /></label>
+          <label className="capacity-number-field"><span>Acute inpatient length of stay (hours)</span><input type="number" min="0.1" step="1" value={acuteLos} onChange={(event) => setAcuteLos(Number(event.target.value))} /></label>
+          <label className="capacity-number-field"><span>Critical inpatient length of stay (hours)</span><input type="number" min="0.1" step="1" value={criticalLos} onChange={(event) => setCriticalLos(Number(event.target.value))} /></label>
+        </div>
+        <p className="capacity-form-hint">Illustrative defaults: 4-hour ED treatment, 72-hour acute stay, and 120-hour critical stay over a 48-hour horizon.</p>
+      </details>
 
       <details className="capacity-interventions" open>
-        <summary>Network-wide disruption and surge</summary>
+        <summary>Network-wide resource changes</summary>
+        <p>Reductions lower modeled resources at each hospital. Additions are applied at every modeled hospital. These are hypothetical planning inputs, not observed damage or confirmed available resources.</p>
         <div className="capacity-parameter-grid">
           {networkNumberField("Non-ICU GAC reduction (%)", "non_icu_gac_capacity_reduction_percent", 100)}
           {networkNumberField("ICU reduction (%)", "icu_capacity_reduction_percent", 100)}
@@ -265,11 +277,12 @@ export default function HospitalCapacity() {
           {networkNumberField("Add ICU beds per hospital", "additional_icu_beds")}
           {networkNumberField("Add ED stations per hospital", "additional_ed_treatment_stations")}
         </div>
-        <label className="capacity-closure-toggle"><input type="checkbox" checked={network.closed} onChange={(event) => setNetwork((current) => ({ ...current, closed: event.target.checked }))} /> Close all hospitals</label>
+        <label className="capacity-closure-toggle"><input type="checkbox" checked={network.closed} onChange={(event) => setNetwork((current) => ({ ...current, closed: event.target.checked }))} /> Model all hospitals as closed</label>
       </details>
 
       <details className="capacity-interventions">
-        <summary>Per-hospital intervention</summary>
+        <summary>Change resources at one hospital</summary>
+        <p>Choose a hospital to set hypothetical additions, reductions, or closure for that facility.</p>
         {loadError && <p className="capacity-warning">{loadError}</p>}
         <label className="scenario-select-label" htmlFor="capacity-hospital">Hospital</label>
         <select id="capacity-hospital" className="scenario-select" value={selectedFacility} onChange={(event) => setSelectedFacility(event.target.value)}>
@@ -302,15 +315,16 @@ export default function HospitalCapacity() {
       {error && <p className="capacity-warning" role="alert">{error}</p>}
 
       {result && (
-        <div className="capacity-result" aria-live="polite">
+        <div className="capacity-result" aria-live="polite" ref={resultsRef} tabIndex={-1}>
           <div className="capacity-result-heading"><strong>Network estimate</strong><span>{result.network_totals.hospital_count} hospitals · {result.schema_version}</span></div>
+          <p className="capacity-form-hint">Results reflect the settings used for the last run. Re-run after changing inputs. Unknown source values remain unknown; totals below include known values only.</p>
           <div className="capacity-summary-grid">
-            <div><span>Non-ICU GAC open at baseline</span><strong>{formatted(result.network_totals.non_icu_gac.baseline_available_sum_known)}</strong><small>{result.network_totals.non_icu_gac.baseline_availability_known_hospitals}/{result.network_totals.hospital_count} known</small></div>
-            <div><span>ICU open at baseline</span><strong>{formatted(result.network_totals.icu.baseline_available_sum_known)}</strong><small>{result.network_totals.icu.baseline_availability_known_hospitals}/{result.network_totals.hospital_count} known</small></div>
+            <div><span>Estimated available non-ICU beds at baseline</span><strong>{formatted(result.network_totals.non_icu_gac.baseline_available_sum_known)}</strong><small>{result.network_totals.non_icu_gac.baseline_availability_known_hospitals}/{result.network_totals.hospital_count} known</small></div>
+            <div><span>Estimated available ICU beds at baseline</span><strong>{formatted(result.network_totals.icu.baseline_available_sum_known)}</strong><small>{result.network_totals.icu.baseline_availability_known_hospitals}/{result.network_totals.hospital_count} known</small></div>
             <div><span>Effective non-ICU GAC</span><strong>{formatted(result.network_totals.non_icu_gac.effective_capacity_sum_known)}</strong><small>Known values only</small></div>
             <div><span>Effective ICU capacity</span><strong>{formatted(result.network_totals.icu.effective_capacity_sum_known)}</strong><small>Known values only</small></div>
             <div><span>Potentially displaced</span><strong>{formatted(result.network_totals.non_icu_gac.potentially_displaced_sum_known + result.network_totals.icu.potentially_displaced_sum_known)}</strong><small>Baseline patients; not added to demand</small></div>
-            <div><span>ED eligible hospitals</span><strong>{formatted(result.network_totals.emergency_department.eligible_hospital_count, 0)}</strong><small>Basic or Comprehensive only</small></div>
+            <div><span>Hospitals eligible for modeled ED capacity</span><strong>{formatted(result.network_totals.emergency_department.eligible_hospital_count, 0)}</strong><small>Current model policy: Basic or Comprehensive</small></div>
           </div>
           {(result.network_totals.non_icu_gac.baseline_availability_known_hospitals < result.network_totals.hospital_count
             || result.network_totals.icu.baseline_availability_known_hospitals < result.network_totals.hospital_count
@@ -329,8 +343,9 @@ export default function HospitalCapacity() {
                 {([["Non-ICU GAC", selectedHospital.resources.non_icu_gac], ["ICU", selectedHospital.resources.icu]] as const).map(([label, resource]) => (
                   <div key={label}>
                     <dt>{label}<small>{resource.resource_status} · {resource.baseline_historical_occupancy_ratio == null ? "Unknown historical occupancy" : `${formatted(resource.baseline_historical_occupancy_ratio * 100)}% historical occupancy`}</small></dt>
-                    <dd>{formatted(resource.baseline_estimated_available_beds)} open → {formatted(resource.effective_capacity_beds)} effective</dd>
-                    <dd><small>{formatted(resource.estimated_additional_capacity_beds)} additional · {formatted(resource.potentially_displaced_baseline_patients)} displaced</small></dd>
+                    <dd className="capacity-concepts"><span>Estimated available at baseline <b>{formatted(resource.baseline_estimated_available_beds)}</b></span><span>Effective modeled bed capacity <b>{formatted(resource.effective_capacity_beds)}</b></span></dd>
+                    {resource.baseline_historical_occupancy_ratio != null && <div className="occupancy-track" role="img" aria-label={`${label} historical occupancy ${formatted(resource.baseline_historical_occupancy_ratio * 100)} percent`}><i style={{ width: `${Math.min(resource.baseline_historical_occupancy_ratio * 100, 100)}%` }} /></div>}
+                    <dd><small>Additional modeled capacity: {formatted(resource.estimated_additional_capacity_beds)} · Potentially displaced baseline patients: {formatted(resource.potentially_displaced_baseline_patients)}</small></dd>
                   </div>
                 ))}
               </dl>
@@ -346,7 +361,7 @@ export default function HospitalCapacity() {
               )}
             </>
           )}
-          <p className="capacity-form-hint">LOS parameters are returned for P0.3; this endpoint does not schedule admissions or discharges.</p>
+          <p className="capacity-form-hint">Length-of-stay settings help estimate concurrent inpatient bed requirements in Network Assessment. This model does not schedule individual admissions or discharges.</p>
         </div>
       )}
       <div className="capacity-footnote">Theoretical ED service slots and historical baselines are scenario estimates, not validated or live operational capacity. MMI does not alter hospital capacity in this model.</div>

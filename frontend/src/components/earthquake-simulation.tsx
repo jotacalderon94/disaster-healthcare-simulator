@@ -17,6 +17,18 @@ function dateTime(value: string) {
   return Number.isNaN(date.valueOf()) ? value : new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(date) + " UTC";
 }
 
+function intensityLabel(id: string, range: string) {
+  const roundedClass: Record<string, string> = {
+    mmi_below_4_5: "MMI IV or lower",
+    mmi_4_5_to_5_5: "MMI V class",
+    mmi_5_5_to_6_5: "MMI VI class",
+    mmi_6_5_to_7_5: "MMI VII class",
+    mmi_7_5_to_8_5: "MMI VIII class",
+    mmi_8_5_and_above: "MMI IX or higher",
+  };
+  return `${roundedClass[id] ?? "MMI class"} · ${range}`;
+}
+
 export default function EarthquakeSimulation({ onResult }: Props) {
   const [scenarios, setScenarios] = useState<EarthquakeScenario[]>([]);
   const [selectedId, setSelectedId] = useState("");
@@ -47,6 +59,14 @@ export default function EarthquakeSimulation({ onResult }: Props) {
   }, []);
 
   const selected = useMemo(() => scenarios.find((scenario) => scenario.event_id === selectedId) ?? null, [scenarios, selectedId]);
+  const exposedAbove = (minimum: number) => {
+    if (!result) return { residents: 0, hospitals: 0 };
+    const ids = new Set(result.model_configuration.intensity_classes.filter((item) => item.lower_bound != null && item.lower_bound >= minimum).map((item) => item.id));
+    return {
+      residents: result.population_exposure.population_by_intensity.filter((item) => ids.has(item.id)).reduce((sum, item) => sum + item.estimated_population, 0),
+      hospitals: result.hospital_exposure.by_intensity.filter((item) => ids.has(item.id)).reduce((sum, item) => sum + item.hospital_count, 0),
+    };
+  };
 
   async function runSimulation() {
     if (!selected) return;
@@ -83,7 +103,7 @@ export default function EarthquakeSimulation({ onResult }: Props) {
     <>
       <section className="panel-card config-card" aria-labelledby="config-heading">
         <div className="card-heading">
-          <div><div className="section-kicker">HISTORICAL SCENARIO</div><h2 id="config-heading">Disaster configuration</h2></div>
+          <div><div className="section-kicker">HISTORICAL SCENARIO</div><h2 id="config-heading">Earthquake exposure</h2></div>
           <span className="step-number">01</span>
         </div>
         {loadState === "loading" && <p className="summary-status" role="status">Loading validated USGS scenarios...</p>}
@@ -121,18 +141,26 @@ export default function EarthquakeSimulation({ onResult }: Props) {
         {result && (
           <div className="exposure-result-content">
             <div className="exposure-result-heading"><strong>{result.event.name}</strong><span>{result.coverage.covered_area_percent.toFixed(1)}% of county area covered</span></div>
+            <p className="assessment-note">Shaking intensity describes how strongly the ground shakes at a particular location. This historical shaking pattern is applied to contemporary population and hospital data. Exposure does not estimate damage, injuries, or service disruption.</p>
+            <div className="exposure-threshold-metrics">
+              {([[5.5, "Strong shaking or greater"], [7.5, "Severe shaking or greater"]] as const).map(([threshold, label]) => {
+                const totals = exposedAbove(threshold);
+                return <div key={label}><strong>{label}</strong><span>{number(totals.residents)} residents</span><span>{number(totals.hospitals)} hospitals</span></div>;
+              })}
+            </div>
             <div className="exposure-result-section">
-              <strong>Estimated population by MMI</strong>
+              <strong>Residents by shaking intensity</strong>
+              <small>Modified Mercalli Intensity (MMI) class; higher classes indicate stronger shaking.</small>
               {result.population_exposure.population_by_intensity.map((zone) => (
-                <div className="exposure-row" key={zone.id}><span><i style={{ backgroundColor: zone.color }} />{zone.label}</span><b>{number(zone.estimated_population)}</b></div>
+                <div className="exposure-row exposure-bar-row" key={zone.id}><span><i style={{ backgroundColor: zone.color }} />{intensityLabel(zone.id, zone.label)}</span><div className="exposure-bar-track"><i style={{ width: `${result.population_exposure.total_population_estimate ? Math.min(zone.estimated_population / result.population_exposure.total_population_estimate * 100, 100) : 0}%`, backgroundColor: zone.color }} /></div><b>{number(zone.estimated_population)}</b></div>
               ))}
               <div className="exposure-row exposure-row-muted"><span>Outside valid ShakeMap coverage</span><b>{number(result.population_exposure.population_outside_shakemap_coverage)}</b></div>
               <small>Estimated residential population; uniform distribution within each tract.</small>
             </div>
             <div className="exposure-result-section">
-              <strong>Hospital network by MMI</strong>
+              <strong>Hospitals by shaking intensity</strong>
               {result.hospital_exposure.by_intensity.map((zone) => (
-                <div className="exposure-row" key={zone.id}><span>{zone.label}</span><b>{zone.hospital_count} hospitals · {zone.ed_level_reported_count} ED levels · {number(zone.total_licensed_beds)} beds</b></div>
+                <div className="exposure-row" key={zone.id}><span>{intensityLabel(zone.id, zone.label)}</span><b>{zone.hospital_count} hospitals · {zone.ed_level_reported_count} ED levels · {number(zone.total_licensed_beds)} beds</b></div>
               ))}
               <small>{result.hospital_exposure.outside_valid_shakemap_coverage_count} hospitals outside valid coverage. Exposure does not imply damage or service loss.</small>
             </div>

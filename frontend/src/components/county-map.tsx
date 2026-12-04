@@ -222,6 +222,16 @@ function MapViewCoordinator({ tracts, accessibilityActive, accessResult, simulat
   return null;
 }
 
+function MapLayoutCoordinator({ mapVisible, layoutKey }: { mapVisible: boolean; layoutKey: string }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!mapVisible) return;
+    const frame = requestAnimationFrame(() => map.invalidateSize({ pan: false }));
+    return () => cancelAnimationFrame(frame);
+  }, [layoutKey, map, mapVisible]);
+  return null;
+}
+
 function formatNumber(value: number | null | undefined, maximumFractionDigits = 0): string {
   if (value === null || value === undefined || !Number.isFinite(value)) return "Not available";
   return new Intl.NumberFormat("en-US", { maximumFractionDigits }).format(value);
@@ -234,6 +244,14 @@ function formatExpectedPatients(value: number | null | undefined): string {
     ? { maximumSignificantDigits: 4 }
     : { maximumFractionDigits: 2 };
   return new Intl.NumberFormat("en-US", options).format(value);
+}
+
+function densityCategory(value: number | null): string {
+  if (value == null || !Number.isFinite(value)) return "Density unavailable";
+  const band = densityBands.find((item) => value <= item.threshold);
+  if (!band) return "Very high density";
+  const index = densityBands.indexOf(band);
+  return ["Lower density", "Moderate density", "High density", "Very high density", "Highest density band"][index];
 }
 
 function createMedicalDemandPopup(
@@ -294,6 +312,8 @@ export default function CountyMap({
   threshold,
   selectedGeoid,
   onSelectOrigin,
+  mapVisible,
+  layoutKey,
 }: {
   simulationResult: EarthquakeExposureResult | null;
   medicalDemandResult: MedicalDemandResult | null;
@@ -302,6 +322,8 @@ export default function CountyMap({
   threshold: number;
   selectedGeoid: string | null;
   onSelectOrigin: (geoid: string) => void;
+  mapVisible: boolean;
+  layoutKey: string;
 }) {
   const [state, setState] = useState<LoadState>("loading");
   const [tracts, setTracts] = useState<PopulationCollection | null>(null);
@@ -500,6 +522,7 @@ export default function CountyMap({
           {accessResult?.hospitals.features.map((feature) => <CircleMarker key={feature.properties.facility_id} center={[feature.geometry.coordinates[1], feature.geometry.coordinates[0]]} pane="hospitalMarkers" radius={6} pathOptions={{ color: "#fff", weight: 2, fillColor: "#245a47", fillOpacity: 1 }} interactive={false} />)}
         </Pane>
         <MapViewCoordinator tracts={tracts} accessibilityActive={accessibilityActive} accessResult={accessResult} simulationResult={simulationResult} />
+        <MapLayoutCoordinator mapVisible={mapVisible} layoutKey={layoutKey} />
         {!accessibilityActive && <ResetViewButton hospitals={hospitals} />}
       </MapContainer>
 
@@ -622,21 +645,21 @@ export default function CountyMap({
           <strong>{selectedHospital.hospital_name ?? "Unnamed facility"}</strong>
           <small>{selectedHospital.address ?? "Address unavailable"}{selectedHospital.city ? `, ${selectedHospital.city}` : ""}</small>
           <dl>
-            <div><dt>ED level · Dec 31</dt><dd>{selectedHospital.emergency_department_level_dec_31 ?? "Not reported"}</dd></div>
-            <div><dt>Receiving eligibility</dt><dd>{selectedHospital.emergency_receiving_eligible ? "Year-end ED level reported" : "Not verified"}</dd></div>
-            <div><dt>Trauma designation</dt><dd>{selectedHospital.emsa_trauma_designation_year_end ?? selectedHospital.trauma_center_designation ?? "Not reported"}</dd></div>
             <div><dt>Licensed beds</dt><dd>{formatNumber(selectedHospital.total_licensed_beds)}</dd></div>
+            <div><dt>ED treatment stations · reported</dt><dd>{formatNumber(selectedHospital.emergency_treatment_stations_dec_31)}</dd></div>
+            <div><dt>Emergency department classification</dt><dd>{selectedHospital.emergency_department_level_dec_31 ?? "Not reported"}</dd></div>
+            <div><dt>Trauma designation</dt><dd>{selectedHospital.emsa_trauma_designation_year_end ?? selectedHospital.trauma_center_designation ?? "Not reported"}</dd></div>
             <div><dt>General acute care / med-surg</dt><dd>{formatNumber(selectedHospital.general_acute_care_licensed_beds)} / {formatNumber(selectedHospital.medical_surgical_licensed_beds)}</dd></div>
             <div><dt>Intensive care / burn</dt><dd>{formatNumber(selectedHospital.intensive_care_licensed_beds)} / {formatNumber(selectedHospital.burn_care_licensed_beds)}</dd></div>
             <div><dt>Annual ED traffic</dt><dd>{formatNumber(selectedHospital.annual_emergency_department_visits)}</dd></div>
             <div><dt>ED treatment stations · Dec 31</dt><dd>{formatNumber(selectedHospital.emergency_treatment_stations_dec_31)}</dd></div>
             <div><dt>ED admissions</dt><dd>{formatNumber(selectedHospital.admissions_from_emergency_department)}</dd></div>
-            <div><dt>GAC occupancy proxy</dt><dd>{selectedHospital.gac_historical_occupancy_proxy == null ? "Not available" : `${formatNumber(selectedHospital.gac_historical_occupancy_proxy * 100, 1)}%`}</dd></div>
-            <div><dt>ICU occupancy proxy</dt><dd>{selectedHospital.icu_historical_occupancy_proxy == null ? "Not available" : `${formatNumber(selectedHospital.icu_historical_occupancy_proxy * 100, 1)}%`}</dd></div>
+            <div><dt>Historical general acute care occupancy</dt><dd>{selectedHospital.gac_historical_occupancy_proxy == null ? "Not available" : `${formatNumber(selectedHospital.gac_historical_occupancy_proxy * 100, 1)}%`}</dd></div>
+            <div><dt>Historical ICU occupancy</dt><dd>{selectedHospital.icu_historical_occupancy_proxy == null ? "Not available" : `${formatNumber(selectedHospital.icu_historical_occupancy_proxy * 100, 1)}%`}</dd></div>
             <div><dt>GAC avg daily census proxy</dt><dd>{formatNumber(selectedHospital.gac_estimated_average_daily_census, 1)}</dd></div>
             <div><dt>GAC unoccupied bed proxy</dt><dd>{formatNumber(selectedHospital.gac_estimated_average_unoccupied_licensed_beds_proxy, 1)}</dd></div>
           </dl>
-          <small>Occupancy, census, and unoccupied-bed values are historical proxies from the 2025 report, not current or staffed capacity.</small>
+          <small>Licensed beds are a reported snapshot. Occupancy and estimated availability are historical utilization proxies, not current staffed capacity. A missing ED or trauma classification means unreported or unverified, not confirmed absence of service.</small>
         </section>
       )}
 
@@ -647,11 +670,12 @@ export default function CountyMap({
           <strong>{selected.NAMELSAD || `Census Tract ${selected.NAME}`}</strong>
           <dl>
             <div><dt>GEOID</dt><dd>{selected.GEOID}</dd></div>
-            <div><dt>Population estimate</dt><dd>{formatNumber(selected.population_estimate)}</dd></div>
+            <div><dt>Estimated residents</dt><dd>{formatNumber(selected.population_estimate)}</dd></div>
             <div><dt>Land area</dt><dd>{formatNumber(selected.land_area_sq_km, 2)} km²</dd></div>
-            <div><dt>Density</dt><dd>{formatNumber(selected.population_density_per_sq_km)} people/km²</dd></div>
+            <div><dt>Population density</dt><dd>{formatNumber(selected.population_density_per_sq_km)} people/km²</dd></div>
+            <div><dt>Density category</dt><dd>{densityCategory(selected.population_density_per_sq_km)}</dd></div>
           </dl>
-          <small>2020–2024 ACS 5-Year Estimate</small>
+          <small>Census tracts are small statistical areas used to summarize population. 2020–2024 ACS 5-Year estimate; tract ID and GEOID identify the area. Density colors use the map legend bands.</small>
         </section>
       )}
     </div>
