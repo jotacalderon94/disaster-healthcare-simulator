@@ -132,7 +132,7 @@ h2 { margin: 0; color: #27332e; font-size: 16px; font-weight: 600; letter-spacin
 .side-tab { flex: 1 0 auto; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: #68756d; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .side-tab:hover { background: #f1f5f1; }
 .side-tab-active, .side-tab-active:hover { background: var(--green); color: #fff; }
-.side-tabpanel { flex: 0 0 auto; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.side-tabpanel { flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .side-tabpanel[hidden] { display: none; }
 .medical-demand-card { display: flex; flex-direction: column; gap: 11px; }
 .demand-field-label { display: grid; gap: 6px; color: #59665f; font-size: 10px; font-weight: 600; }
@@ -179,13 +179,14 @@ h2 { margin: 0; color: #27332e; font-size: 16px; font-weight: 600; letter-spacin
 .placeholder-icon { display: grid; flex: 0 0 29px; height: 29px; place-items: center; background: #e8f1eb; border-radius: 6px; color: var(--green); font-size: 19px; font-weight: 300; }
 .placeholder-block strong, .results-empty strong { display: block; margin: 1px 0 5px; color: #35423b; font-size: 12px; font-weight: 600; }
 .placeholder-block p, .results-empty p { margin: 0; color: #87918b; font-size: 11px; line-height: 1.55; }
-.scenario-chips { display: flex; gap: 7px; margin-bottom: 17px; }
+.scenario-chips { display: flex; gap: 7px; margin-bottom: 0; }
 .scenario-chips span { padding: 6px 9px; border: 1px solid #e9ede8; border-radius: 4px; color: #7b867f; font-size: 10px; }
 .scenario-select-label { display: block; margin: 20px 0 6px; color: #78857d; font-size: 10px; }
 .scenario-select { width: 100%; padding: 10px 11px; border: 1px solid #dfe5df; border-radius: 5px; background: #fff; color: #39483f; font-size: 12px; }
 .event-details { display: grid; gap: 5px; margin: 13px 0 15px; color: #78847d; font-size: 10px; line-height: 1.45; }
 .event-details strong { color: #35423b; font-size: 13px; }
 .run-simulation-button { width: 100%; padding: 11px 12px; border: 0; border-radius: 5px; background: var(--green); color: #fff; font-size: 11px; font-weight: 600; cursor: pointer; }
+.run-simulation-button + .scenario-chips { margin-top: 16px; }
 .run-simulation-button:hover:not(:disabled) { background: var(--green-dark); }
 .run-simulation-button:disabled { opacity: .65; cursor: wait; }
 .scenario-chips .scenario-disabled { color: #9aa39d; background: #fafbf9; }
