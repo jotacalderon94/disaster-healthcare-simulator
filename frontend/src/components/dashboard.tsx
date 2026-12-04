@@ -117,6 +117,7 @@ export default function Dashboard() {
                 </button>
               ))}
             </div>
+            <div className="side-scroll">
             {/* All panels stay mounted (hidden) so form inputs and results survive tab switches. */}
             <div className="side-tabpanel" role="tabpanel" id="side-panel-population" aria-labelledby="side-tab-population" hidden={activeTab !== "population"}>
               <PopulationSummary />
@@ -132,6 +133,7 @@ export default function Dashboard() {
             </div>
             <div className="side-tabpanel" role="tabpanel" id="side-panel-capacity" aria-labelledby="side-tab-capacity" hidden={activeTab !== "capacity"}>
               <HospitalCapacity />
+            </div>
             </div>
           </aside>
         </div>
