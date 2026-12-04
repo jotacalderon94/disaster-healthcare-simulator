@@ -76,6 +76,8 @@ The response also includes input parameters, caller-supplied historical referenc
 
 The dashboard's Medical Demand panel provides historical-reference and custom stress-test modes, distribution strategy, event selection when needed, user-supplied reference metadata, severity proportions, arrival shares, and advanced MMI weights. An unverified historical reference is always sent as unverified by the UI. Results include severity/time summaries and limitations. The map has a toggleable tract demand layer for the latest result; colors show expected patients per tract and are a presentation aid only.
 
+The **Use this demand scenario in Assessment →** action transfers the exact request from the last successful custom stress-test run, including patient count, geographic distribution, event and experimental intensity weights when applicable, severity, arrival proportions, and horizon. Assessment retains its capacity settings and must be run again. Historical-reference configurations are not transferred because Assessment's current controls do not represent their full reference, multiplier, care-seeking, and exposure-scaling configuration; the UI explains this and prevents a partial import.
+
 ## Validation
 
 Automated deterministic tests live in `backend/tests/test_medical_demand.py`. They cover both distribution strategies, conservation, zero demand/risk, input validation, missing/incomplete data, optional scaling, care-seeking semantics, and repeatability. Run all backend tests from `backend/` using `python -m unittest discover -s tests -v`.

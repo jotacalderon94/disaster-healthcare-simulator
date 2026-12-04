@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { apiUrl } from "@/lib/api";
+import type { CapacityScenarioTransfer, DemandScenarioTransfer, ScenarioTransferAction } from "@/lib/scenario-transfer";
 
 type Bucket = { bucket_id: string; start_hour: number; end_hour: number; proportion: number };
 type Resource = {
@@ -42,6 +43,23 @@ type AssessmentResult = {
     inpatient: Record<string, { available_bed_change_mitigated_vs_disrupted: number | null; potential_shortfall_reduction_mitigated_vs_disrupted: number | null; comparison_valid: boolean }>;
     emergency_department: Array<{ bucket_id: string; potential_shortfall_reduction_mitigated_vs_disrupted: number | null; comparison_valid: boolean }>;
   };
+  resource_requirements: Record<"disrupted" | "mitigated", {
+    emergency_department: {
+      additional_treatment_slots: number | null;
+      critical_interval: string | null;
+      theoretical_station_lower_bound: number | null;
+      model_verified_additional_stations_per_hospital: number | null;
+      validation_scope: string;
+      has_unknown_or_excluded_capacity: boolean;
+    };
+    inpatient: Record<"non_icu_gac" | "icu", {
+      peak_concurrent_shortfall_beds: number | null;
+      additional_beds_lower_bound: number | null;
+      model_verified_additional_beds_per_hospital: number | null;
+      validation_scope: string;
+      has_unknown_capacity: boolean;
+    }>;
+  }>;
   assumptions_and_limitations: string[];
 };
 
@@ -88,7 +106,7 @@ function comparisonRows(result: AssessmentResult): ComparisonRow[] {
     rows.push({
       key,
       resource,
-      interval: "Peak concurrent need",
+      interval: `${[...disrupted.concurrent_additional_bed_requirements_by_time_bucket].sort((a, b) => b.peak_requirement - a.peak_requirement)[0]?.bucket_id.replaceAll("_", " ") ?? "Unknown interval"} peak concurrent need`,
       unit: "beds",
       requirement: disrupted.peak_additional_bed_requirement,
       baselineCapacity: baseline.estimated_available_beds,
@@ -105,15 +123,15 @@ function comparisonRows(result: AssessmentResult): ComparisonRow[] {
       known: `${disrupted.known_capacity_hospitals}/${disrupted.total_hospitals} hospitals report known capacity`,
     });
   };
-  addBedRow("non_icu_gac", "Non-ICU beds");
-  addBedRow("icu", "ICU beds");
+  addBedRow("non_icu_gac", "Non-ICU general acute care beds");
+  addBedRow("icu", "Intensive care unit (ICU) beds");
   result.scenarios.disrupted.emergency_department.by_arrival_bucket.forEach((disrupted, index) => {
     const baseline = result.scenarios.baseline.emergency_department.by_arrival_bucket[index];
     const mitigated = result.scenarios.mitigated.emergency_department.by_arrival_bucket[index];
     const comparison = result.mitigation_changes_vs_disrupted.emergency_department.find((item) => item.bucket_id === disrupted.bucket_id);
     rows.push({
       key: disrupted.bucket_id,
-      resource: "ED treatment slots",
+      resource: "Emergency department treatment slots",
       interval: `${disrupted.bucket_id.replaceAll("_", " ")} arrival bucket`,
       unit: "ED slots",
       requirement: disrupted.additional_ed_treatment_requirements,
@@ -138,7 +156,14 @@ function pressureLabel(ratio: number | null) {
   return ratio == null ? "Unknown" : `${fmt(ratio * 100, 0)}% of estimated capacity`;
 }
 
-export default function NetworkAssessment() {
+type Props = {
+  demandTransfer: DemandScenarioTransfer | null;
+  capacityTransfer: CapacityScenarioTransfer | null;
+  demandImportAction: ScenarioTransferAction<DemandScenarioTransfer> | null;
+  capacityImportAction: ScenarioTransferAction<CapacityScenarioTransfer> | null;
+};
+
+export default function NetworkAssessment({ demandTransfer, capacityTransfer, demandImportAction, capacityImportAction }: Props) {
   const [patients, setPatients] = useState(1000);
   const [geography, setGeography] = useState<"population_weighted" | "earthquake_exposure_weighted">("population_weighted");
   const [events, setEvents] = useState<Array<{ event_id: string; name: string; magnitude: number }>>([]);
@@ -152,10 +177,58 @@ export default function NetworkAssessment() {
   const [criticalLos, setCriticalLos] = useState(120);
   const [acuteEd, setAcuteEd] = useState(1);
   const [criticalEd, setCriticalEd] = useState(1);
+  const [importedDemand, setImportedDemand] = useState<DemandScenarioTransfer | null>(null);
+  const [importedCapacity, setImportedCapacity] = useState<CapacityScenarioTransfer | null>(null);
+  const [importedLabel, setImportedLabel] = useState<string | null>(null);
+  const importedDemandRef = useRef<DemandScenarioTransfer | null>(null);
+  const importedCapacityRef = useRef<CapacityScenarioTransfer | null>(null);
+  const [resultsNeedRefresh, setResultsNeedRefresh] = useState(false);
   const [result, setResult] = useState<AssessmentResult | null>(null);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const resultsRef = useRef<HTMLDivElement | null>(null);
+
+  const importDemand = useCallback((transfer: DemandScenarioTransfer) => {
+    const config = transfer.request as Record<string, unknown>;
+    const severityConfig = config.severity_distribution as Record<string, number>;
+    const arrivalConfig = config.arrival_distribution as Array<{ proportion: number }>;
+    setPatients(Number(config.total_patients));
+    setGeography(config.geographic_distribution as typeof geography);
+    if (typeof config.event_id === "string") setEventId(config.event_id);
+    setSeverity([severityConfig.ed_only * 100, severityConfig.acute_inpatient * 100, severityConfig.critical_inpatient * 100]);
+    setArrival(arrivalConfig.map((bucket) => bucket.proportion * 100));
+    setImportedDemand(transfer);
+    importedDemandRef.current = transfer;
+    setImportedLabel([transfer.label, importedCapacityRef.current?.label].filter(Boolean).join(" + "));
+    setResultsNeedRefresh(true);
+  }, []);
+
+  const importCapacity = useCallback((transfer: CapacityScenarioTransfer) => {
+    const config = transfer.request;
+    const net = config.network_intervention;
+    const pick = (key: string) => Number(net[key] ?? 0);
+    setReductions([pick("non_icu_gac_capacity_reduction_percent"), pick("icu_capacity_reduction_percent"), pick("ed_station_capacity_reduction_percent")]);
+    setAdditions([pick("additional_non_icu_gac_beds"), pick("additional_icu_beds"), pick("additional_ed_treatment_stations")]);
+    setDuration(config.ed_treatment_duration_hours);
+    setAcuteLos(config.acute_inpatient_los_hours);
+    setCriticalLos(config.critical_inpatient_los_hours);
+    setImportedCapacity(transfer);
+    importedCapacityRef.current = transfer;
+    setImportedLabel([importedDemandRef.current?.label, transfer.label].filter(Boolean).join(" + "));
+    setResultsNeedRefresh(true);
+  }, []);
+
+  useEffect(() => {
+    if (!demandImportAction) return;
+    const frame = requestAnimationFrame(() => importDemand(demandImportAction.scenario));
+    return () => cancelAnimationFrame(frame);
+  }, [demandImportAction, importDemand]);
+
+  useEffect(() => {
+    if (!capacityImportAction) return;
+    const frame = requestAnimationFrame(() => importCapacity(capacityImportAction.scenario));
+    return () => cancelAnimationFrame(frame);
+  }, [capacityImportAction, importCapacity]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -192,8 +265,10 @@ export default function NetworkAssessment() {
       icu_capacity_reduction_percent: reductions[1],
       ed_station_capacity_reduction_percent: reductions[2],
     };
+    const transferredDemand = importedDemand?.request as Record<string, unknown> | undefined;
     const request = {
       demand: {
+        ...(transferredDemand ?? {}),
         mode: "custom_stress_test",
         geographic_distribution: geography,
         ...(geography === "earthquake_exposure_weighted" ? { event_id: eventId } : {}),
@@ -202,8 +277,26 @@ export default function NetworkAssessment() {
         arrival_distribution: buckets,
       },
       baseline: baseCapacity,
-      disrupted: { ...baseCapacity, network_intervention: disruptedIntervention },
-      mitigated: { ...baseCapacity, network_intervention: { ...disruptedIntervention, additional_non_icu_gac_beds: additions[0], additional_icu_beds: additions[1], additional_ed_treatment_stations: additions[2] } },
+      disrupted: {
+        ...baseCapacity,
+        ...(importedCapacity ? { ed_available_hours_per_day: importedCapacity.request.ed_available_hours_per_day } : {}),
+        network_intervention: {
+          ...disruptedIntervention,
+          closed: Boolean(importedCapacity?.request.network_intervention.closed),
+        },
+        hospital_interventions: Object.fromEntries(Object.entries(importedCapacity?.request.hospital_interventions ?? {}).map(([id, intervention]) => [id, {
+          ...intervention,
+          additional_non_icu_gac_beds: 0,
+          additional_icu_beds: 0,
+          additional_ed_treatment_stations: 0,
+        }])),
+      },
+      mitigated: {
+        ...baseCapacity,
+        ...(importedCapacity ? { ed_available_hours_per_day: importedCapacity.request.ed_available_hours_per_day } : {}),
+        network_intervention: { ...disruptedIntervention, additional_non_icu_gac_beds: additions[0], additional_icu_beds: additions[1], additional_ed_treatment_stations: additions[2], closed: Boolean(importedCapacity?.request.network_intervention.closed) },
+        hospital_interventions: importedCapacity?.request.hospital_interventions ?? {},
+      },
       acute_inpatient_ed_fraction: acuteEd,
       critical_inpatient_ed_fraction: criticalEd,
     };
@@ -214,6 +307,7 @@ export default function NetworkAssessment() {
       const data = await response.json() as AssessmentResult | { detail?: string };
       if (!response.ok) throw new Error("detail" in data ? data.detail ?? `Assessment returned ${response.status}` : `Assessment returned ${response.status}`);
       setResult(data as AssessmentResult);
+      setResultsNeedRefresh(false);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to calculate network assessment.");
       setResult(null);
@@ -233,9 +327,16 @@ export default function NetworkAssessment() {
     : null;
 
   return <section className="panel-card network-assessment-card" aria-labelledby="network-assessment-heading">
-    <div className="card-heading"><div><div className="section-kicker">DEMAND AND HOSPITAL RESOURCES</div><h2 id="network-assessment-heading">Can the network handle additional demand?</h2></div></div>
+    <div className="card-heading"><div><div className="section-kicker">DEMAND AND HOSPITAL RESOURCES</div><h2 id="network-assessment-heading">Network preparedness analysis</h2></div></div>
     {result && <button className="jump-results-button" type="button" onClick={() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>Jump to latest results</button>}
-    <p className="assessment-note">Compare the same hypothetical demand against estimated baseline, disrupted, and mitigated resources. The assessment does not assign patients to hospitals.</p>
+    <p className="assessment-note">Compare expected healthcare demand with estimated hospital resources, identify potential shortages, and evaluate mitigation strategies.</p>
+    {(demandTransfer || capacityTransfer || importedLabel) && <div className="assessment-primary-finding">
+      <strong>{importedLabel ? `Imported scenario: ${importedLabel}` : "Import a completed scenario"}</strong>
+      {demandTransfer?.supported && <button className="jump-results-button" type="button" onClick={() => importDemand(demandTransfer)}>Import demand: {demandTransfer.label}</button>}
+      {demandTransfer && !demandTransfer.supported && <small>{demandTransfer.unsupportedReason}</small>}
+      {capacityTransfer && <button className="jump-results-button" type="button" onClick={() => importCapacity(capacityTransfer)}>Import capacity: {capacityTransfer.label}</button>}
+      {resultsNeedRefresh && <small>Assessment inputs were updated. Run the analysis again to see results for this imported configuration. Other Assessment settings remain as they were.</small>}
+    </div>}
 
     <div className="assessment-primary-config">
       <label className="demand-field-label" htmlFor="assessment-patients">Additional people seeking care<input id="assessment-patients" type="number" min="0" value={patients} onChange={(event) => setPatients(Number(event.target.value))} /></label>
@@ -281,19 +382,39 @@ export default function NetworkAssessment() {
 
     {result && <div className="assessment-results" ref={resultsRef} tabIndex={-1} aria-live="polite">
       <div className="assessment-results-heading"><div><span>RESULTS · LAST RUN CONFIGURATION</span><h3>Modeled resource comparison</h3></div><div className="unique-demand"><span>Unique additional people</span><strong>{fmt(result.demand.total_unique_additional_patients, 0)}</strong></div></div>
-      <p className="assessment-last-run">If you edit any inputs above, run the assessment again to update these results. Resource requirements are not additional unique patients.</p>
+      <p className="assessment-last-run">{resultsNeedRefresh ? "These results use the previous settings. Run the assessment again to evaluate the imported configuration." : "If you edit any inputs above, run the assessment again to update these results."} Resource requirements are not additional unique patients.</p>
 
       {primary ? <section className="assessment-primary-finding" aria-label="Primary modeled constraint">
-        <div className="assessment-primary-title"><span>Primary modeled resource constraint</span><strong>{primary.resource} · {primary.interval}</strong><small>Disrupted demand is {pressureLabel(primary.disruptedPressure)}.</small></div>
+        <div className="assessment-primary-title"><span>Primary modeled resource constraint</span><strong>{primary.resource} · {primary.interval}</strong><small>Required {fmt(primary.requirement)} versus estimated available {fmt(primary.disruptedCapacity)} {primary.unit}. Disrupted demand is {pressureLabel(primary.disruptedPressure)}.</small></div>
         <div className="assessment-kpis">
           <div><span>Potential shortfall before mitigation</span><strong>{fmt(primary.disruptedShortfall)} {primary.unit}</strong></div>
           <div><span>Potential shortfall after mitigation</span><strong>{fmt(primary.mitigatedShortfall)} {primary.unit}</strong></div>
           <div><span>Shortfall reduction</span><strong>{fmt(primaryReduction)} {primary.unit}</strong><small>{primaryReductionPercent == null ? "Percentage unavailable" : `${fmt(primaryReductionPercent, 1)}% of the initial modeled shortfall`}</small></div>
         </div>
         {constrained.length > 1 && <p>{constrained.length - 1} additional resource and interval combination(s) also have positive modeled shortfalls; see the comparison table.</p>}
+        {rows.some((row) => row.mitigatedShortfall != null && row.mitigatedShortfall > 0) ? <p>Modeled shortfalls remain after mitigation; see the remaining resource gaps below.</p> : partialCapacity ? <p>No positive shortfall is reported for known resources, but some capacity remains unknown or partial.</p> : <p>No modeled aggregate shortfalls remain after mitigation. This does not prove every patient can receive care.</p>}
       </section> : <p className="assessment-no-shortfall">{result.demand.total_unique_additional_patients === 0 ? "No additional demand in this scenario." : "No positive potential shortfall is reported for known resources."}{partialCapacity ? " Some resource capacity is unknown or partial, so this is not a complete network finding." : ""}</p>}
       {!primary && constrained.length > 0 && <p className="assessment-no-shortfall">Positive shortfalls are present, but reported capacity does not support ranking them by pressure. Review each resource separately in the table.</p>}
       {primary && partialCapacity && <p className="assessment-coverage-note">Partial capacity coverage remains: unknown hospitals are not counted as zero. A modeled shortfall reduction is not evidence that patients were treated.</p>}
+
+      <section className="assessment-primary-finding" aria-label="Planning implications and additional resource requirements">
+        <div className="assessment-primary-title"><span>Planning implications · modeled resource requirements</span><small>Aggregate estimates from existing demand and capacity calculations. These do not establish location, staffing, routing, or operational feasibility.</small></div>
+        <div className="assessment-kpis">
+          {([ ["Additional ED treatment capacity", result.resource_requirements.disrupted.emergency_department, result.resource_requirements.mitigated.emergency_department], ["Additional non-ICU beds", result.resource_requirements.disrupted.inpatient.non_icu_gac, result.resource_requirements.mitigated.inpatient.non_icu_gac], ["Additional ICU beds", result.resource_requirements.disrupted.inpatient.icu, result.resource_requirements.mitigated.inpatient.icu] ] as const).map(([label, before, after]) => <div key={label}>
+            <span>{label} · after disruption, before mitigation</span>
+            {"additional_treatment_slots" in before ? <strong>{fmt(before.additional_treatment_slots)} slots{before.critical_interval ? ` · ${before.critical_interval.replaceAll("_", " ")}` : ""}</strong> : <strong>{fmt(before.additional_beds_lower_bound, 0)} beds (lower bound)</strong>}
+            {"additional_treatment_slots" in before ? <small>Station lower bound: {fmt(before.theoretical_station_lower_bound, 0)} · model-verified: {fmt(before.model_verified_additional_stations_per_hospital, 0)} additional stations per hospital</small> : <small>Peak shortfall {fmt(before.peak_concurrent_shortfall_beds)} · model-verified: {fmt(before.model_verified_additional_beds_per_hospital, 0)} additional beds per hospital</small>}
+            <span>Remaining after selected mitigation</span>
+            {"additional_treatment_slots" in after ? <strong>{fmt(after.additional_treatment_slots)} slots{after.critical_interval ? ` · ${after.critical_interval.replaceAll("_", " ")}` : ""}</strong> : <strong>{fmt(after.additional_beds_lower_bound, 0)} beds (lower bound)</strong>}
+            {"additional_treatment_slots" in after ? <small>Station lower bound: {fmt(after.theoretical_station_lower_bound, 0)} · model-verified: {fmt(after.model_verified_additional_stations_per_hospital, 0)} per hospital</small> : <small>Peak shortfall {fmt(after.peak_concurrent_shortfall_beds)} · model-verified: {fmt(after.model_verified_additional_beds_per_hospital, 0)} per hospital</small>}
+            <small>{before.validation_scope}{("has_unknown_or_excluded_capacity" in before ? before.has_unknown_or_excluded_capacity : before.has_unknown_capacity) ? " · partial/limited coverage" : ""}</small>
+          </div>)}
+        </div>
+        <p>Emergency department (ED) stations are physical treatment resources; ED treatment slots are modeled throughput. Intensive care unit (ICU) and non-ICU general acute care beds are separate inpatient resources. The station lower bound converts the largest interval shortfall using treatment duration and available interval hours. It can understate additions needed because it does not resolve baseline deficits, closures, or eligibility; the model-verified per-hospital estimate reruns existing capacity calculations. Bed lower bounds are aggregate peak concurrent gaps; verified additions are reported per hospital.</p>
+        {!primary && constrained.length > 0 && <p className="assessment-coverage-note">Positive modeled shortfalls remain, but current capacity values do not support ranking them. Review each resource separately.</p>}
+        {!primary && constrained.length === 0 && partialCapacity && <p className="assessment-coverage-note">No positive shortfalls are reported for known resources. Some capacity is unknown or partial, so this is not a complete network finding.</p>}
+        {!primary && constrained.length === 0 && !partialCapacity && <p className="assessment-coverage-note">No modeled aggregate shortfalls remain. This does not prove every patient can receive care; geographic feasibility, staffing, and facility-level matching are not modeled.</p>}
+      </section>
 
       <section className="assessment-pressure-chart" aria-label="Resource pressure comparison">
         <h4>Demand as a share of estimated capacity</h4>

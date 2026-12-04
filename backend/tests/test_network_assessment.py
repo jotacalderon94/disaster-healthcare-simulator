@@ -92,6 +92,21 @@ class NetworkAssessmentTests(unittest.TestCase):
         self.assertAlmostEqual(rows[0]["additional_ed_treatment_requirements"], 32)
         self.assertAlmostEqual(rows[1]["additional_ed_treatment_requirements"], 20)
 
+    def test_transferred_2500_patient_scenario_keeps_arrival_distribution(self):
+        buckets = [
+            {"bucket_id": "0_6_hours", "start_hour": 0, "end_hour": 6, "proportion": 0.50},
+            {"bucket_id": "6_12_hours", "start_hour": 6, "end_hour": 12, "proportion": 0.25},
+            {"bucket_id": "12_24_hours", "start_hour": 12, "end_hour": 24, "proportion": 0.20},
+            {"bucket_id": "24_48_hours", "start_hour": 24, "end_hour": 48, "proportion": 0.05},
+        ]
+        result = run(assessment_request(patients=2500, buckets=buckets))
+        self.assertEqual(result["demand"]["total_unique_additional_patients"], 2500)
+        self.assertEqual(list(result["demand"]["totals_by_arrival_bucket"].values()), [1250, 625, 500, 125])
+        self.assertEqual(
+            result["scenarios"]["disrupted"]["emergency_department"]["by_arrival_bucket"][0]["additional_ed_treatment_requirements"],
+            1250,
+        )
+
     def test_uniform_arrival_bed_peak_with_los_longer_than_horizon(self):
         request = assessment_request(patients=100, severity={"ed_only": 0, "acute_inpatient": 1, "critical_inpatient": 0}, acute_los=100)
         result = run(request)
@@ -136,6 +151,12 @@ class NetworkAssessmentTests(unittest.TestCase):
         self.assertIsNone(ed["resource_pressure_ratio"])
         self.assertEqual(beds["potential_bed_shortfall_at_peak"], 17)
         self.assertIsNone(beds["resource_pressure_ratio_at_peak"])
+        requirements = result["resource_requirements"]["disrupted"]
+        self.assertEqual(requirements["emergency_department"]["additional_treatment_slots"], 40)
+        self.assertEqual(requirements["emergency_department"]["theoretical_station_lower_bound"], 27)
+        self.assertEqual(requirements["emergency_department"]["model_verified_additional_stations_per_hospital"], 44)
+        self.assertEqual(requirements["inpatient"]["non_icu_gac"]["additional_beds_lower_bound"], 17)
+        self.assertEqual(requirements["inpatient"]["non_icu_gac"]["model_verified_additional_beds_per_hospital"], 17)
 
     def test_unknown_capacity_is_not_treated_as_zero(self):
         source = hospitals(hospital(general_acute_care_licensed_beds=None))

@@ -5,8 +5,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { apiUrl } from "@/lib/api";
 import type { DemandMode, GeographicDistribution, MedicalDemandResult, SeverityCategory } from "@/lib/medical-demand";
 import type { EarthquakeScenario } from "@/lib/earthquake";
+import type { DemandScenarioTransfer } from "@/lib/scenario-transfer";
 
-type Props = { onResult: (result: MedicalDemandResult | null) => void };
+type Props = {
+  onResult: (result: MedicalDemandResult | null) => void;
+  onScenarioReady: (scenario: DemandScenarioTransfer | null) => void;
+  onContinue: (scenario: DemandScenarioTransfer) => void;
+};
 type LoadState = "loading" | "ready" | "error";
 type SeverityValues = Record<SeverityCategory, number>;
 type IntensityBinId =
@@ -38,7 +43,7 @@ function number(value: number, digits = 1) {
   return new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(value);
 }
 
-export default function MedicalDemand({ onResult }: Props) {
+export default function MedicalDemand({ onResult, onScenarioReady, onContinue }: Props) {
   const [mode, setMode] = useState<DemandMode>("custom_stress_test");
   const [geographicDistribution, setGeographicDistribution] = useState<GeographicDistribution>("population_weighted");
   const [scenarios, setScenarios] = useState<EarthquakeScenario[]>([]);
@@ -64,6 +69,7 @@ export default function MedicalDemand({ onResult }: Props) {
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MedicalDemandResult | null>(null);
+  const [successfulTransfer, setSuccessfulTransfer] = useState<DemandScenarioTransfer | null>(null);
   const resultsRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -160,10 +166,17 @@ export default function MedicalDemand({ onResult }: Props) {
       const demand = data as MedicalDemandResult;
       setResult(demand);
       onResult(demand);
+      const transfer: DemandScenarioTransfer = {
+        label: `${number(demand.total_estimated_medical_demand, 0)}-patient ${demand.geographic_distribution.replaceAll("_", " ")} scenario${demand.event?.name ? ` · ${demand.event.name}` : ""}`,
+        supported: demand.mode === "custom_stress_test",
+        ...(demand.mode === "historical_reference" ? { unsupportedReason: "Historical-reference inputs are not fully represented by Assessment controls. No partial import is available." } : {}),
+        request,
+      };
+      setSuccessfulTransfer(transfer);
+      onScenarioReady(transfer);
     } catch (requestError: unknown) {
       setError(requestError instanceof Error ? requestError.message : "Unable to calculate medical demand.");
-      setResult(null);
-      onResult(null);
+      // Preserve the last successful result and its transferable request.
     } finally {
       setRunning(false);
     }
@@ -305,6 +318,7 @@ export default function MedicalDemand({ onResult }: Props) {
             {result.assumptions_and_warnings.map((warning) => <small key={warning}>{warning}</small>)}
           </div>
           <p className="demand-map-action">To see where demand is distributed, turn on the <strong>Medical demand</strong> layer in the map controls.</p>
+          {result.mode === "custom_stress_test" && successfulTransfer?.supported ? <button className="run-simulation-button" type="button" onClick={() => onContinue(successfulTransfer)}>Use this demand scenario in Assessment →</button> : <p className="demand-form-hint">This historical-reference setup cannot be imported as a complete Assessment scenario yet. No partial transfer was made.</p>}
         </div>
       )}
     </section>

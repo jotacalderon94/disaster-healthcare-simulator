@@ -3,6 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { apiUrl } from "@/lib/api";
+import type { CapacityScenarioTransfer } from "@/lib/scenario-transfer";
+
+type Props = {
+  onScenarioReady: (scenario: CapacityScenarioTransfer | null) => void;
+  onContinue: (scenario: CapacityScenarioTransfer) => void;
+};
 
 type HospitalOption = { facility_id: string; hospital_name: string; city: string | null };
 type Intervention = {
@@ -111,13 +117,14 @@ function interventionHasValues(value: Intervention) {
   return Object.values(value).some((item) => item !== undefined);
 }
 
-export default function HospitalCapacity() {
+export default function HospitalCapacity({ onScenarioReady, onContinue }: Props) {
   const [hospitals, setHospitals] = useState<HospitalOption[]>([]);
   const [selectedFacility, setSelectedFacility] = useState("");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<CapacityResult | null>(null);
+  const [successfulTransfer, setSuccessfulTransfer] = useState<CapacityScenarioTransfer | null>(null);
   const resultsRef = useRef<HTMLDivElement | null>(null);
   const [edDuration, setEdDuration] = useState(4);
   const [acuteLos, setAcuteLos] = useState(72);
@@ -182,27 +189,34 @@ export default function HospitalCapacity() {
     const hospitalInterventions = Object.fromEntries(
       Object.entries(local).filter(([, intervention]) => interventionHasValues(intervention)),
     );
+    const request = {
+      time_horizon_hours: 48,
+      ed_treatment_duration_hours: edDuration,
+      acute_inpatient_los_hours: acuteLos,
+      critical_inpatient_los_hours: criticalLos,
+      network_intervention: network,
+      hospital_interventions: hospitalInterventions,
+    };
     try {
       const response = await fetch(`${apiUrl}/api/simulations/hospital-capacity`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          time_horizon_hours: 48,
-          ed_treatment_duration_hours: edDuration,
-          acute_inpatient_los_hours: acuteLos,
-          critical_inpatient_los_hours: criticalLos,
-          network_intervention: network,
-          hospital_interventions: hospitalInterventions,
-        }),
+        body: JSON.stringify(request),
       });
       const data = await response.json() as CapacityResult | { detail?: string };
       if (!response.ok) {
         throw new Error("detail" in data ? data.detail ?? `Capacity model returned ${response.status}` : `Capacity model returned ${response.status}`);
       }
       setResult(data as CapacityResult);
+      const transfer: CapacityScenarioTransfer = {
+        label: `Capacity scenario · ${Object.values(hospitalInterventions).length} hospital-specific override(s)`,
+        request,
+      };
+      setSuccessfulTransfer(transfer);
+      onScenarioReady(transfer);
     } catch (requestError: unknown) {
       setError(requestError instanceof Error ? requestError.message : "Unable to calculate hospital capacity.");
-      setResult(null);
+      // Preserve the last successful result and its transferable request.
     } finally {
       setRunning(false);
     }
@@ -362,6 +376,7 @@ export default function HospitalCapacity() {
             </>
           )}
           <p className="capacity-form-hint">Length-of-stay settings help estimate concurrent inpatient bed requirements in Network Assessment. This model does not schedule individual admissions or discharges.</p>
+          {successfulTransfer && <button className="run-simulation-button" type="button" onClick={() => onContinue(successfulTransfer)}>Evaluate network preparedness →</button>}
         </div>
       )}
       <div className="capacity-footnote">Theoretical ED service slots and historical baselines are scenario estimates, not validated or live operational capacity. MMI does not alter hospital capacity in this model.</div>

@@ -160,6 +160,10 @@ The example intentionally shows unknown inpatient availability at a hospital wit
 
 The updated P0.3A stage builds an independent tract-to-hospital road-time matrix; it does not combine this capacity output with P0.1 demand or allocate people. A later P0.3B network-vulnerability analysis may compare accessibility against HCAI capacity and explicit closure/disruption scenarios. It must preserve the difference between modeled capacity estimates, static free-flow travel times, unknown source coverage, and actual operational conditions.
 
+## Assessment transfer
+
+The **Evaluate network preparedness →** action transfers the last successful Capacity request into Assessment. Capacity reductions and closures become the disrupted scenario; resource additions become mitigation on top of those disruptions. Per-hospital overrides and ED treatment duration/LOS assumptions are retained. The Assessment API contract accepts the full capacity request shape. Importing capacity does not replace Assessment's demand mix or arrival settings; Assessment aligns capacity buckets with its currently configured demand timing and must be run again. Network additions retain P0.2 semantics: an addition is per modeled hospital, not a countywide total.
+
 ## Validation
 
 Focused tests live in `backend/tests/test_hospital_capacity.py`; the metadata key regression is in `backend/tests/test_hospital_ingestion.py`. Run the backend suite from `backend/` with:

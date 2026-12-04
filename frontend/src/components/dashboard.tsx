@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import PopulationSummary from "@/components/population-summary";
 import HospitalSummary from "@/components/hospital-summary";
@@ -13,6 +13,7 @@ import AccessibilitySimulation from "@/components/accessibility-simulation";
 import type { AccessibilityResult } from "@/lib/accessibility";
 import type { EarthquakeExposureResult } from "@/lib/earthquake";
 import type { MedicalDemandResult } from "@/lib/medical-demand";
+import type { CapacityScenarioTransfer, DemandScenarioTransfer, ScenarioTransferAction } from "@/lib/scenario-transfer";
 import { apiUrl } from "@/lib/api";
 
 const CountyMap = dynamic(() => import("@/components/county-map"), {
@@ -41,6 +42,11 @@ export default function Dashboard() {
   });
   const [simulationResult, setSimulationResult] = useState<EarthquakeExposureResult | null>(null);
   const [medicalDemandResult, setMedicalDemandResult] = useState<MedicalDemandResult | null>(null);
+  const [demandTransfer, setDemandTransfer] = useState<DemandScenarioTransfer | null>(null);
+  const [capacityTransfer, setCapacityTransfer] = useState<CapacityScenarioTransfer | null>(null);
+  const [demandImportAction, setDemandImportAction] = useState<ScenarioTransferAction<DemandScenarioTransfer> | null>(null);
+  const [capacityImportAction, setCapacityImportAction] = useState<ScenarioTransferAction<CapacityScenarioTransfer> | null>(null);
+  const transferActionToken = useRef(0);
   const [accessResult, setAccessResult] = useState<AccessibilityResult | null>(null);
   const [threshold, setThreshold] = useState(15);
   const [selectedGeoid, setSelectedGeoid] = useState<string | null>(null);
@@ -136,6 +142,7 @@ export default function Dashboard() {
         <aside className="hospital-notice" role="note">
           HCAI source: Final 2025 Hospital Annual Utilization Database. Licensed beds are reported snapshots; utilization indicators are historical proxies, not real-time capacity.
         </aside>
+        <p className="page-intro">Workflow: explore the population and hospitals, review earthquake exposure, estimate demand, configure capacity, then run a network preparedness analysis. Open any step directly. Accessibility is a separate geographic vulnerability analysis.</p>
 
         <nav className="dashboard-tabs" role="tablist" aria-label="Dashboard functions">
           {SIDE_TABS.map((tab) => <button
@@ -187,13 +194,19 @@ export default function Dashboard() {
                 <EarthquakeSimulation onResult={setSimulationResult} />
               </div>
               <div className="side-tabpanel" role="tabpanel" id="side-panel-demand" aria-labelledby="dashboard-tab-demand" hidden={activeTab !== "demand"}>
-                <MedicalDemand onResult={setMedicalDemandResult} />
+                <MedicalDemand onResult={setMedicalDemandResult} onScenarioReady={setDemandTransfer} onContinue={(scenario) => {
+                  setDemandImportAction({ token: ++transferActionToken.current, scenario });
+                  goTo("assessment");
+                }} />
               </div>
               <div className="side-tabpanel" role="tabpanel" id="side-panel-capacity" aria-labelledby="dashboard-tab-capacity" hidden={activeTab !== "capacity"}>
-                <HospitalCapacity />
+                <HospitalCapacity onScenarioReady={setCapacityTransfer} onContinue={(scenario) => {
+                  setCapacityImportAction({ token: ++transferActionToken.current, scenario });
+                  goTo("assessment");
+                }} />
               </div>
               <div className="side-tabpanel" role="tabpanel" id="side-panel-assessment" aria-labelledby="dashboard-tab-assessment" hidden={activeTab !== "assessment"}>
-                <NetworkAssessment />
+                <NetworkAssessment demandTransfer={demandTransfer} capacityTransfer={capacityTransfer} demandImportAction={demandImportAction} capacityImportAction={capacityImportAction} />
               </div>
               <div className="side-tabpanel" role="tabpanel" id="side-panel-accessibility" aria-labelledby="dashboard-tab-accessibility" hidden={activeTab !== "accessibility"}>
                 <AccessibilitySimulation result={accessResult} onResult={setAccessResult} threshold={threshold} onThreshold={setThreshold} selectedGeoid={selectedGeoid} onSelect={setSelectedGeoid} />

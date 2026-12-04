@@ -109,6 +109,7 @@ class NetworkAssessmentResponse(BaseModel):
     demand: dict[str, Any]
     scenarios: dict[str, Any]
     mitigation_changes_vs_disrupted: dict[str, Any]
+    resource_requirements: dict[str, Any]
     assumptions_and_limitations: list[str]
     source_provenance: dict[str, Any]
 
@@ -171,8 +172,14 @@ def _resource_assessment(
             hospital["emergency_department"]["bucket_capacity"][i]
             for hospital in capacity["hospital_capacity"]
         ]
-        known_rows = [row for row in cap_rows if row["availability_status"] == "known"]
-        excluded = sum(row["availability_status"] == "ineligible" for row in cap_rows)
+        known_rows = [
+            row for row, hospital in zip(cap_rows, capacity["hospital_capacity"])
+            if row["availability_status"] == "known" or hospital["emergency_department"]["closed"]
+        ]
+        excluded = sum(
+            row["availability_status"] == "ineligible" and not hospital["emergency_department"]["closed"]
+            for row, hospital in zip(cap_rows, capacity["hospital_capacity"])
+        )
         unknown = len(cap_rows) - len(known_rows) - excluded
         available = math.fsum(row["estimated_additional_service_slots"] or 0.0 for row in known_rows)
         known = len(known_rows)
@@ -231,6 +238,143 @@ def _resource_assessment(
     return {"emergency_department": {"by_arrival_bucket": ed_requirements}, "inpatient": bed_results}
 
 
+def _add_capacity_per_hospital(
+    scenario: HospitalCapacityRequest, field: str, amount: int,
+) -> HospitalCapacityRequest:
+    """Add candidate resources using the existing network/per-hospital semantics."""
+    network = scenario.network_intervention.model_dump()
+    network[field] += amount
+    local = {}
+    for facility_id, intervention in scenario.hospital_interventions.items():
+        values = intervention.model_dump(exclude_unset=True)
+        if field in values:
+            values[field] += amount
+        local[facility_id] = type(intervention)(**values)
+    return scenario.model_copy(update={
+        "network_intervention": type(scenario.network_intervention)(**network),
+        "hospital_interventions": local,
+    })
+
+
+def _minimum_verified_addition(
+    request: NetworkAssessmentRequest,
+    demand: dict[str, Any],
+    hospital_geojson: dict[str, Any],
+    scenario_name: str,
+    resource: str,
+) -> int | None:
+    """Find a per-hospital integer addition that resolves known modeled gaps."""
+    scenario = getattr(request, scenario_name)
+    initial_capacity = calculate_hospital_capacity(scenario, hospital_geojson)
+    initial_assessment = _resource_assessment(initial_capacity, demand, request)
+
+    if resource == "additional_ed_treatment_stations":
+        initial_ed_rows = initial_assessment["emergency_department"]["by_arrival_bucket"]
+        if initial_ed_rows and all(
+            row["potential_slot_shortfall"] is not None and row["potential_slot_shortfall"] <= 1e-9
+            for row in initial_ed_rows
+        ):
+            return 0
+        can_receive = any(
+            not item["emergency_department"]["closed"]
+            and item["emergency_department"]["eligible_for_default_emergency_allocation"]
+            and item["emergency_department"]["source_treatment_stations"] is not None
+            and item["emergency_department"]["estimated_baseline_demand_per_day"] is not None
+            for item in initial_capacity["hospital_capacity"]
+        )
+    else:
+        key = "non_icu_gac" if resource == "additional_non_icu_gac_beds" else "icu"
+        initial_gap = initial_assessment["inpatient"][key]["potential_bed_shortfall_at_peak"]
+        if initial_gap is not None and initial_gap <= 1e-9:
+            return 0
+        can_receive = any(
+            not item["intervention_applied"]["closed"]
+            and item["resources"][key]["baseline_estimated_occupied_beds"] is not None
+            and item["resources"][key]["effective_capacity_beds"] is not None
+            for item in initial_capacity["hospital_capacity"]
+        )
+    if not can_receive:
+        return None
+
+    def resolved(amount: int) -> bool:
+        if amount == 0:
+            assessment = initial_assessment
+        else:
+            candidate = _add_capacity_per_hospital(scenario, resource, amount)
+            capacity = calculate_hospital_capacity(candidate, hospital_geojson)
+            assessment = _resource_assessment(capacity, demand, request)
+        if resource == "additional_ed_treatment_stations":
+            rows = assessment["emergency_department"]["by_arrival_bucket"]
+            return bool(rows) and all(
+                row["potential_slot_shortfall"] is not None and row["potential_slot_shortfall"] <= 1e-9
+                for row in rows
+            )
+        key = "non_icu_gac" if resource == "additional_non_icu_gac_beds" else "icu"
+        shortfall = assessment["inpatient"][key]["potential_bed_shortfall_at_peak"]
+        return shortfall is not None and shortfall <= 1e-9
+
+    if resolved(0):
+        return 0
+    high = 1
+    while high < 1_000_000 and not resolved(high):
+        high *= 2
+    if high >= 1_000_000 and not resolved(high):
+        return None
+    low = 0
+    while low + 1 < high:
+        middle = (low + high) // 2
+        if resolved(middle):
+            high = middle
+        else:
+            low = middle
+    return high
+
+
+def _resource_requirements(
+    request: NetworkAssessmentRequest,
+    demand: dict[str, Any],
+    hospital_geojson: dict[str, Any],
+    assessments: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    requirements: dict[str, Any] = {}
+    for scenario_name in ("disrupted", "mitigated"):
+        assessment = assessments[scenario_name]
+        ed_rows = assessment["emergency_department"]["by_arrival_bucket"]
+        known_gaps = [row for row in ed_rows if row["potential_slot_shortfall"] is not None]
+        peak_ed = max(known_gaps, key=lambda row: row["potential_slot_shortfall"], default=None)
+        duration = request.disrupted.ed_treatment_duration_hours
+        interval_hours = (peak_ed["end_hour"] - peak_ed["start_hour"]) if peak_ed else None
+        slots = peak_ed["potential_slot_shortfall"] if peak_ed else None
+        ed_unknown = any(row["potential_slot_shortfall"] is None for row in ed_rows)
+        ed = {
+            "additional_treatment_slots": _number(slots),
+            "critical_interval": peak_ed["bucket_id"] if peak_ed else None,
+            "theoretical_station_lower_bound": math.ceil(
+                slots * duration / (interval_hours * request.disrupted.ed_available_hours_per_day / 24.0)
+            ) if slots is not None and interval_hours and slots > 0 else 0 if slots == 0 else None,
+            "model_verified_additional_stations_per_hospital": _minimum_verified_addition(
+                request, demand, hospital_geojson, scenario_name, "additional_ed_treatment_stations"
+            ) if slots is not None else None,
+            "validation_scope": "known eligible hospitals; unknown or policy-excluded ED capacity remains outside this estimate",
+            "has_unknown_or_excluded_capacity": ed_unknown or any(row["excluded_by_receiving_policy_hospitals"] for row in ed_rows),
+        }
+        beds: dict[str, Any] = {}
+        for key, field in (("non_icu_gac", "additional_non_icu_gac_beds"), ("icu", "additional_icu_beds")):
+            resource = assessment["inpatient"][key]
+            gap = resource["potential_bed_shortfall_at_peak"]
+            beds[key] = {
+                "peak_concurrent_shortfall_beds": _number(gap),
+                "additional_beds_lower_bound": math.ceil(gap) if gap is not None else None,
+                "model_verified_additional_beds_per_hospital": _minimum_verified_addition(
+                    request, demand, hospital_geojson, scenario_name, field
+                ) if gap is not None else None,
+                "validation_scope": f"{resource['known_capacity_hospitals']} of {resource['total_hospitals']} hospitals with known occupied-bed and effective-capacity inputs",
+                "has_unknown_capacity": resource["known_capacity_hospitals"] < resource["total_hospitals"],
+            }
+        requirements[scenario_name] = {"emergency_department": ed, "inpatient": beds}
+    return requirements
+
+
 def calculate_network_assessment(
     request: NetworkAssessmentRequest,
     population_geojson: dict[str, Any],
@@ -246,6 +390,7 @@ def calculate_network_assessment(
         for name in ("baseline", "disrupted", "mitigated")
     }
     assessments = {name: _resource_assessment(value, demand, request) for name, value in capacities.items()}
+    requirements = _resource_requirements(request, demand, hospital_geojson, assessments)
     comparison: dict[str, Any] = {"scenarios": {}}
     for name in capacities:
         comparison["scenarios"][name] = {
@@ -329,6 +474,7 @@ def calculate_network_assessment(
         },
         "scenarios": comparison["scenarios"],
         "mitigation_changes_vs_disrupted": {"inpatient": changes, "emergency_department": ed_changes},
+        "resource_requirements": requirements,
         "assumptions_and_limitations": assumptions,
         "source_provenance": provenance,
     }
