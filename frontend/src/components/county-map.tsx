@@ -2,7 +2,7 @@
 
 import L from "leaflet";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { CircleMarker, GeoJSON as LeafletGeoJSON, MapContainer, Pane, TileLayer, useMap } from "react-leaflet";
 
 import { apiUrl } from "@/lib/api";
@@ -85,6 +85,94 @@ function FitCountyBounds({ data }: { data: PopulationCollection }) {
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [16, 16], maxZoom: 10 });
   }, [data, map]);
   return null;
+}
+
+const DRAG_THRESHOLD_PX = 4;
+
+function LegendBox({ className, ariaLabel, title, draggable = false, children }: { className: string; ariaLabel: string; title: string; draggable?: boolean; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const drag = useRef<{ pointerId: number; startX: number; startY: number; originX: number; originY: number; active: boolean } | null>(null);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [collapsed, setCollapsed] = useState(false);
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!draggable) return;
+    drag.current = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, originX: offset.x, originY: offset.y, active: false };
+  };
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const state = drag.current;
+    const element = ref.current;
+    const frame = element?.closest(".county-map-frame")?.getBoundingClientRect();
+    if (!state || state.pointerId !== event.pointerId || !element || !frame) return;
+    const dx = event.clientX - state.startX;
+    const dy = event.clientY - state.startY;
+    // Capture the pointer only once it actually moves, so a plain click on the header still toggles collapse.
+    if (!state.active) {
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
+      state.active = true;
+      element.setPointerCapture(event.pointerId);
+    }
+    let x = state.originX + dx;
+    let y = state.originY + dy;
+    // Keep the legend fully inside the map frame: base rect is the current rect minus the current offset.
+    const rect = element.getBoundingClientRect();
+    const baseLeft = rect.left - offset.x;
+    const baseTop = rect.top - offset.y;
+    x = Math.min(Math.max(x, frame.left - baseLeft), frame.right - baseLeft - rect.width);
+    y = Math.min(Math.max(y, frame.top - baseTop), frame.bottom - baseTop - rect.height);
+    setOffset({ x, y });
+  };
+  const endDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (drag.current?.pointerId === event.pointerId) drag.current = null;
+  };
+
+  return (
+    <div
+      ref={ref}
+      className={`${className}${draggable ? " draggable-legend" : ""}${collapsed ? " legend-collapsed" : ""}`}
+      aria-label={ariaLabel}
+      style={draggable ? { transform: `translate(${offset.x}px, ${offset.y}px)` } : undefined}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+    >
+      <button type="button" className="legend-header" aria-expanded={!collapsed} onClick={() => setCollapsed((value) => !value)} title={draggable ? "Click to collapse · drag to move" : "Click to collapse"}>
+        <strong>{title}</strong>
+        <span className={`layer-control-chevron${collapsed ? "" : " layer-control-chevron-open"}`} aria-hidden="true">▾</span>
+      </button>
+      {!collapsed && children}
+    </div>
+  );
+}
+
+const MAINLAND_MIN_LATITUDE = 33.6;
+
+function ResetViewButton({ hospitals }: { hospitals: HospitalCollection | null }) {
+  const map = useMap();
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    if (buttonRef.current) L.DomEvent.disableClickPropagation(buttonRef.current);
+  }, []);
+  const resetView = useCallback(() => {
+    // Island hospitals (Santa Catalina, ~33.3°N) are excluded so the reset view zooms in on the mainland cluster.
+    const mainland = hospitals
+      ? { ...hospitals, features: hospitals.features.filter((feature) => feature.geometry.type !== "Point" || feature.geometry.coordinates[1] >= MAINLAND_MIN_LATITUDE) }
+      : null;
+    const bounds = mainland ? L.geoJSON(mainland).getBounds() : null;
+    if (bounds && bounds.isValid()) {
+      map.fitBounds(bounds, { padding: [20, 20], maxZoom: 11 });
+    } else {
+      map.setView([34.0522, -118.2437], 9);
+    }
+  }, [hospitals, map]);
+  return (
+    <button ref={buttonRef} type="button" className="map-reset-button" onClick={resetView} aria-label="Reset map view to show all hospitals" title="Reset view to all hospitals">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+      </svg>
+    </button>
+  );
 }
 
 function FitScenarioBounds({ result }: { result: EarthquakeExposureResult }) {
@@ -170,6 +258,7 @@ export default function CountyMap({
 }) {
   const [state, setState] = useState<LoadState>("loading");
   const [tracts, setTracts] = useState<PopulationCollection | null>(null);
+  const [layerMenuOpen, setLayerMenuOpen] = useState(true);
   const [layerEnabled, setLayerEnabled] = useState(true);
   const [selected, setSelected] = useState<TractProperties | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -308,9 +397,10 @@ export default function CountyMap({
           {tracts && layerEnabled && state === "ready" && (
             <>
               <LeafletGeoJSON data={tracts} pane="populationPolygons" style={styleFeature} onEachFeature={bindTractClick} />
-              <FitCountyBounds data={tracts} />
             </>
           )}
+          {/* Mounted independently of the toggle so the county fit runs once per data load, not on every toggle. */}
+          {tracts && state === "ready" && <FitCountyBounds data={tracts} />}
         </Pane>
         <Pane name="medicalDemand" style={{ zIndex: 430 }}>
           {demandFeatures && medicalDemandLayerEnabled && (
@@ -343,45 +433,54 @@ export default function CountyMap({
             <LeafletGeoJSON data={hospitals} pane="hospitalMarkers" pointToLayer={hospitalPointToLayer} onEachFeature={bindHospitalClick} />
           )}
         </Pane>
+        <ResetViewButton hospitals={hospitals} />
       </MapContainer>
 
-      <label className="population-layer-toggle">
-        <input
-          type="checkbox"
-          checked={layerEnabled}
-          disabled={state !== "ready"}
-          onChange={(event) => setLayerEnabled(event.target.checked)}
-        />
-        <span className="toggle-indicator" />
-        <span>Population density</span>
-      </label>
-
-      <label className="hospital-layer-toggle">
-        <input type="checkbox" checked={hospitalLayerEnabled} disabled={hospitalState !== "ready"} onChange={(event) => setHospitalLayerEnabled(event.target.checked)} />
-        <span className="toggle-indicator" />
-        <span>Hospitals</span>
-      </label>
-
-      <label className="impact-layer-toggle">
-        <input
-          type="checkbox"
-          checked={impactLayerEnabled}
-          disabled={!simulationResult}
-          aria-describedby={!simulationResult ? "earthquake-toggle-reason" : undefined}
-          onChange={(event) => setImpactLayerEnabled(event.target.checked)}
-        />
-        <span className="toggle-indicator" />
-        <span className="impact-layer-copy">
-          <span>Earthquake impact</span>
-          {!simulationResult && <small id="earthquake-toggle-reason">Run earthquake exposure first</small>}
-        </span>
-      </label>
-
-      <label className="medical-demand-layer-toggle">
-        <input type="checkbox" checked={medicalDemandLayerEnabled} disabled={!demandFeatures} onChange={(event) => setMedicalDemandLayerEnabled(event.target.checked)} />
-        <span className="toggle-indicator" />
-        <span>Medical demand</span>
-      </label>
+      <div className="layer-control">
+        <button
+          type="button"
+          className="layer-control-header"
+          aria-expanded={layerMenuOpen}
+          aria-controls="map-layer-list"
+          onClick={() => setLayerMenuOpen((open) => !open)}
+        >
+          <span>Layers</span>
+          <span className={`layer-control-chevron${layerMenuOpen ? " layer-control-chevron-open" : ""}`} aria-hidden="true">▾</span>
+        </button>
+        {layerMenuOpen && (
+          <div className="layer-control-list" id="map-layer-list">
+            <label className="layer-row" style={{ "--layer-color": "var(--green)" } as CSSProperties}>
+              <input type="checkbox" checked={layerEnabled} disabled={state !== "ready"} onChange={(event) => setLayerEnabled(event.target.checked)} />
+              <span className="toggle-indicator" />
+              <span>Population density</span>
+            </label>
+            <label className="layer-row" style={{ "--layer-color": "#793b75" } as CSSProperties}>
+              <input type="checkbox" checked={hospitalLayerEnabled} disabled={hospitalState !== "ready"} onChange={(event) => setHospitalLayerEnabled(event.target.checked)} />
+              <span className="toggle-indicator" />
+              <span>Hospitals</span>
+            </label>
+            <label className="layer-row" style={{ "--layer-color": "#c57546" } as CSSProperties}>
+              <input
+                type="checkbox"
+                checked={Boolean(simulationResult) && impactLayerEnabled}
+                disabled={!simulationResult}
+                aria-describedby={!simulationResult ? "earthquake-toggle-reason" : undefined}
+                onChange={(event) => setImpactLayerEnabled(event.target.checked)}
+              />
+              <span className="toggle-indicator" />
+              <span className="impact-layer-copy">
+                <span>Earthquake impact</span>
+                {!simulationResult && <small id="earthquake-toggle-reason">Run earthquake exposure first</small>}
+              </span>
+            </label>
+            <label className="layer-row" style={{ "--layer-color": "#4c8e9b" } as CSSProperties}>
+              <input type="checkbox" checked={medicalDemandLayerEnabled} disabled={!demandFeatures} onChange={(event) => setMedicalDemandLayerEnabled(event.target.checked)} />
+              <span className="toggle-indicator" />
+              <span>Medical demand</span>
+            </label>
+          </div>
+        )}
+      </div>
 
       {state === "loading" && <div className="map-state map-state-loading" role="status">Loading ACS tract estimates…</div>}
       {state === "empty" && <div className="map-state" role="status">No population tract features were returned.</div>}
@@ -404,47 +503,43 @@ export default function CountyMap({
       {hospitalState === "empty" && <div className="hospital-map-state" role="status">No hospital points were returned.</div>}
       {hospitalState === "error" && <div className="hospital-map-state hospital-error" role="alert">Hospital layer unavailable. Check the processed HCAI file and API.</div>}
 
-      {tracts && state === "ready" && layerEnabled && (
-        <div className="population-legend" aria-label="Population density legend">
-          <strong>Population density</strong>
-          <span className="legend-unit">people per km² of land</span>
-          {densityBands.map((band) => (
-            <span className="legend-row" key={band.label}>
-              <i style={{ backgroundColor: band.color }} />{band.label}
-            </span>
-          ))}
-          <span className="legend-row"><i className="legend-no-data" />No land area</span>
-        </div>
-      )}
-
       {hospitals && hospitalState === "ready" && hospitalLayerEnabled && (
-        <div className="hospital-legend" aria-label="Hospital marker legend">
-          <strong>Hospital ED level · 2025</strong>
+        <LegendBox className="hospital-legend" ariaLabel="Hospital marker legend" title="Hospital ED level · 2025">
           {["Basic", "Standby", "Comprehensive", "Not reported"].map((level) => (
             <span className="legend-row" key={level}><i className="hospital-marker-legend" style={{ backgroundColor: hospitalColor(level === "Not reported" ? null : level) }} />{level}</span>
           ))}
           <small>HCAI licensed level at year end</small>
-        </div>
+        </LegendBox>
       )}
 
-      {simulationResult && impactLayerEnabled && (
-        <div className="impact-legend" aria-label="Earthquake MMI intensity legend">
-          <strong>{simulationResult.event.name} · MMI</strong>
-          {simulationResult.model_configuration.intensity_classes.map((intensity) => (
-            <span className="legend-row" key={intensity.id}><i style={{ backgroundColor: intensity.color }} />{intensity.label}</span>
-          ))}
-          <small>MMI exposure zones · no damage inference</small>
-        </div>
-      )}
-
-      {demandFeatures && medicalDemandLayerEnabled && (
-        <div className="medical-demand-legend" aria-label="Expected medical demand per tract legend">
-          <strong>Expected patients per tract</strong>
-          <small>Fractional scenario estimate</small>
-          {demandBands.map((band) => <span className="legend-row" key={band.label}><i style={{ backgroundColor: band.color }} />{band.label}</span>)}
-          <small>Gray means zero or no estimate.</small>
-        </div>
-      )}
+      <div className="legend-stack">
+        {simulationResult && impactLayerEnabled && (
+          <LegendBox className="impact-legend" ariaLabel="Earthquake MMI intensity legend" title={`${simulationResult.event.name} · MMI`} draggable>
+            {simulationResult.model_configuration.intensity_classes.map((intensity) => (
+              <span className="legend-row" key={intensity.id}><i style={{ backgroundColor: intensity.color }} />{intensity.label}</span>
+            ))}
+            <small>MMI exposure zones · no damage inference</small>
+          </LegendBox>
+        )}
+        {demandFeatures && medicalDemandLayerEnabled && (
+          <LegendBox className="medical-demand-legend" ariaLabel="Expected medical demand per tract legend" title="Expected patients per tract">
+            <small>Fractional scenario estimate</small>
+            {demandBands.map((band) => <span className="legend-row" key={band.label}><i style={{ backgroundColor: band.color }} />{band.label}</span>)}
+            <small>Gray means zero or no estimate.</small>
+          </LegendBox>
+        )}
+        {tracts && state === "ready" && layerEnabled && (
+          <LegendBox className="population-legend" ariaLabel="Population density legend" title="Population density">
+            <span className="legend-unit">people per km² of land</span>
+            {densityBands.map((band) => (
+              <span className="legend-row" key={band.label}>
+                <i style={{ backgroundColor: band.color }} />{band.label}
+              </span>
+            ))}
+            <span className="legend-row"><i className="legend-no-data" />No land area</span>
+          </LegendBox>
+        )}
+      </div>
 
       {selectedHospital && (
         <section className="hospital-detail" aria-label="Selected hospital details">
